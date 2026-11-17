@@ -182,6 +182,13 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 If, as you walk the level in the game, rooms pop in or vanish, fix those links by hand. An AvP level is split into **modules**: box-shaped volumes that never overlap. Standing in one, the game draws only the modules **linked** to it. Rooms behind a door are a **branch** of that door, drawn only while it is open. Fox's rule of thumb: keep 1,000 to 1,500 polygons linked in at any one time.
 
+**Reading the colours:**
+- **Blue, the base = you:** where your player stands in the game, where you saw the glitch from.
+- **Yellow:** the other rooms and pieces of the map that are visible from where your player is standing.
+- **Red:** a closed door. Click it and choose **Open Branch** to see, in yellow, what else would show if the door were open.
+
+> **Note: doors with glass or anything see-through.** You have to account for those yourself. The rooms behind such a door can be seen even while it is closed, but AutoLink and branches treat a closed door as a wall. Link those rooms with **Normal Link** (not into the door's branch), so they are drawn while the door is shut.
+
 Here on Genshd1, from a room with no links yet:
 
 **1. Mode > Module Linking.** Everything starts white.
