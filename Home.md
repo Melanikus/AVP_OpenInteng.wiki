@@ -181,6 +181,12 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ① the base (blue) ② a linked module (yellow) ③ a closed branch's module (red) ④ not linked (white) ⑤ the current module and its links
 
+**4. Doors: opening a branch.** A door module holds a **branch**: the rooms the game draws *through* that door, only while it is open. **Red** means the branch is closed. Click the door to pick it (purple, its name top left), **right-click** and choose **Open Branch**. It turns **green** and its rooms show yellow again. While a branch is open, the next **Normal Link** goes *into* the branch; while it is closed, it links *after* the door. **Close Branch** turns it red again.
+
+![Picking a closed gate and opening its branch](images/ml-open-branch.png)
+
+① the picked door's name ② the door (picked) ③ Open Branch ④ the base (blue)
+
 
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
