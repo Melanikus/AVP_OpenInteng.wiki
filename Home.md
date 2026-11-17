@@ -234,6 +234,12 @@ A module's **links** are the rooms the game draws while the player is in it. Lin
 
 ① the door, red: its branch closed ② where the branch's rooms were: hidden now ③ Close Branch done
 
+**7. AutoLink a single module.** Pick the room and choose **AutoLink > Module**. The editor takes inteng's pictures from inside the room (each colour is one module it can see) and shows them live in the corner while you keep moving the view. The counter counts the pictures; **right-click** cancels. When it ends, every module it saw is linked, doors and their branches included. **AutoLink > Environment** does the whole level.
+
+![AutoLink running on one module, its pictures live in the corner](images/ml-autolink-running-v2.png)
+
+① the picture counter ② right-click to cancel ③ the room being linked (picked) ④ the pictures, live: one colour per module seen ⑤ AutoLink: running
+
 
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
