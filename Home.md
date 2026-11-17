@@ -163,10 +163,6 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **A new map, freshly imported:** **AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
 
-![AutoLink at work: its pictures run in the corner](images/ml-autolink-running-v2.png)
-
-The coloured pictures in the corner are AutoLink at work (each colour is one room it can see). **Wait until they stop.**
-
 **A new room added to a map that's already linked:** pick the new room, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
 
 ![AutoLink > Add Reverse Links > Module on the new room](images/ml-reverse-links-v2.png)
