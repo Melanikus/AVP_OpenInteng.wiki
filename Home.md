@@ -161,6 +161,31 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ## Module Linking
 
+### Linking by hand
+
+A module's **links** are the rooms the game draws while the player is in it. Link every room you can see from it, and use **branches** for the rooms behind doors, so they are drawn only while the door is open.
+
+1. **Mode > Module Linking.** Everything starts white.
+2. **Pick a room** (click: purple) and **Set Base** (right-click > Set Base, or **S**). It turns **blue**, and the rooms already linked to it show **yellow**.
+3. **Every room you can see from the base:** pick it, **Normal Link** (**N**). It turns yellow.
+4. **A door:**
+   - Pick the door itself and **Normal Link** it, *not* Branch Link.
+   - Pick the **first room behind the door** and **Branch Link** (**B**). The door turns **green**: it now holds a branch.
+   - While the door is green, **Normal Link** adds the next rooms *into* that branch.
+5. **Close Branch** (**C**) turns the door **red**: its rooms are hidden, and the next Normal Link goes *after* the door. **Open Branch** (**O**) turns it green again.
+6. **Delete Link** (**D**) takes the picked room's link off.
+7. **Next room:** pick it and **Set Base**. The previous base's links are written as you move on. Leaving the mode saves, like inteng (the first save of a sitting keeps your file as `.bak`).
+
+**Faster:** **AutoLink > Module** links the picked room by itself, and **AutoLink > Environment** links the whole level. **AutoLink > Delete Links** clears them first.
+
+**Seeing what you link:**
+- Views: **7** Filled, **8** Polyline, **9** Filled Polyline, **0** Mixed.
+- **V** draws only the linked rooms.
+- **H** hides the picked room, **U** shows every hidden room, **L** shows the last one hidden.
+- **J / K** change the view distance.
+
+**Colours:** base **blue**, linked **yellow**, a door holding a branch **green** (open) or **red** (closed), picked **purple**, not linked **white**.
+
 ### The basics, in pictures
 
 **1. Mode > Module Linking.** From the hub, open **Mode** and choose **Module Linking**.
