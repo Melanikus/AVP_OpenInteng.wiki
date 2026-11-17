@@ -161,9 +161,16 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ## Module Linking
 
-### Linking by hand
+**What it is:** a room's **links** are the other rooms the game draws while the player is in it. Rooms behind a door are a **branch** of that door, drawn only while the door is open. Good links mean the game draws only what can be seen: no rooms popping in or vanishing, and a faster game.
 
-A module's **links** are the rooms the game draws while the player is in it. Link every room you can see from it, and use **branches** for the rooms behind doors, so they are drawn only while the door is open.
+**A new map, freshly imported:** **AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
+
+**A new room added to a map that's already linked:** pick the new room, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
+
+
+### If you see glitches: linking by hand
+
+If, as you walk the level in the game, rooms pop in or vanish, fix those links by hand. How it works:
 
 1. **Mode > Module Linking.** Everything starts white.
 2. **Pick a room** (click: purple) and **Set Base** (right-click > Set Base, or **S**). It turns **blue**, and the rooms already linked to it show **yellow**.
