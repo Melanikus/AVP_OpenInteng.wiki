@@ -167,7 +167,7 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ![Mode > Module Linking](images/hub-mode-menu.png)
 
-① Mode ② Module Linking
+① Mode > Module Linking
 
 **2. Select a module and set it as base.** Click a module to pick it: it turns purple and its name shows top left. **Right-click** opens the link menu; **Set Base** makes it the base.
 
