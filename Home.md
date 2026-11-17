@@ -4,6 +4,8 @@
 
 AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classic 2000) that recreates Rebellion's inteng, running on Direct3D 9. Its behaviour is traced from inteng's own code, screen by screen.
 
+**New:** see [What's new](Whats-new) for the newest builds.
+
 ## Chapters
 
 1. [Start here](Start-here)

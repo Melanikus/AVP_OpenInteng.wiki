@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Home](Home)** · **[What's new](Whats-new)**
 
 1. [Start here](Start-here)
 2. [The screen](The-screen)
