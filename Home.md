@@ -167,6 +167,10 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **A new room added to a map that's already linked:** pick the new room, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
 
+![AutoLink > Add Reverse Links > Module on the new room](images/ml-reverse-links-v2.png)
+
+① AutoLink > Add Reverse Links > Module ② the new room (picked), after AutoLink > Module ③ the rooms it can see, linked (yellow) ④ a door it can see, its branch closed (red)
+
 
 ### If you see glitches: linking by hand
 
