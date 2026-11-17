@@ -228,6 +228,12 @@ A module's **links** are the rooms the game draws while the player is in it. Lin
 
 ① the door, green: it holds the branch ② the rooms behind it, its branch (Branch Link went on the first of them)
 
+**6. Close the branch when it is done.** Pick the door, right-click > **Close Branch** (**C**). The door turns **red** and the rooms of its branch disappear: they are drawn only while the door is open. Until you close it, every **Normal Link** keeps going *into* the branch.
+
+![After Close Branch: the door red, its branch's rooms hidden](images/ml-branch-4-closed-v2.png)
+
+① the door, red: its branch closed ② where the branch's rooms were: hidden now ③ Close Branch done
+
 
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
