@@ -197,15 +197,15 @@ Here on Genshd1, from a room with no links yet:
 
 ① Mode > Module Linking
 
-**2. Set the base.** Click a room (it turns purple), right-click > **Set Base** (**S**). It turns **blue**; the foot of the screen names it and counts its links.
+**2. Set the base (you, the player).** Click a room (it turns purple), right-click > **Set Base** (**S**). It turns **blue**; the foot of the screen names it and counts its links.
 
 ![SHED06 set as base](images/ml-genshd-base-v2.png)
 
-① the base, SHED06 (blue) ② Current module: SHED06 (0 links)
+① the base (you, the player), SHED06 (blue) ② Current module: SHED06 (0 links)
 
-**3. Link every room you can see from it.** Click one, right-click > **Normal Link** (**N**). It turns yellow.
+**3. Link every room you can see from the base (you, the player).** Click one, right-click > **Normal Link** (**N**). It turns yellow.
 
-![Normal Link on a room seen from the base](images/ml-branch-1-normal-v2.png)
+![Normal Link on a room seen from the base (you, the player)](images/ml-branch-1-normal-v2.png)
 
 ① Normal Link ② the room's name
 
@@ -229,9 +229,9 @@ Here on Genshd1, from a room with no links yet:
 
 **7. Next room:** click it and **Set Base**; the previous base's links are written as you move on. Leaving the mode saves, like inteng (the first save of a sitting keeps your file as `.bak`). **Delete Link (D)** takes a picked room's link off.
 
-**Picking:** **Shift + click** picks several, **Delete + click** takes one off. **Shift + S** follows the camera: the module you stand in becomes the base (**S** stops it). You can click a module from outside it.
+**Picking:** **Shift + click** picks several, **Delete + click** takes one off. **Shift + S** follows the camera: the module you stand in becomes the base (you, the player) (**S** stops it). You can click a module from outside it.
 
-**Doors:** only proximity doors, switch doors and lift doors ever open, so branches go on door modules; a branch on anything else stays closed forever. Green and red are only the editing state: in the game, open or closed is the door's own. Links go one way: what the room behind a door can see is set when that room is the base (**Add Reverse Links** copies links back).
+**Doors:** only proximity doors, switch doors and lift doors ever open, so branches go on door modules; a branch on anything else stays closed forever. Green and red are only the editing state: in the game, open or closed is the door's own. Links go one way: what the room behind a door can see is set when that room is the base (you, the player) (**Add Reverse Links** copies links back).
 
 **Seeing what you link:** views **7** Filled, **8** Polyline, **9** Filled Polyline, **0** Mixed. **V** draws only the linked rooms. **H** hides the picked room, **U** shows every hidden room, **L** shows the last one hidden. **J / K** change the view distance.
 
