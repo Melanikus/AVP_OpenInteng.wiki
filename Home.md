@@ -165,13 +165,13 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **1. Mode > Module Linking.** From the hub, open **Mode** and choose **Module Linking**.
 
-![Mode > Module Linking](images/hub-mode-menu.png)
+![Mode > Module Linking](images/hub-mode-menu-v2.png)
 
 ① Mode > Module Linking
 
 **2. Select a module and set it as base.** Click a module to pick it: it turns purple and its name shows top left. **Right-click** opens the link menu; **Set Base** makes it the base.
 
-![Selecting a module and setting it as base](images/ml-pick-setbase.png)
+![Selecting a module and setting it as base](images/ml-pick-setbase-v2.png)
 
 ① the picked module's name ② the picked module (purple) ③ Set Base ④ View Distance (J / K)
 
@@ -183,7 +183,7 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **4. Doors: opening a branch.** A door module holds a **branch**: the rooms the game draws *through* that door, only while it is open. **Red** means the branch is closed. Click the door to pick it (purple, its name top left), **right-click** and choose **Open Branch**. It turns **green** and its rooms show yellow again. While a branch is open, the next **Normal Link** goes *into* the branch; while it is closed, it links *after* the door. **Close Branch** turns it red again.
 
-![Picking a closed gate and opening its branch](images/ml-open-branch.png)
+![Picking a closed gate and opening its branch](images/ml-open-branch-v2.png)
 
 ① the picked door's name ② the door (picked) ③ Open Branch ④ the base (blue)
 
