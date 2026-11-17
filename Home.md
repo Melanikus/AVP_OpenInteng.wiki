@@ -172,7 +172,9 @@ A module's **links** are the rooms the game draws while the player is in it. Lin
    - Pick the door itself and **Normal Link** it, *not* Branch Link.
    - Pick the **first room behind the door** and **Branch Link** (**B**). The door turns **green**: it now holds a branch.
    - While the door is green, **Normal Link** adds the next rooms *into* that branch.
-5. **Close Branch** (**C**) turns the door **red**: its rooms are hidden, and the next Normal Link goes *after* the door. **Open Branch** (**O**) turns it green again.
+5. **Close Branch** (**C**) on the door when its branch is done. The door turns **red** and its rooms are hidden.
+   - **Note:** until you close it, every **Normal Link** keeps going *into* that branch. Close it before you go on linking the rooms on the main path.
+   - **Open Branch** (**O**) turns it green again, to add more rooms to that branch.
 6. **Delete Link** (**D**) takes the picked room's link off.
 7. **Next room:** pick it and **Set Base**. The previous base's links are written as you move on. Leaving the mode saves, like inteng (the first save of a sitting keeps your file as `.bak`).
 
