@@ -187,7 +187,7 @@ If, as you walk the level in the game, rooms pop in or vanish, fix those links b
 - **Yellow:** the other rooms and pieces of the map that are visible from where your player is standing.
 - **Red:** a closed door. Click it and choose **Open Branch** to see, in yellow, what else would show if the door were open.
 
-> **Note: doors with glass or anything see-through.** You have to account for those yourself. The rooms behind such a door can be seen even while it is closed, but AutoLink and branches treat a closed door as a wall. Link those rooms with **Normal Link** (not into the door's branch), so they are drawn while the door is shut.
+> **Note: doors with glass or anything see-through.** You have to account for those yourself. The rooms behind such a door can be seen even while it is closed, but AutoLink and branches treat a closed door as a wall. Link those rooms with **Normal Link** (not into the door's branch), so they are drawn while the door is shut. Which is to say: **Close Branch**, then add the rooms that are visible through the glass as **Normal Link**s.
 
 Here on Genshd1, from a room with no links yet:
 
