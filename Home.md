@@ -180,84 +180,59 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ### If you see glitches: linking by hand
 
-If, as you walk the level in the game, rooms pop in or vanish, fix those links by hand. How it works:
+If, as you walk the level in the game, rooms pop in or vanish, fix those links by hand. An AvP level is split into **modules**: box-shaped volumes that never overlap. Standing in one, the game draws only the modules **linked** to it. Rooms behind a door are a **branch** of that door, drawn only while it is open. Fox's rule of thumb: keep 1,000 to 1,500 polygons linked in at any one time.
 
-An AvP level is split into **modules**: box-shaped volumes that never overlap. Standing in one, the game draws only the modules **linked** to it; that is what keeps a big level fast. Rooms behind a door are a **branch** of that door, drawn only while it's open. Fox's rule of thumb: keep 1,000 to 1,500 polygons linked in at any one time.
+Here on Genshd1, from a room with no links yet:
 
-1. **Mode > Module Linking.** Everything starts white.
-2. **Pick a room** (click: purple) and **Set Base** (right-click > Set Base, or **S**). It turns **blue**, and the rooms already linked to it show **yellow**.
-3. **Every room you can see from the base:** pick it, **Normal Link** (**N**). It turns yellow.
-4. **A door:**
-   - Pick the door itself and **Normal Link** it, *not* Branch Link.
-   - Pick the **first room behind the door** and **Branch Link** (**B**). The door turns **green**: it now holds a branch.
-   - While the door is green, **Normal Link** adds the next rooms *into* that branch.
-5. **Close Branch** (**C**) on the door when its branch is done. The door turns **red** and its rooms are hidden.
-   - **Note:** until you close it, every **Normal Link** keeps going *into* that branch. Close it before you go on linking the rooms on the main path.
-   - **Open Branch** (**O**) turns it green again, to add more rooms to that branch.
-6. **Delete Link** (**D**) takes the picked room's link off.
-7. **Next room:** pick it and **Set Base**. The previous base's links are written as you move on. Leaving the mode saves, like inteng (the first save of a sitting keeps your file as `.bak`).
-
-**Picking:** **Shift + click** picks several, **Delete + click** takes one off. **Shift + S** follows the camera: the module you stand in becomes the base (**S** stops it). You can click a module from outside it.
-
-**Doors:** only proximity doors, switch doors and lift doors ever open, so branches go on door modules; a branch on anything else stays closed forever. Green and red are only the editing state: in the game, open or closed is the door's own. Links go one way: what the room behind a door can see is set when that room is the base (**Add Reverse Links** copies links back).
-
-**Faster:** **AutoLink > Module** links the picked room by itself, and **AutoLink > Environment** links the whole level. **AutoLink > Delete Links** clears them first.
-
-**Seeing what you link:**
-- Views: **7** Filled, **8** Polyline, **9** Filled Polyline, **0** Mixed.
-- **V** draws only the linked rooms.
-- **H** hides the picked room, **U** shows every hidden room, **L** shows the last one hidden.
-- **J / K** change the view distance.
-
-**Colours:** base **blue**, linked **yellow**, a door holding a branch **green** (open) or **red** (closed), picked **purple**, not linked **white**.
-
-### The basics, in pictures
-
-**1. Mode > Module Linking.** From the hub, open **Mode** and choose **Module Linking**.
+**1. Mode > Module Linking.** Everything starts white.
 
 ![Mode > Module Linking](images/hub-mode-menu-v2.png)
 
 ① Mode > Module Linking
 
-**2. Select a module and set it as base.** Click a module to pick it: it turns purple and its name shows top left. **Right-click** opens the link menu; **Set Base** makes it the base.
+**2. Set the base.** Click a room (it turns purple), right-click > **Set Base** (**S**). It turns **blue**; the foot of the screen names it and counts its links.
 
-![Selecting a module and setting it as base](images/ml-pick-setbase-v2.png)
+![SHED06 set as base](images/ml-genshd-base-v2.png)
 
-① the picked module's name ② the picked module (purple) ③ Set Base ④ View Distance (J / K)
+① the base, SHED06 (blue) ② Current module: SHED06 (0 links)
 
-**3. A base set on a map that is already linked.** The base is **blue**, every module linked to it **yellow**, a module holding a **closed branch** **red**, and modules not linked to it stay **white**. The foot of the screen names the current module and its links.
+**3. Link every room you can see from it.** Click one, right-click > **Normal Link** (**N**). It turns yellow.
 
-![A base set on an already linked map](images/ml-base-linked-map.png)
+![Normal Link on a room seen from the base](images/ml-branch-1-normal-v2.png)
 
-① the base (blue) ② a linked module (yellow) ③ a closed branch's module (red) ④ not linked (white) ⑤ the current module and its links
+① Normal Link ② the room's name
 
-**4. Doors: opening a branch.** A door module holds a **branch**: the rooms the game draws *through* that door, only while it is open. **Red** means the branch is closed. Click the door to pick it (purple, its name top left), **right-click** and choose **Open Branch**. It turns **green** and its rooms show yellow again. While a branch is open, the next **Normal Link** goes *into* the branch; while it is closed, it links *after* the door. **Close Branch** turns it red again.
+**4. A door: Normal Link the door itself**, not Branch Link.
 
-![Picking a closed gate and opening its branch](images/ml-open-branch-v2.png)
+![Normal Link on the door](images/ml-branch-2-door-v2.png)
 
-① the picked door's name ② the door (picked) ③ Open Branch ④ the base (blue)
+① Normal Link on the door ② the door's name
 
-**5. Making a branch (it is not where you'd expect).** **Branch Link** does *not* go on the door. Walk up to the door with **Normal Link**, link the door itself with **Normal Link** too, then put **Branch Link** on the **first module behind the door**: the first room the door hides. The door then turns **green** (it holds the branch) and the rooms behind it are its branch.
+**5. Branch Link (B) on the first room behind the door.** The door turns **green**: it holds a branch, the rooms behind it. While it is green, Normal Link adds the next rooms *into* the branch.
 
-![Normal Link on the module in front of the door](images/ml-branch-1-normal-v2.png)
+![The door green, holding its branch](images/ml-branch-3-result-v2.png)
 
-① Normal Link on the module in front of the door ② its name
+① the door, green ② the branch's rooms
 
-![Normal Link on the door itself](images/ml-branch-2-door-v2.png)
+**6. Close Branch (C) on the door when its branch is done.** It turns **red** and its rooms are hidden. Until you close it, every Normal Link keeps going into the branch. **Open Branch (O)** reopens it, to add more rooms to it.
 
-① Normal Link on the door (not Branch Link) ② the door's name
+![The door red: its branch closed](images/ml-branch-4-closed-v2.png)
 
-![Branch Link on the first module behind the door: the door turns green](images/ml-branch-3-result-v2.png)
+① the door, red ② where its rooms were: hidden now ③ Close Branch done
 
-① the door, green: it holds the branch ② the rooms behind it, its branch (Branch Link went on the first of them)
+**7. Next room:** click it and **Set Base**; the previous base's links are written as you move on. Leaving the mode saves, like inteng (the first save of a sitting keeps your file as `.bak`). **Delete Link (D)** takes a picked room's link off.
 
-**6. Close the branch when it is done.** Pick the door, right-click > **Close Branch** (**C**). The door turns **red** and the rooms of its branch disappear: they are drawn only while the door is open. Until you close it, every **Normal Link** keeps going *into* the branch.
+**Picking:** **Shift + click** picks several, **Delete + click** takes one off. **Shift + S** follows the camera: the module you stand in becomes the base (**S** stops it). You can click a module from outside it.
 
-![After Close Branch: the door red, its branch's rooms hidden](images/ml-branch-4-closed-v2.png)
+**Doors:** only proximity doors, switch doors and lift doors ever open, so branches go on door modules; a branch on anything else stays closed forever. Green and red are only the editing state: in the game, open or closed is the door's own. Links go one way: what the room behind a door can see is set when that room is the base (**Add Reverse Links** copies links back).
 
-① the door, red: its branch closed ② where the branch's rooms were: hidden now ③ Close Branch done
+**Seeing what you link:** views **7** Filled, **8** Polyline, **9** Filled Polyline, **0** Mixed. **V** draws only the linked rooms. **H** hides the picked room, **U** shows every hidden room, **L** shows the last one hidden. **J / K** change the view distance.
 
-**7. AutoLink a single module.** Pick the room and choose **AutoLink > Module**. The editor takes inteng's pictures from inside the room (each colour is one module it can see) and shows them live in the corner while you keep moving the view. The counter counts the pictures; **right-click** cancels. When it ends, every module it saw is linked, doors and their branches included. **AutoLink > Environment** does the whole level.
+**Colours:** base **blue**, linked **yellow**, a door holding a branch **green** (open) or **red** (closed), picked **purple**, not linked **white**.
+
+### AutoLink, every item
+
+**A single module:** Pick the room and choose **AutoLink > Module**. The editor takes inteng's pictures from inside the room (each colour is one module it can see) and shows them live in the corner while you keep moving the view. The counter counts the pictures; **right-click** cancels. When it ends, every module it saw is linked, doors and their branches included. **AutoLink > Environment** does the whole level.
 
 ![AutoLink running on one module, its pictures live in the corner](images/ml-autolink-running-v2.png)
 
@@ -267,8 +242,6 @@ An AvP level is split into **modules**: box-shaped volumes that never overlap. S
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
 <p>Telling the game which rooms it may draw from where. Checked line by line against inteng, tested on your levels.</p>
-
-### AutoLink, every item
 
 - **Module / Environment:** the picked modules / every module, keeping their links and adding what is seen.
 - **Module (delete old) / Environment (delete old):** wipe their links first, then rebuild them.
