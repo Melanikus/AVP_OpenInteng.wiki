@@ -161,7 +161,9 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ## Module Linking
 
-**A new map, freshly imported:** **AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
+### A new map
+
+**AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
 
 ![AutoLink > Environment](images/ml-autolink-env-menu-v2.png)
 
@@ -171,14 +173,16 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ① the picture counter ② right-click cancels ③ AutoLink's pictures, live: each colour is one room it can see ④ AutoLink: running. **Wait until the pictures stop.**
 
-**A new room added to a map that's already linked:** pick the new room, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
+### A new module on an already linked map
+
+Pick the new module, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
 
 ![AutoLink > Add Reverse Links > Module on the new room](images/ml-reverse-links-v2.png)
 
 ① AutoLink > Add Reverse Links > Module ② the new room (picked), after AutoLink > Module ③ the rooms it can see, linked (yellow) ④ a door it can see, its branch closed (red)
 
 
-### If you see glitches: linking by hand
+### If you see glitches, linking by hand
 
 If, as you walk the level in the game, rooms pop in or vanish, fix those links by hand. An AvP level is split into **modules**: box-shaped volumes that never overlap. Standing in one, the game draws only the modules **linked** to it. Rooms behind a door are a **branch** of that door, drawn only while it is open. Fox's rule of thumb: keep 1,000 to 1,500 polygons linked in at any one time.
 
