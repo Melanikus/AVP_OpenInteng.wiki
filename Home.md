@@ -187,6 +187,20 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ① the picked door's name ② the door (picked) ③ Open Branch ④ the base (blue)
 
+**5. Making a branch (it is not where you'd expect).** **Branch Link** does *not* go on the door. Walk up to the door with **Normal Link**, link the door itself with **Normal Link** too, then put **Branch Link** on the **first module behind the door**: the first room the door hides. The door then turns **green** (it holds the branch) and the rooms behind it are its branch.
+
+![Normal Link on the module in front of the door](images/ml-branch-1-normal-v2.png)
+
+① Normal Link on the module in front of the door ② its name
+
+![Normal Link on the door itself](images/ml-branch-2-door-v2.png)
+
+① Normal Link on the door (not Branch Link) ② the door's name
+
+![Branch Link on the first module behind the door: the door turns green](images/ml-branch-3-result-v2.png)
+
+① the door, green: it holds the branch ② the rooms behind it, its branch (Branch Link went on the first of them)
+
 
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
