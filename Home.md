@@ -6,20 +6,612 @@ AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classi
 
 **New:** see [What's new](Whats-new) for the newest builds.
 
-## Chapters
+## Contents
 
-1. [Start here](Start-here)
-2. [The screen](The-screen)
-3. [Moving around and drawing](Moving-around-and-drawing)
-4. [Construction (the hub)](Construction-the-hub)
-5. [Module Linking](Module-Linking)
-6. [Adjacent Modules](Adjacent-Modules)
-7. [Path](Path)
-8. [Waypoint](Waypoint)
-9. [Strategy](Strategy)
-10. [Object Placement](Object-Placement)
-11. [Light Sourcing](Light-Sourcing)
-12. [Hierarchy (animation)](Hierarchy-animation)
-13. [Texture Map](Texture-Map)
-14. [Track Editing](Track-Editing)
-15. [Differences from inteng](Differences-from-inteng)
+1. [Start here](#start-here)
+2. [The screen](#the-screen)
+3. [Moving around and drawing](#moving-around-and-drawing)
+4. [Construction (the hub)](#construction-the-hub)
+5. [Module Linking](#module-linking)
+6. [Adjacent Modules](#adjacent-modules)
+7. [Path](#path)
+8. [Waypoint](#waypoint)
+9. [Strategy](#strategy)
+10. [Object Placement](#object-placement)
+11. [Light Sourcing](#light-sourcing)
+12. [Hierarchy (animation)](#hierarchy-animation)
+13. [Texture Map](#texture-map)
+14. [Track Editing](#track-editing)
+15. [Differences from inteng](#differences-from-inteng)
+
+---
+
+## Start here
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>AVP_OpenInteng is a level editor for <b>Aliens versus Predator</b> (2000). It does what Rebellion's own editor, <i>inteng</i>,
+did: link the level's modules, place objects and enemies, give them their behaviour, light the level, lay out the AI's paths and
+waypoints, animate the models. Every screen, menu, key, colour and word was traced from inteng's own code, so it behaves as inteng did.
+Where inteng had a bug, ours does what inteng meant to do, and says so (see <a href="Differences-from-inteng">Differences from inteng</a>).
+Geometry and textures are made in Blender with the BlendRIF plugin; everything else is done here.</p>
+<div><b>Status: alpha.</b> New builds arrive often. Each screen below says what works; each menu's table lists every
+item with its state in this build. Module Linking, AutoLink and Strategy are the most complete; Texture Map the least.</div>
+
+#### What you need
+
+<ul><li>Aliens versus Predator Classic installed. The editor reads the game's own data: shapes, textures, sounds.</li>
+<li>The editor in the game's <code>Tools</code> folder, beside inteng: <code>AVP_OpenInteng.exe</code>, its DLLs, <code>AVP_OpenInteng.ini</code>.</li>
+<li>inteng's own files in that folder: <code>inteng.exe</code>, <code>font16.fnt</code>, <code>font8.fnt</code>. The editor reads inteng's
+icons, shape names, light marker and fonts from them when it starts; none of inteng is copied into the editor. Without them it still
+works, with plain boxes and markers, and says so.</li></ul>
+
+#### Opening a level
+
+<ul><li>Double-click a <code>.rif</code>, drag it onto <code>AVP_OpenInteng.exe</code>, or right-click it, <b>Open with</b>, and pick the
+editor (tick "Always" once). Any level opens, from <code>avp_rifs</code>, <code>avp_huds</code> or your own folders.</li>
+<li>Started with no file it says <i>"Please load a rif file by double clicking on it"</i> and quits, as inteng did.</li>
+<li>It opens at the size in inteng's <code>IntengOptions.ini</code> (Screen Width / Height), kept within your monitor: a borderless window
+over the whole screen when it fills it, otherwise a normal window. <code>-r1280x720</code> and <code>-w</code> work as inteng's did
+(<code>-w</code>: always a normal window). The editor only reads that file; inteng keeps it.</li></ul>
+
+#### Saving
+
+<ul><li><b>Save</b> writes the level <b>you opened</b>, at its own place (for example <code>avp_rifs\Genshd1.rif</code>), so the game and
+inteng see your changes at once.</li>
+<li>The level <b>as you opened it this sitting</b> is kept beside it as <code>Genshd1.rif.bak</code>: however many saves you make, the
+<code>.bak</code> is the level from before you started.</li>
+<li>It writes safely: first to a temporary file in the same folder, which the game's own loader reads back, and only then is it swapped in.
+If anything fails, your file is untouched and the message says which file and why.</li>
+<li><b>Like inteng, it also saves by itself</b>, without asking: leaving Module Linking after changing links, Set Current, the end of
+AutoLink / Delete Links / Load from file / Add Reverse Links, leaving any mode, and leaving or quitting the hub after a change.
+Closing the window writes nothing. <span>next build</span></li>
+<li>Save is in each screen's first menu (Mode or File), and on the hub's <b>File, Save</b> (our addition: inteng's hub has none).</li></ul>
+
+#### Safety
+
+<p>Every file the editor reads is treated as hostile: a level, a shape file, a link file (.mlf), inteng's own exe and its ini. Each is
+size-checked and parsed strictly, and refused with a reason if anything is wrong. A refused edit changes nothing. The editor never
+runs anything from a level, never uses a name from inside a level as a path, and never connects to the network.</p>
+
+[Back to the contents](#contents)
+
+---
+
+## The screen
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<img src="images/hub.png" alt="Construction, the hub: a selected object in orange, inteng's own lines top left" width="1008">
+
+The hub on a level: inteng's lines top left, a selected object orange, the bar hidden.
+<ol><li value="1">inteng's lines: Frame Rate, Speed and View Distance. The menu bar is hidden until the pointer touches the top edge or Ctrl is held.</li><li value="2">The selected object, drawn orange as inteng draws a selection on the hub.</li><li value="3">Only what lies within the view distance is drawn (H / N change it).</li></ol>
+
+<p>The editor looks like inteng: a black view, inteng's white lines of text top left, and inteng's menus. Everything is drawn in
+<b>inteng's own font</b> (<code>font16.fnt</code>), crisp, one pixel per dot.</p>
+
+#### The menu bar
+
+<ul><li>Hidden until the pointer touches the <b>top edge</b> of the screen, or <kbd>Ctrl</kbd> is held; it stays while the pointer is on it.</li>
+<li>Blue, with white words; the item under the pointer is <b>orange</b>; an item that is "on" is <b>yellow</b>; the access letter is underlined.
+A row with a triangle opens a <b>sub-menu</b> (for example <b>Mode, Strategy Data</b>: Normal / No Textures).</li>
+<li>Click a title to open it. Once one is open, moving onto another title opens that one.</li>
+<li>Menus and dialogs are drawn over everything; while a menu is up, inteng's lines aren't drawn.</li>
+<li>Screens inteng built in code (Strategy, Path, Waypoint, Hierarchy, Texture Map, Track Editing) have <b>two bars</b>, as inteng had;
+a row too long for the window wraps onto another row. A <b>right click</b> in the view opens the screen's own pop-up menu at the pointer.</li></ul>
+
+#### Dialogs and messages
+
+<p>inteng's own windows: black, white frame, red title band, blue buttons. Its questions, lists, number boxes and message boxes appear
+where inteng showed them, with its words. <kbd>Return</kbd> and <kbd>Esc</kbd> behave as in inteng.</p>
+
+#### Help
+
+<p>Each screen's <b>Help</b> shows inteng's own help pages, laid out as inteng did; click to go on. Nothing else is drawn over them.</p>
+
+#### What's ours
+
+<p>Two small things inteng didn't have: the line at the <b>bottom left</b> saying what the last command did, and the <b>field panel</b> (top
+right) showing the fields of whatever is selected.</p>
+
+[Back to the contents](#contents)
+
+---
+
+## Moving around and drawing
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>inteng's own keys. <b>Help, Keys</b> lists them on every screen.</p>
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>A / Z</kbd></td><td>Forward / back, a step at a time</td></tr><tr><td><kbd>Shift+A</kbd></td><td>Speed up the longer you hold it; let go and you keep gliding</td></tr><tr><td><kbd>Shift+Z</kbd></td><td>Slow down</td></tr><tr><td><kbd>Space</kbd></td><td>Stop gliding</td></tr><tr><td><kbd>C (held)</kbd></td><td>Freeze the camera</td></tr><tr><td><kbd>Arrows</kbd></td><td>Move sideways and up / down</td></tr><tr><td><kbd>Numpad</kbd></td><td>Turn and look</td></tr><tr><td><kbd>] / [</kbd></td><td>Speed up / slow down (kept between sessions)</td></tr><tr><td><kbd>F1 - F10</kbd></td><td>Jump to a saved camera</td></tr><tr><td><kbd>Shift+F1 - F10</kbd></td><td>Save the camera there ("Camera position saved")</td></tr></tbody></table></div>
+<p>Any plain move key stops a glide. The view is drawn at most 25 times a second, as inteng.</p>
+
+#### View distance
+
+<p>Like inteng, the hub and Module Linking draw only what lies within the <b>view distance</b>: one setting for every screen, kept
+between sessions. On the hub <kbd>H</kbd> / <kbd>N</kbd> change it; in Module Linking and Adjacent Modules <kbd>J</kbd> / <kbd>M</kbd>.
+The starting value, 2 on the counter, is 10 metres.</p>
+
+#### Drawing
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>7</kbd></td><td>Filled</td></tr><tr><td><kbd>8</kbd></td><td>Polyline: every polygon as lines</td></tr><tr><td><kbd>9</kbd></td><td>Filled polyline</td></tr><tr><td><kbd>0</kbd></td><td>Mixed</td></tr><tr><td><kbd>B</kbd></td><td>Gouraud shading on / off</td></tr><tr><td><kbd>Ctrl+B</kbd></td><td>Headlight: a light on the camera</td></tr></tbody></table></div>
+
+[Back to the contents](#contents)
+
+---
+
+## Construction (the hub)
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>The first screen: from here <b>Mode</b> goes to every other screen, and each screen's <b>Exit</b> comes back here.</p>
+<ul><li>A click selects a module or object: it turns <b>orange</b>, with its name and data in inteng's lines.</li>
+<li><b>File</b>: Quit, Save (ours), Write Asc File (and Doors closed).</li>
+<li><b>Mode</b>: Texture Map, Module Linking, Adjacent Modules, Light Sourcing, Object Placement, Waypoint, Path, Hierarchy, Strategy Data
+(a sub-menu: Normal / No Textures).</li>
+<li><b>Object</b>: Find Object, Find Small Modules, Set Base Module, Change Object Type. <b>Shape</b>: move the centre, Recalculate
+Normals and Extents, Merge Objects, Delete Module's Data. <b>Miscellaneous</b>: polygon tools (Merge, Split, Unmerge, Module Overlaps,
+Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon View Distance.</li>
+<li>Nothing you selected in another mode stays selected here, as inteng.</li></ul>
+<details><summary><span>Every menu item and its state</span> <span><b>31</b> work · <b>4</b> not built yet · of 35</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>File</td><td>Quit</td><td><span>Works</span></td></tr><tr><td>File</td><td>Write C File</td><td><span>Not built yet</span></td></tr><tr><td>File</td><td>Write Asc File</td><td><span>Works</span></td></tr><tr><td>File</td><td>Write Asc File (Doors closed)</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Texture Map</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Module Linking</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Adjacent Modules</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Light Sourcing</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Object Placement</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Waypoint</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Path</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Hierarchy</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Strategy Data</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Normal</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>No Textures</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find Object</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find Small Modules</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Set Base Module</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Change Object Type</td><td><span>Not built yet</span></td></tr><tr><td>Object</td><td>Module</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Placed</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Delete Module's Data</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Merge Objects</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Fix tears between Objects (Selected)</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Fix tears between Objects (All)</td><td><span>Works</span></td></tr><tr><td>Shape</td><td>Recentre Shape</td><td><span>Not built yet</span></td></tr><tr><td>Shape</td><td>Move centre to top</td><td><span>Works</span></td></tr><tr><td>Shape</td><td>Move centre to bottom</td><td><span>Works</span></td></tr><tr><td>Miscellaneous</td><td>Keys - Movement</td><td><span>Works</span></td></tr><tr><td>Miscellaneous</td><td>Keys - Mode</td><td><span>Works</span></td></tr><tr><td>Miscellaneous</td><td>Module Overlaps</td><td><span>Works</span></td></tr><tr><td>Miscellaneous</td><td>Recalculate Normals and Extents</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Select by polygons</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Prefer .BMP over .RIM</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Use Polygon View Distance</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Module Linking
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>Telling the game which rooms it may draw from where. Checked line by line against inteng, tested on your levels.</p>
+
+#### What it is for
+
+<p>An AvP level is split into <b>modules</b>: box-shaped volumes that never overlap. Standing in a module, the game draws only the
+modules <b>linked</b> to it; that is what keeps a big level fast. Module Linking is where each module's list is made, by hand or
+with <b>AutoLink</b>. Fox's rule of thumb: keep 1000 to 1500 polygons linked in at any one time.</p>
+
+#### The colours
+
+<img src="images/branchopen.png" alt="Module Linking on Invasion: a base, a link, and a branch made on a door" width="1008">
+
+Invasion: gARAGDOR as base, a branch on a door module, the room behind it inside the branch.
+<ol><li value="1">The base module (blue): the one whose links you are editing.</li><li value="2">A link that holds a branch (green): a door module.</li><li value="3">The module inside the branch (yellow): drawn by the game only while that door is open.</li><li value="4">What the last command did.</li></ol>
+
+<div><table><thead><tr><th>Colour</th><th>Meaning</th></tr></thead><tbody><tr><td>White lines</td><td>Not linked to the base: the game won't draw it from there.</td></tr><tr><td>Purple</td><td>A module you picked (click). It stays purple until a link command uses it; a picked module is purple even if it is on a branch.</td></tr><tr><td>Blue</td><td>The <b>base</b>: the module whose list you are editing (<kbd>S</kbd>).</td></tr><tr><td>Yellow</td><td>Linked to the base.</td></tr><tr><td>Green</td><td>A link that holds a <b>branch</b>, open in the editor (its rooms shown).</td></tr><tr><td>Red</td><td>A branch closed in the editor (its rooms hidden).</td></tr></tbody></table></div>
+
+#### Linking by hand
+
+<ol><li><b>Mode, Module Linking</b>. The level turns into white lines. Your picks and switches from last time are cleared, as inteng does.</li>
+<li>Click a module (purple), press <kbd>S</kbd>: it becomes the <b>base</b> (blue); its links show yellow.</li>
+<li>Click a white module and press <kbd>N</kbd>: linked (yellow). Click a linked one and <kbd>D</kbd>: unlinked. <kbd>Shift</kbd>+click
+picks several; <kbd>Delete</kbd>+click un-picks one.</li>
+<li>Doors and lifts are picked like any module. You can click a module from outside it.</li>
+<li>Pick the next base and repeat. <kbd>Shift+S</kbd> follows the camera (the module you stand in becomes the base); <kbd>S</kbd> stops it.</li>
+<li>The <b>right mouse button</b> opens the link menu at the pointer.</li>
+<li>Leave with <b>Mode, Exit</b>, then save: from the next build Exit saves the links by itself, as inteng did.</li></ol>
+
+#### Branches: rooms seen through a door
+
+<p>A <b>branch</b> is a link on a <b>door module</b> that carries its own list: the rooms behind that door. In the game, while the door is
+<b>open</b> (from the moment it starts opening until it is fully shut) those rooms are drawn; while it is <b>closed</b> they are skipped.
+Only proximity doors, switch doors and lift doors ever open, so put branches on door modules: a branch on anything else counts as closed
+forever.</p>
+<ol><li>With the corridor as base, click the door module, press <kbd>B</kbd> (<b>Link, Branch</b>): the door turns green.</li>
+<li>Click the room behind the door and press <kbd>N</kbd>: it goes <b>into the branch</b> (yellow).</li>
+<li><kbd>C</kbd> closes the branch (red): its rooms are hidden and the next <kbd>N</kbd> links <b>after</b> the door instead. <kbd>O</kbd>
+opens it again. <b>Branch, View / Hide</b> only show or hide a branch's rooms.</li></ol>
+
+<img src="images/branchclosed.png" alt="The same branch closed (C)" width="1008">
+
+The same branch closed with C: the door red, the room behind it no longer shown.
+<ol><li value="1">The branch closed: the door module turns red and its rooms are no longer shown (white).</li></ol>
+
+<p>Green and red are editing states: in the game, open and closed is the door's own state. Links go one way: what the room behind the
+door can see is set when that room is the base; <b>AutoLink, Add Reverse Links</b> copies links back the other way.</p>
+
+#### AutoLink
+
+<img src="images/autolink.png" alt="AutoLink &gt; Environment running on Invasion" width="1008">
+
+AutoLink, Environment on Invasion: the doorway pictures fill the corner as they are taken.
+<ol><li value="1">The counter (the module being linked) and &quot;Right click to cancel&quot;, as inteng shows them.</li><li value="2">The doorway pictures, each in its tile, filling from the bottom right as they are taken: every module in its own colour.</li><li value="3">The view stays live: you can keep looking around while it runs.</li></ol>
+
+<p>AutoLink works the links out by itself, inteng's way: for each module it stands the camera in every doorway to a neighbour and takes
+pictures (straight through, four turned, two shifted), with every module drawn in its own colour; every module seen is linked. A door's
+rooms are pictured again through the door and go in as that door's <b>branch</b>, closed. It runs on its own: the view stays live, the
+pictures fill the bottom-right corner, and a <b>right click</b> stops it before the next module. A whole level takes seconds.</p>
+<ul><li><b>Module</b> / <b>Environment</b>: the picked modules / every module, keeping their links and adding what is seen.</li>
+<li><b>Module (delete old)</b> / <b>Environment (delete old)</b>: wipe their links first, then rebuild them.</li>
+<li><b>Delete Links: Module / Environment</b>: wipe without linking; Environment asks first.</li>
+<li><b>Load from file</b>: takes saved views from a <code>.mlf</code> beside the level, one picture per view.</li>
+<li><b>Set Visibility</b>: a distance in metres beyond which a seen module isn't linked.</li>
+<li><b>Add Reverse Links</b>: Module / Environment.</li></ul>
+<p>inteng's AutoLink only works on a 16-bit display (it reads the pictures back as 16-bit colours); ours reads them in 32-bit and works on
+any PC. inteng showed only the counter; the pictures in the corner are ours.</p>
+
+#### Seeing how much is linked
+
+<p><b>Base, Show All</b> colours every module by how many polygons it has linked in, with the legend until <kbd>Esc</kbd> or a click:
+0-1199 green, 1200-1499 blue, 1500-1999 orange, 2000 and up red.</p>
+
+#### Keys
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>Left click</kbd></td><td>Pick the module under the pointer</td></tr><tr><td><kbd>Shift+click / Delete+click</kbd></td><td>Add a pick / take one off</td></tr><tr><td><kbd>S</kbd></td><td>Set the picked module as the base</td></tr><tr><td><kbd>Shift+S</kbd></td><td>Follow the camera (S stops it)</td></tr><tr><td><kbd>N</kbd></td><td>Normal link</td></tr><tr><td><kbd>B</kbd></td><td>Branch link</td></tr><tr><td><kbd>D</kbd></td><td>Delete the link</td></tr><tr><td><kbd>C / O</kbd></td><td>Close / open the branch</td></tr><tr><td><kbd>H / U / L</kbd></td><td>Hide the picked modules / un-hide all / un-hide the last</td></tr><tr><td><kbd>V</kbd></td><td>Only draw linked modules</td></tr><tr><td><kbd>J / M</kbd></td><td>View distance up / down</td></tr><tr><td><kbd>7 / 8 / 9 / 0</kbd></td><td>Filled / polyline / filled polyline / mixed</td></tr><tr><td><kbd>Right click</kbd></td><td>The link menu at the pointer</td></tr></tbody></table></div>
+<p>On entry, links that name something that isn't a module are cleaned out and the branches renumbered, as inteng does (only Caverns_A
+has any).</p>
+<details><summary><span>Every menu item and its state</span> <span><b>42</b> work · <b>2</b> not built yet · 1 did nothing in inteng · of 45</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>AutoLink</td><td>Module</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Environment</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Set Visiblity</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Add Reverse Links</td><td><span>Not built yet</span></td></tr><tr><td>AutoLink</td><td>Environment</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Module</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Load from file</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Module (delete old)</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Environment (delete old)</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Delete Links</td><td><span>Not built yet</span></td></tr><tr><td>AutoLink</td><td>Module</td><td><span>Works</span></td></tr><tr><td>AutoLink</td><td>Environment</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Normal</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Branch</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Branch</td><td>View</td><td><span>Works</span></td></tr><tr><td>Branch</td><td>Hide</td><td><span>Works</span></td></tr><tr><td>Branch</td><td>Close Branch</td><td><span>Works</span></td></tr><tr><td>Branch</td><td>Open Branch</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Polyline</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Filled Polyline</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Filled</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Mixed</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Toggle View Distance</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Only Draw Linked Modules</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Set Current</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Show All</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Show Poly Counts</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Select With Centres</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Hide</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Un-hide last</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Un-hide all</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit + New Adjacencies</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit + All Adjacencies</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Help</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Link with AVP</td><td><span>Did nothing in inteng either</span></td></tr><tr><td></td><td>Normal Link</td><td><span>Works</span></td></tr><tr><td></td><td>Branch Link</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Link</td><td><span>Works</span></td></tr><tr><td></td><td>Close Branch</td><td><span>Works</span></td></tr><tr><td></td><td>Open Branch</td><td><span>Works</span></td></tr><tr><td></td><td>View Branch</td><td><span>Works</span></td></tr><tr><td></td><td>Hide Branch</td><td><span>Works</span></td></tr><tr><td></td><td>Set Base</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Adjacent Modules
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>The AI's map of the level: for each module, the modules next to it and the <b>entry points</b> where you cross from one to the other.
+The game builds its AI module graph from these, so aliens and NPCs find their way room to room when you can't see them.</p>
+<ul><li><b>Base, Set Current</b> a module; <b>Link, Add / Delete</b> its neighbours.</li>
+<li><b>Recalculate Entry Points</b>: inteng's own computation (it matches the stock levels).</li>
+<li><b>Find Not Done</b>: the modules with no neighbours yet. <b>Show All</b>: which modules have a list.</li>
+<li>Leaving Module Linking with <b>Exit + New Adjacencies</b> / <b>Exit + All Adjacencies</b> works these out for you.</li></ul>
+<details><summary><span>Every menu item and its state</span> <span><b>11</b> work · 1 did nothing in inteng · of 12</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Copy from VModules</td><td><span>Did nothing in inteng either</span></td></tr><tr><td>Base</td><td>Set Current</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Show All</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Find Not Done</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Polyline</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Filled Polyline</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Select by polygons</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle View Distance</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Recalculate Entry Points</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Path
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p><b>Patrol routes.</b> A path is a named route through modules; an enemy or a generator follows it once its strategy is given that
+path (<b>Select Path</b> in Strategy) with a patrolling mission.</p>
+<ol><li><b>Create Path</b> (an optional name). It takes a number no other path uses.</li>
+<li>Click modules and <b>Add Module</b> (<kbd>L</kbd>): the route between them is filled in with the modules in between, as inteng did.</li>
+<li><b>Delete Module</b> takes the last one off. <b>Properties</b>: loop, or back and forth. <b>Select Path</b>, <b>Delete Path</b>.</li></ol>
+<details><summary><span>Every menu item and its state</span> <span><b>8</b> work · of 8</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Keys</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Select Path</td><td><span>Works</span></td></tr><tr><td></td><td>Properties</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Module</td><td><span>Works</span></td></tr><tr><td></td><td>Create Path</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Path</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Waypoint
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<img src="images/waypoint.png" alt="Waypoint mode: the three views with boxes and links (an earlier build's picture)" width="1008">
+
+Waypoint mode on Invasion: boxes, links, the current and base waypoints.
+<ol><li value="1">The second bar: this page's commands (Set Base, Add Link of each kind, Delete...). Long bars wrap onto another row.</li><li value="2">Top view: waypoint boxes green, links white and cyan.</li><li value="3">Side view.</li><li value="4">Front view. A box face can be dragged in any of the three views.</li><li value="5">The 3D view.</li><li value="6">The current waypoint (yellow) and the base waypoint (red).</li></ol>
+
+<p><b>Walking inside a room.</b> Waypoints are boxes inside a module that NPCs move between to get round obstacles, and the links between
+them. (Path is the route between rooms; Adjacent Modules the map of the rooms.)</p>
+<ol><li>Click a module, then <b>Edit Module</b>. <b>Show Alien / Ground</b> waypoints.</li>
+<li><b>Create Waypoint</b> (at the view), <b>Set Base</b>, click another waypoint, then <b>Add Link</b> of the kind you want (normal, one
+way, alien, deviation...). <kbd>,</kbd> and <kbd>.</kbd> step through the waypoints.</li>
+<li><b>Edit Extents</b>: type the box, or drag a face in any of the three views.</li></ol>
+<details><summary><span>Every menu item and its state</span> <span><b>28</b> work · of 28</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Show Alien Waypoints</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Show Ground Waypoints</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Fly</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Recalculate all</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Module</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Remove Module</td><td><span>Works</span></td></tr><tr><td></td><td>Set Base</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Extents</td><td><span>Works</span></td></tr><tr><td></td><td>Create Waypoint</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Waypoint</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Add Can Crawl</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Remove Can Crawl</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Alien</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Deviation allowed</td><td><span>Works</span></td></tr><tr><td></td><td>Add Link</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Link</td><td><span>Works</span></td></tr><tr><td></td><td>Finish Linking</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Link - 1 way</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Alien Link</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Alien Link - 1 way</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Deviation Link</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Deviation Link - 1 way</td><td><span>Works</span></td></tr><tr><td></td><td>Finish Extent Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Reset Waypoint Centre</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Strategy
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>Giving things their behaviour: doors, lifts, switches, enemies, generators, messages, objectives. Go in with
+<b>Mode, Strategy Data, Normal</b> (or <b>No Textures</b>: the level as white lines, easier to click through).</p>
+
+#### Picking and assigning
+
+<ol><li><b>Click</b> an object: it becomes the current object (red), its name and "ID" top left. Objects with a strategy are green.
+Icons count too: a V (virtual object), an S (sound), a G (generator), a skull (enemy).</li>
+<li><b>Assign Strategy</b> (bar or right click): inteng's <i>Select Strategy</i> window offers only the kinds that object can take. An
+object that has one asks <i>"Would you like to replace it?"</i>.</li>
+<li>The kind's <b>view</b> opens: its lines, as inteng drew them. Click a line to change it; the keys at the bottom do the rest.
+<kbd>Esc</kbd> or a right click ends the view.</li>
+<li><b>Edit Strategy</b> opens it again; <b>Copy Strategy</b> to other objects; <b>Delete Strategy</b>; <b>Delete Multiple</b> by kind.</li>
+<li><b>Find Object</b> lists every object with a strategy and every virtual object; <b>Find Errors</b> repairs targets that no longer exist.</li></ol>
+
+#### The kinds
+
+<div><table><thead><tr><th>Kind</th><th>Taken by</th><th>What it does</th></tr></thead><tbody><tr><td>Door (50)</td><td>a module</td><td>Opens by proximity or by a switch; can start locked.</td></tr><tr><td>Lift (51), Airlock (57)</td><td>a module</td><td>A lift with its doors and call switches.</td></tr><tr><td>Platform Lift (54)</td><td>a placed object</td><td>A platform moving on its track.</td></tr><tr><td>Switch Door (59)</td><td>a module</td><td>A door moved only by its switch.</td></tr><tr><td>Binary Switch (52)</td><td>a placed or virtual object</td><td>On / off, sending a request to one target. Properties (P): timer, delays, wait, toggle, security, rest state, the off message.</td></tr><tr><td>Linked Switch (61)</td><td>a placed or virtual object</td><td>A switch that only works when its linked switches are in the right state.</td></tr><tr><td>Multi Switch (66)</td><td>a virtual object</td><td>One switch, many targets, each with its own request. <span>next build</span></td></tr><tr><td>Area Switch (68)</td><td>a virtual object</td><td>A Multi Switch fired by the player entering its area. <span>coming</span></td></tr><tr><td>Lighting Effects (64)</td><td>a module</td><td>Lights that flicker, pulse or switch.</td></tr><tr><td>Placed Object (62)</td><td>a placed object</td><td>Destructible, pickups, what breaking it sends.</td></tr><tr><td>Fan (75)</td><td>a placed object</td><td>Spins up and down, pushes with its wind.</td></tr><tr><td>Track Object (72 / 80)</td><td>a placed object</td><td>Moves on its track; 80 can be destroyed.</td></tr><tr><td>Hierarchy Object (76)</td><td>a placed hierarchy</td><td>An animated model (Invasion's dropship) and its sequences.</td></tr><tr><td>Enemy (69)</td><td>an enemy</td><td>Its mission (stand, hunt, patrol a path...).</td></tr><tr><td>Generator (79)</td><td>a generator</td><td>Its mission and path for what it makes.</td></tr><tr><td>Mission Objective (70)</td><td>a virtual object</td><td>An objective, its text, and what completing it changes.</td></tr><tr><td>Message (73)</td><td>a virtual object</td><td>A line of text when triggered (and a video, see below).</td></tr><tr><td>Volume of Death (77)</td><td>a virtual object</td><td>A box that kills what enters it.</td></tr><tr><td>Self Destruct (78)</td><td>a virtual object</td><td>The countdown, in seconds.</td></tr></tbody></table></div>
+<p>Console (63) and Teleport (67) can be edited when a level already has them, but the game sets nothing up for them: they do nothing in AvP.</p>
+
+#### Switches, doors and lifts: making things happen
+
+<img src="images/switchform.png" alt="Strategy: a Binary Switch's view (opslev01 on Genshd1) with P, Switch Properties, open" width="1008">
+
+A Binary Switch's view with its Switch Properties (P) open.
+<ol><li value="1">The switch's view: its rest state, mode, off message and target.</li><li value="2">Switch Properties (P): the mode (timer, delays, wait, toggle), security, rest state and what switching off sends.</li><li value="3">The view's keys: E the target's request page, P properties, T change the target.</li></ol>
+
+<ol><li>Give the door (or lift) its strategy. To start it locked, set it so in its view.</li>
+<li>Give the switch its strategy (Binary, Linked or Multi). <kbd>T</kbd> then a click picks its <b>target</b> (<kbd>Ctrl</kbd> picks from a list).</li>
+<li><kbd>E</kbd> opens the <b>target's request page</b>: what the switch tells it (open, close, toggle, lock, unlock: the choices depend on
+the target's kind). A Multi Switch sets one per target.</li>
+<li><kbd>P</kbd>: the switch's properties (timer, delays, wait, toggle, security, rest state, what switching off sends).</li></ol>
+<p>Chains work too: a switch can target another switch or a Multi Switch, and a Mission Objective can be completed by a switch.</p>
+
+#### Virtual objects
+
+<p>Objects with no shape, for switches, messages, objectives and volumes: <b>Create Virtual Object</b> above, below, left, right, in front
+of or behind the current object (0.6 m past its side). <b>Destroy Virtual Object</b> removes one.</p>
+
+#### A video in your level
+
+<p>The game already plays videos on screens in a level, no code needed: any texture whose name contains <code>FMVs</code> becomes a video
+surface, and a <b>Message</b> strategy set to <i>Activate and Display</i> plays <code>FMVs\message&lt;N&gt;.smk</code> on them, where N is the
+message's number. A switch targeting that message starts it. Videos must be Smacker (<code>.smk</code>) files; an mp4 can be converted
+with RAD's Video Tools. Video screen objects are an object type in Object Placement.</p>
+<details><summary><span>Every menu item and its state</span> <span><b>35</b> work · of 35</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Module flags</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Stability flags</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Find Object</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Find Errors</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Reset fan wind speed</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Help</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Object selection</td><td><span>Works</span></td></tr><tr><td></td><td>Save</td><td><span>Works</span></td></tr><tr><td></td><td>Copy Strategy</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Strategy</td><td><span>Works</span></td></tr><tr><td></td><td>Assign Strategy</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Strategy</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Here</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Above</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Below</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Left</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Right</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Front</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Behind</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Destroy Virtual Object</td><td><span>Works</span></td></tr><tr><td>Create Virtual Object</td><td>Delete Multiple Strategies</td><td><span>Works</span></td></tr><tr><td>Add Flag</td><td>Airduct</td><td><span>Works</span></td></tr><tr><td>Add Flag</td><td>Stair</td><td><span>Works</span></td></tr><tr><td>Add Flag</td><td>Sky Visible</td><td><span>Works</span></td></tr><tr><td>Add Flag</td><td>Fogged</td><td><span>Works</span></td></tr><tr><td>Remove Flag</td><td>Airduct</td><td><span>Works</span></td></tr><tr><td>Remove Flag</td><td>Stair</td><td><span>Works</span></td></tr><tr><td>Remove Flag</td><td>Sky Visible</td><td><span>Works</span></td></tr><tr><td>Remove Flag</td><td>Fogged</td><td><span>Works</span></td></tr><tr><td>View Flag</td><td>Airduct</td><td><span>Works</span></td></tr><tr><td>View Flag</td><td>Stair</td><td><span>Works</span></td></tr><tr><td>View Flag</td><td>Sky Visible</td><td><span>Works</span></td></tr><tr><td>View Flag</td><td>Fogged</td><td><span>Works</span></td></tr><tr><td>View Flag</td><td>Stop Flag View</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Object Placement
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>Placing and editing objects: weapons and pickups, switches, NPCs, generators, sounds, particles, the player's start, placed models.</p>
+
+#### Placing
+
+<ul><li>Every <b>Create</b> asks <i>Name Object</i> first. Ready-made lists make weapons, ammo, lights and pickups at the view.</li>
+<li><b>Create, With shape</b>: the <b>Shape Chooser</b> lists the level's shapes; <kbd>Return</kbd> takes one, <kbd>Esc</kbd> leaves.</li>
+<li><b>Create AVP generator, Bad Guy, Player start, Sound, Particle Generator, Light (Bulb / Simple / Mine)</b>: made at the view.</li>
+<li><b>Find</b> is inteng's Select Object list; <b>Duplicate</b> as inteng; <b>Delete</b>.</li></ul>
+
+#### Moving
+
+<p><kbd>F</kbd> flies the selected object with the camera (<kbd>F</kbd> again drops it); <b>Gravity</b> drops it to the floor;
+<b>Rescale</b>, <b>Replace shape</b>, <b>Move rel. to poly</b>; the split views show it from three sides.</p>
+
+#### Editing: inteng's own windows
+
+<img src="images/gensettings.png" alt="Object Placement: a generator's Edit, inteng's Generator Settings" width="1008">
+
+A generator's Edit: inteng's Generator Settings window.
+<ol><li value="1">Who it makes: the marine, civilian and alien weightings.</li><li value="2">How fast: the global times, or the generator's own rates and Max NPCs.</li><li value="3">When and where: Multiplayer start and modes, and the difficulty levels it appears on.</li></ol>
+
+<ul><li><b>Generator Settings</b>: who it makes (weightings), how fast (global times or its own rates, Max NPCs), multiplayer and difficulty.</li>
+<li><b>Sound Edit</b>: the sound from the game's own sound list (Play to hear it), its inner and outer range, volume and flags. Placed sounds
+play in the view: each starts when made or edited, and stops beyond its outer range.</li>
+<li><b>Edit object properties</b> for an enemy (its type and that type's own fields) and <b>Particle generator properties</b>
+<span>next build</span>.</li>
+<li>A simple object's type includes <b>Video Screen</b> (see Strategy, <a href="Strategy">A video in your level</a>).</li></ul>
+
+#### Alternate locations and tracks
+
+<p><b>Alternate locations</b>: Add new, Delete Current, Assign Group Number, Next, Prev, Change shown location. <b>Edit Track</b> opens
+Track Editing; <b>Copy / Paste Track</b>.</p>
+<details><summary><span>Every menu item and its state</span> <span><b>56</b> work · <b>2</b> not built yet · 3 did nothing in inteng · of 61</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Save</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Acoustic Mode</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Rescale</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Replace shape</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Edit Track</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Copy Track</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Paste Track Relative</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Paste Track Absolute</td><td><span>Works</span></td></tr><tr><td>Create</td><td>With shape</td><td><span>Not built yet</span></td></tr><tr><td>Create</td><td>Choose</td><td><span>Works</span></td></tr><tr><td>Create</td><td>Selected</td><td><span>Works</span></td></tr><tr><td>Create</td><td>AVP generator</td><td><span>Works</span></td></tr><tr><td>Create</td><td>AVP Bad Guy</td><td><span>Works</span></td></tr><tr><td>Create</td><td>Player starting position</td><td><span>Works</span></td></tr><tr><td>Create</td><td>Sound</td><td><span>Works</span></td></tr><tr><td>Create</td><td>Particle Generator</td><td><span>Works</span></td></tr><tr><td>Alt Locations</td><td>Add new</td><td><span>Works</span></td></tr><tr><td>Alt Locations</td><td>Delete Current</td><td><span>Works</span></td></tr><tr><td>Alt Locations</td><td>Assign Group Number</td><td><span>Works</span></td></tr><tr><td>Alt Locations</td><td>Next</td><td><span>Works</span></td></tr><tr><td>Alt Locations</td><td>Prev</td><td><span>Works</span></td></tr><tr><td>Alt Locations</td><td>Change shown location (all objects)</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Snap To Vertex</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit without shape</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit with shape</td><td><span>Works</span></td></tr><tr><td>Show</td><td>All Shapes</td><td><span>Did nothing in inteng either</span></td></tr><tr><td>Show</td><td>Sprites</td><td><span>Did nothing in inteng either</span></td></tr><tr><td>Show</td><td>Dynamic Objects</td><td><span>Did nothing in inteng either</span></td></tr><tr><td>Create Weapon</td><td>Pulse Rifle</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Smartgun</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Flame Thrower</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Sadar</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Grenade Launcher</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Minigun</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Pistol</td><td><span>Works</span></td></tr><tr><td>Create Weapon</td><td>Skeeter</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Pulse Rifle</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Pulse Rifle Grenade</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Smartgun</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Flame Thrower</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Sadar</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Grenade Launcher</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Minigun</td><td><span>Works</span></td></tr><tr><td>Create Ammo</td><td>Speargun</td><td><span>Works</span></td></tr><tr><td>Create Light</td><td>Bulb</td><td><span>Works</span></td></tr><tr><td>Create Light</td><td>Simple</td><td><span>Works</span></td></tr><tr><td>Create Light</td><td>Mine</td><td><span>Works</span></td></tr><tr><td>Create Other</td><td>Armour (small)</td><td><span>Works</span></td></tr><tr><td>Create Other</td><td>Stimpack</td><td><span>Works</span></td></tr><tr><td>Create Other</td><td>Predator Field Charge</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Light Sourcing
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<div>
+
+<img src="images/lighton.png" alt="Light Sourcing: a red light on (an earlier build's picture)" width="1008">
+
+A red light on.
+<ol><li value="1">The selected light, in inteng's units: brightness in %, spread in degrees, range in metres.</li></ol>
+
+<img src="images/lightoff.png" alt="The same light toggled off" width="1008">
+
+The same light toggled off.
+<ol><li value="1">Toggle only changes which lights count; the level file is not changed until Save Intensities.</li></ol>
+
+</div>
+<p>Lighting the level: the editor works out every vertex's light with <b>inteng's own calculation</b>, shadows included; on the stock levels
+it gives back the light values the levels store.</p>
+
+#### Making lights
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>D</kbd></td><td>Drop a new light at the camera, facing where you look</td></tr><tr><td><kbd>C</kbd></td><td>Copy the selected light</td></tr><tr><td><kbd>V</kbd></td><td>Paste the copied light at the camera</td></tr><tr><td><kbd>R</kbd></td><td>Remove the selected light</td></tr></tbody></table></div>
+<p>Lights can also be placed objects: <b>Object Placement, Create, Light</b> (Bulb, Simple, Mine).</p>
+
+#### The job
+
+<ol><li><b>Select, Light</b>, then click near a light: its fields in inteng's units (brightness %, spread in degrees, range in metres).</li>
+<li><b>Toggle on/off</b>, <b>Switch all on</b>: which lights count (the level file isn't changed until you save the intensities).</li>
+<li><b>Doors, Close / Open</b>: which state of the doors gets lit.</li>
+<li><b>Save Intensities for Game</b> (or <b>for Tools</b>) writes every module's vertex light into the level.</li>
+<li><b>Edge, Soft</b>: smooths the vertex normals of an object up to an angle.</li></ol>
+<div>
+
+<img src="images/doorsopen.png" alt="Doors open" width="1008">
+
+Doors open.
+
+<img src="images/doorsshut.png" alt="Doors closed, as Save Intensities lights them" width="1008">
+
+Doors closed.
+<ol><li value="1">Doors closed: drawn shut, and Save Intensities lights them so, as inteng did.</li></ol>
+
+</div>
+<details><summary><span>Every menu item and its state</span> <span><b>26</b> work · <b>2</b> not built yet · of 28</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Save Intensities for Game</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Save Intensities for Tools</td><td><span>Works</span></td></tr><tr><td>Doors</td><td>Close</td><td><span>Works</span></td></tr><tr><td>Doors</td><td>Open</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Hide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Unhide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Toggle on/off</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Switch all on</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Object</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Light</td><td><span>Works</span></td></tr><tr><td>Edge</td><td>Soft</td><td><span>Works</span></td></tr><tr><td>Help</td><td>General</td><td><span>Works</span></td></tr><tr><td>Help</td><td>Screenshot</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Save Intensities for Game</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Save Intensities for Tools</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Hierarchy</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Sequence</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Hide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Unhide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Toggle on/off</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Switch all on</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Object</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Light</td><td><span>Works</span></td></tr><tr><td>Edge</td><td>Soft</td><td><span>Works</span></td></tr><tr><td>Help</td><td>General</td><td><span>Works</span></td></tr><tr><td>Help</td><td>Screenshot</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Hierarchy (animation)
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>Watching and editing a model's skeleton and animations: HUD weapons, aliens, marines, predators.</p>
+
+#### The words
+
+<div><table><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody><tr><td>Hierarchy</td><td>One animated model inside a file: a tree of <b>sections</b> (barrel, hand, magazine...). A HUD file holds several (MelPyth_MarHUD has 8 weapons).</td></tr><tr><td>Section</td><td>One part of the model, with its own shape and its place in the tree. Click one to select it.</td></tr><tr><td>Sequence</td><td>One animation (MarineHUD_Standard_Reload, ..._Fire, ..._Stationary), with key frames and a time.</td></tr><tr><td>Main sequence</td><td>The one being shown and played. P / O play and stop it.</td></tr><tr><td>Delta</td><td>A sequence played ON TOP of the main one, relative to a reference frame (first, middle or current): recoil on top of standing still.</td></tr><tr><td>Key frame flag</td><td>A <b>message from the animation to the game's code</b>: a mark 0-9 on a key frame, read when playback crosses it. The game uses them for the frame a melee hit lands (alien claws, the predator's wristblade), the alien tail, and reload frames. A new flag and one line of game code give a sound, flash or effect at exactly that frame.</td></tr><tr><td>Frame sound</td><td>A sound played when a sequence reaches a key frame.</td></tr><tr><td>Shape set / collection</td><td>Alternate shapes for some sections (another helmet, armour...); a collection groups shape sets.</td></tr><tr><td>Detail level</td><td>Lower-polygon versions of the sections, picked by distance in the game.</td></tr></tbody></table></div>
+
+#### 1. Opening a model
+
+<ol><li>Open the HUD or model file itself (<code>MelPyth_MarHUD.RIF</code>, <code>marwep.rif</code>, <code>pred_hud.RIF</code>...).</li>
+<li><b>Mode, Hierarchy</b>, then <b>Select Hierarchy</b> (<kbd>H</kbd>): the hierarchies inside the file. Click one: the view switches to that
+model alone.</li>
+<li><b>Select Sequence</b> opens by itself (<kbd>S</kbd> brings it back). The sequence stands at its start until you press <kbd>P</kbd>.
+Closed with Escape, the parts stand piled at the centre, unturned.</li></ol>
+
+<img src="images/hierpile.png" alt="A hierarchy chosen, no sequence yet" width="1008">
+
+The Shotgun chosen, Select Sequence closed with Escape: the parts piled at the centre.
+<ol><li value="1">Until a sequence is chosen, the parts stand piled at the centre, unturned, exactly as inteng shows them.</li></ol>
+
+#### 2. The screen
+
+<img src="images/hierarchy.png" alt="Hierarchy mode: MelPyth_MarHUD's shotgun, chosen and playing alone" width="1008">
+
+The Shotgun with MarineHUD_Standard_Reload chosen.
+<ol><li value="1">inteng's own lines, top left: poly count, detail level, the camera's distance, the sequence, its sound, key frame, timer and time.</li><li value="2">Only the chosen hierarchy is drawn: the level's other objects are hidden while you are in Hierarchy, as inteng does.</li></ol>
+
+<p>inteng's lines top left, each when it applies: the selected section, poly count, camera root, detail level and distances, the shape set,
+the sequence and its flags and sounds, key frame, timer and time, the turret and each delta. A <b>left click on a part selects that
+section</b>, by its polygons under the pointer.</p>
+
+#### 3. Playing
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>P / O</kbd></td><td>Play / stop the main sequence (all of them with Y on)</td></tr><tr><td><kbd>Y</kbd></td><td>Play commands affect all sequences (the turret and deltas too)</td></tr><tr><td><kbd>D / F</kbd></td><td>Previous / next sequence</td></tr><tr><td><kbd>N / M</kbd></td><td>Previous / next key frame</td></tr><tr><td><kbd>, / . (held)</kbd></td><td>Scrub a stopped sequence (a whole one in about 4 s)</td></tr><tr><td><kbd>- / +</kbd></td><td>The sequence's time down / up by 0.1 s</td></tr><tr><td><kbd>R</kbd></td><td>Every sequence back to its start</td></tr></tbody></table></div>
+
+#### 4. Deltas and the turret
+
+<img src="images/hierplay.png" alt="A delta on top of a standing sequence" width="1008">
+
+MarineHUD_Stationary standing, MarineHUD_Standard_Fire as a delta on top.
+<ol><li value="1">The main sequence (MarineHUD_Stationary), standing at timer 0.</li><li value="2">The delta's own timer and time: Shift+P played it, Shift+O stopped it.</li><li value="3">The delta (MarineHUD_Standard_Fire, flagged &quot;relative to middle frame&quot;) swings the gun on top of the main pose.</li></ol>
+
+<ol><li>Choose the delta's sequence, right click, <b>Flag delta</b> (relative to the first, middle or current frame).</li>
+<li>Back on the main sequence, <b>Add delta</b> (<kbd>Shift+S</kbd>) and pick it: it plays on top of the main pose.</li>
+<li><kbd>Shift+P</kbd> / <kbd>Shift+O</kbd> play / stop the delta; <kbd>Shift+-</kbd> / <kbd>Shift++</kbd> its time; <kbd>Shift+,</kbd> /
+<kbd>Shift+.</kbd> scrub it. <b>Remove delta</b> takes it off.</li>
+<li>The turret (models with a turret section): <kbd>Shift+T</kbd> adds a turret delta, <kbd>K</kbd> / <kbd>L</kbd> turn it 10 degrees.</li></ol>
+
+#### 5. Key frame flags and sounds
+
+<ul><li><kbd>0</kbd>-<kbd>9</kbd> put / take a flag on the key frame now; <kbd>Shift+0</kbd>-<kbd>9</kbd> on the delta.</li>
+<li><b>Sound, New sound</b>, <b>Edit sound</b>, <b>Delete sound</b>, <b>Apply frame sound</b> (<kbd>Q</kbd>), <b>Clear frame sound</b>
+(<kbd>Shift+Q</kbd>); a right click on a sound in the list plays it.</li></ul>
+
+#### 6. Shape sets and collections
+
+<p><b>Shape Sets, Select Single Set</b>: the model wears the set you pick. <b>Create / Rename / Select / Delete Collection</b>, <b>Add to /
+Remove from Collection</b>, <b>Set Properties</b> (with its Female box), <b>Collection Voice Index</b>.</p>
+
+#### 7. Changing the model
+
+<ul><li><b>Copy Hierarchy</b>, <b>Change object for section</b>, <b>Attach shape to bones</b>, <b>Calculate Bounding Box</b>.</li>
+<li><kbd>V</kbd> vertex selection, <kbd>Shift+V</kbd> adds the selected vertices to the selected bone.</li>
+<li><kbd>Ctrl+R</kbd>: turn the root half round. <kbd>Ctrl+F</kbd>: put each sequence's lowest point on the floor. <span>next build</span></li>
+<li><b>Platform</b>: Toggle, Set speed, Set angle.</li></ul>
+
+#### 8. The view
+
+<p><b>View mode, Alien / Marine</b>; <kbd>U</kbd> / <kbd>I</kbd> detail level, <kbd>Shift+D</kbd> its distance; <b>Adaptive Degradation</b>;
+<b>Dummy Objects</b> and their size; <kbd>T</kbd> text, <kbd>W</kbd> wireframe, <kbd>B</kbd> bones; <kbd>C</kbd> camera root (HUD
+weapons from the player's eye); <b>Help</b>.</p>
+
+#### 9. Saving
+
+<p><kbd>Return</kbd> saves a changed model, and <b>Mode, Exit</b> saves it without asking, as inteng. With <b>Save changes to sequence times</b>
+ticked, time changes are written too. The collections text file is written beside it, named after the model (inteng named it ".txt").</p>
+
+#### Still to come
+
+<p>Picking vertices exactly as inteng (the nearest point and any points on top of it), the bone point offsets after <i>Attach shape to
+bones</i> and <kbd>Shift+V</kbd> (written as zeros today), the platform floor, and the "Variant N of" line.</p>
+<details><summary><span>Every menu item and its state</span> <span><b>58</b> work · of 58</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Adaptive Degradation</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Dummy Objects</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Dummy Object Size</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Marine</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Alien</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Calculate Bounding Box</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Save changes to sequence times</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Copy Hierarchy</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Change object for section</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Attach shape to bones</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>New sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Edit sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Delete sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Apply frame sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Clear frame sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Copy between hierarchies</td><td><span>Works</span></td></tr><tr><td>Platform</td><td>Toggle on/off</td><td><span>Works</span></td></tr><tr><td>Platform</td><td>Set speed</td><td><span>Works</span></td></tr><tr><td>Platform</td><td>Set angle</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Select Single Set</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Set Properties</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Select Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Collection Voice Index</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Create Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Delete Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Add to Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Remove from Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Rename Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Select Hierarchy</td><td><span>Works</span></td></tr><tr><td></td><td>Select Sequence</td><td><span>Works</span></td></tr><tr><td></td><td>Add delta</td><td><span>Works</span></td></tr><tr><td></td><td>Remove delta</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Not a delta sequence</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Deltas relative to first frame</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Deltas relative to middle frame</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Deltas relative to current frame</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>0</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>1</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>2</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>3</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>4</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>5</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>6</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>7</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>8</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>9</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>0</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>1</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>2</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>3</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>4</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>5</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>6</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>7</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>8</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>9</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Texture Map
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<img src="images/texture.png" alt="Texture Map: four polygons wrapped onto one plane (an earlier build's picture)" width="1008">
+
+Four polygons wrapped onto one plane.
+<ol><li value="1">Selected polygons are drawn yellow over their texture.</li><li value="2">What the command did to the selection.</li></ol>
+
+<p>Putting textures on polygons. Each visit starts selecting <b>by polygon</b>, and <b>Exit</b> lets the selection go, as inteng.</p>
+<ol><li><b>Left click</b> selects a polygon, <kbd>Shift</kbd>+click deselects, <kbd>L</kbd> deselects all. Selected polygons are yellow.</li>
+<li><kbd>Page Down</kbd> / <kbd>Page Up</kbd>: the next / previous picture of the level.</li>
+<li><kbd>X</kbd> / <kbd>Y</kbd> flip, <kbd>E</kbd> / <kbd>R</kbd> turn, <kbd>T</kbd> then a click on a polygon: <b>Wrap</b> the selection onto its plane.</li>
+<li><kbd>Tab</kbd>: the <b>texture window</b>, the polygon's picture with its corners over it.</li></ol>
+
+<img src="images/texwin.png" alt="The texture window (Tab)" width="1008">
+
+The texture window: move the corners with 1-4 and the arrows.
+<ol><li value="1">The polygon's picture.</li><li value="2">The polygon's corners on the picture (its UVs). Move them with the keys or by dragging.</li><li value="3">The current corner (red).</li><li value="4">The window's keys, always on screen.</li></ol>
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>1-4</kbd></td><td>Choose a corner (texture window)</td></tr><tr><td><kbd>Arrows</kbd></td><td>Move the corner; Shift: 10 at a time; Ctrl: all corners</td></tr><tr><td><kbd>Drag</kbd></td><td>Move a corner with the mouse</td></tr><tr><td><kbd>X / Y</kbd></td><td>Flip</td></tr><tr><td><kbd>E / R</kbd></td><td>Turn</td></tr><tr><td><kbd>= / -</kbd></td><td>Scale</td></tr><tr><td><kbd>Page Up / Page Down</kbd></td><td>Previous / next picture</td></tr><tr><td><kbd>Tab</kbd></td><td>Leave the texture window</td></tr></tbody></table></div>
+<p>Textures are best made in Blender with BlendRIF; Texture Map is the least finished screen.</p>
+<details><summary><span>Every menu item and its state</span> <span><b>120</b> work · <b>27</b> not built yet · of 147</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Polygon</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Texture</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Merge</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Select As</td><td><span>Not built yet</span></td></tr><tr><td>Options</td><td>Triangle</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Quad</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Polys Shown</td><td><span>Not built yet</span></td></tr><tr><td>Options</td><td>Untextured</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Textured</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Select on GotoPoly</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Repeating Texture Options</td><td><span>Not built yet</span></td></tr><tr><td>Options</td><td>Select Number of Repeats</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Default to 1X1</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Maintain Used Area</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Maintain Num Repeats</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Show Gouraud</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Toggle Flag List</td><td><span>Works</span></td></tr><tr><td>Options</td><td>AutoSave</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Add 1 to texture area</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Fake Merge Data</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Show Imported Shapes</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Help</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>General</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Movement</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Screenshot</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Find</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Untextured polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>textured poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Invalid PSX UV coords</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Find and select</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Untextured polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>textured poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Invalid PSX UV coords</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Fix wrapping textures (PSX)</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Merge selected polygons</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Unmerge selected polygons</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Poly edit</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Create poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Delete polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Restore polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Delete 0-normal polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Removed polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Hide Removed polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Split Object</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>As Module</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>As Placed Obj</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Recentre Shape</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Select</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Create</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Destroy</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Sequence</td><td><span>Not built yet</span></td></tr><tr><td>Anim</td><td>Next</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Previous</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Remove</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Copy</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Change Properties</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Frame</td><td><span>Not built yet</span></td></tr><tr><td>Anim</td><td>Next</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Previous</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Remove</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Set Anim Number</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Add Polys</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Remove Polys</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Copy</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Play</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Play All</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>Polygon</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>Object</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>From Multiple</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>To Multiple</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>by Polygon</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>by Object</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>by Element</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Rect (In or On)</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Rect (In)</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Vertex</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Invert</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Angle</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Set 'Arrow' Repeat Count</td><td><span>Works</span></td></tr><tr><td>Texture</td><td>Select</td><td><span>Works</span></td></tr><tr><td>Texture</td><td>Reset Source Rect</td><td><span>Not built yet</span></td></tr><tr><td>Texture</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Clear Selection</td><td><span>Works</span></td></tr><tr><td></td><td>Select Texture</td><td><span>Works</span></td></tr><tr><td></td><td>Select Colour</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>Add</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>No Light</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Not Visible</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No BFC</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Translucency</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Remove</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>No Light</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Not Visible</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No BFC</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Translucency</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>View</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>None</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Animation</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No Light</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Not Visible</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No BFC</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Translucency</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Light Corona</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Mirror</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Light Corona</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Mirror</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Light Corona</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Mirror</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Non-Planar Quads</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Texture Across Sel</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Shift UV Coords</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Scale UV Coords</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Hide Selection</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Hide Unselected</td><td><span>Works</span></td></tr><tr><td>Show All</td><td>Don't select</td><td><span>Works</span></td></tr><tr><td>Show All</td><td>Select</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Clockwise</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Top Left</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Top Right</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Right</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Left</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Anti-Clockwise</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Top Left</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Top Right</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Right</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Left</td><td><span>Not built yet</span></td></tr><tr><td>Rotate Nodes</td><td>90 Texture Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>180 Texture Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>270 Texture Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>90 Node Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>180 Node Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>270 Node Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>X-Flip</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Y-Flip</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Next Texture</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Prev Texture</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Toggle Texture Resize</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x1/4</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x1/2</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x1</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x2</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x3</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>Toggle Node Selection</td><td><span>Works</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Track Editing
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<img src="images/track.png" alt="Track Editing: a platform lift's track playing (an earlier build's picture)" width="1008">
+
+A platform lift's track, played.
+<ol><li value="1">The track's sections in the three views (orange); the cross is the object's place.</li><li value="2">Play Track moves the object with the game's own track code.</li></ol>
+
+<p>Tracks: the paths moving objects (lifts, platforms) follow.</p>
+<ol><li><b>Object Placement, Edit Track</b> on an object with a track.</li>
+<li><b>Add Section</b>, then click in the three views to put the section's end; <b>Finish End Pos Edit</b>.</li>
+<li><b>Properties</b> (section, track), <b>Sound</b> (start, end), <b>Pivot</b> (edit, move to centre).</li>
+<li><b>Play Track</b> moves the object with the game's own track code; <b>Stop</b>.</li>
+<li><b>Delete</b> (section, track); <b>Stop Track Edit</b>.</li></ol>
+<details><summary><span>Every menu item and its state</span> <span><b>46</b> work · <b>33</b> not built yet · of 79</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Acoustic Type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Edit Section End Position</td><td><span>Works</span></td></tr><tr><td></td><td>Next Section</td><td><span>Works</span></td></tr><tr><td></td><td>Previous Section</td><td><span>Works</span></td></tr><tr><td></td><td>Add Section</td><td><span>Works</span></td></tr><tr><td></td><td>Play Track</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Track</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Track</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Pivot Point</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>This Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Next Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Finish End Pos Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Stop track play</td><td><span>Works</span></td></tr><tr><td></td><td>Move Pivot To Centre</td><td><span>Works</span></td></tr><tr><td></td><td>Stop Pivot Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Play</td><td><span>Works</span></td></tr><tr><td></td><td>Stop</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Edit sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Choose sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Add sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Delete sequence</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Edit</td><td><span>Not built yet</span></td></tr><tr><td>Sounds</td><td>Add</td><td><span>Not built yet</span></td></tr><tr><td>Sounds</td><td>Remove</td><td><span>Not built yet</span></td></tr><tr><td>Sound Timing</td><td>Edit</td><td><span>Not built yet</span></td></tr><tr><td>Sound Timing</td><td>Add</td><td><span>Not built yet</span></td></tr><tr><td>Sound Timing</td><td>Remove</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Branch</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Create Event</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use Start Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use End Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Snap To Dummy</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Set Time To Next Point</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Change Time</td><td><span>Not built yet</span></td></tr><tr><td></td><td>1: MinX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>2: MinY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>3: MinZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>4: MaxX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>5: MaxY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>6: MaxZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>7: Secret Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Trigger Volume</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Toggle 'Only Trigger On Exit'</td><td><span>Not built yet</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Differences from inteng
+
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+
+<p>The editor behaves as inteng did. These are the differences, each written down with inteng's code addresses in the team's notes.</p>
+
+#### Chosen by the owner
+
+<ul><li><b>Save</b> keeps the level as you opened it as a <code>.bak</code>, and writes through a temporary file the game's loader checks
+first; the hub has <b>File, Save</b>.</li>
+<li><b>AutoLink</b> reads its pictures in 32-bit (inteng only worked on 16-bit displays), runs without freezing the view, and shows its
+pictures in the corner (inteng showed only the counter). Load from file leaves your camera where it is.</li>
+<li>The window opens at <code>IntengOptions.ini</code>'s size but never takes the display over (no exclusive full screen).</li></ul>
+
+#### inteng's bugs, fixed
+
+<ul><li>The view distance wrapped round past its largest value and hid everything; it now stops there.</li>
+<li>Generator Settings swapped "use global times" and "own max", and saved a rate of 0.29 as 0.28.</li>
+<li>Enemy and particle windows mangled text that wasn't a number, wrapped negative numbers, and saved 2.3 s as 2.2.</li>
+<li>Mission Objective's Description limit read the Completed number; E pages left old marks under new ones, and left Escape pressed so it
+closed the view below.</li>
+<li>Scrubbing with <kbd>,</kbd> / <kbd>.</kbd> started a stopped delta; the collections file was always named ".txt".</li>
+<li>Reading <code>IntengOptions.ini</code> could run past the file and overflow a 200-byte buffer.</li>
+<li>Copying a Linked Switch made a Binary Switch. <span>being fixed</span></li>
+<li>inteng's hub warned "This file is read only" on every entry; ours never needs to.</li></ul>
+
+#### The game's side
+
+<ul><li>Console and Teleport strategies are read by the game but set up nothing: they do nothing in AvP.</li>
+<li>The editor reads inteng's icons, fonts and markers from your own inteng.exe; none of inteng is shipped with it.</li></ul>
+
+[Back to the contents](#contents)
