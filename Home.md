@@ -161,6 +161,27 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ## Module Linking
 
+### The basics, in pictures
+
+**1. Mode > Module Linking.** From the hub, open **Mode** and choose **Module Linking**.
+
+![Mode > Module Linking](images/hub-mode-menu.png)
+
+① Mode ② Module Linking
+
+**2. Select a module and set it as base.** Click a module to pick it: it turns purple and its name shows top left. **Right-click** opens the link menu; **Set Base** makes it the base.
+
+![Selecting a module and setting it as base](images/ml-pick-setbase.png)
+
+① the picked module's name ② the picked module (purple) ③ Set Base ④ View Distance (J / K)
+
+**3. A base set on a map that is already linked.** The base is **blue**, every module linked to it **yellow**, a module holding a **closed branch** **red**, and modules not linked to it stay **white**. The foot of the screen names the current module and its links.
+
+![A base set on an already linked map](images/ml-base-linked-map.png)
+
+① the base (blue) ② a linked module (yellow) ③ a closed branch's module (red) ④ not linked (white) ⑤ the current module and its links
+
+
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
 <p>Telling the game which rooms it may draw from where. Checked line by line against inteng, tested on your levels.</p>
