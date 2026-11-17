@@ -163,6 +163,10 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **A new map, freshly imported:** **AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
 
+![AutoLink > Environment](images/ml-autolink-env-menu-v2.png)
+
+① AutoLink > Environment
+
 ![AutoLink at work: its pictures run live in the corner](images/ml-autolink-environment-v2.png)
 
 ① the picture counter ② right-click cancels ③ AutoLink's pictures, live: each colour is one room it can see ④ AutoLink: running. **Wait until the pictures stop.**
