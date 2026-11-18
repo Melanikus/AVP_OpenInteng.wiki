@@ -464,6 +464,63 @@ The room's lights, a target.
 
 <ul><li>The lights are the room's own: its polygons are what fade, flicker or switch.</li></ul>
 
+#### A trap: an area switch
+
+<p>For: something that happens when the player walks into a place: an ambush, a drop, a door slamming.</p>
+<ol><li><b>Strategy Data</b>: right click, <b>Create Virtual Object, Here</b>. Click its V, right click, <b>Assign Strategy, Area Switch</b>.</li></ol>
+
+<img src="images/savnew.png" alt="A new Area Switch on a virtual object" width="1008">
+
+A new Area Switch.
+<ol><li value="1">The virtual object, now an Area Switch.</li><li value="2">No target yet.</li><li value="3">V: its trigger box.</li></ol>
+
+<ol start="2"><li><kbd>V</kbd>: its trigger box. Click the room, <kbd>S</kbd>: the box fits it. <kbd>Shift</kbd>+click a face, <kbd>+</kbd> / <kbd>-</kbd>
+move it. <kbd>Return</kbd>.</li></ol>
+
+<img src="images/savbox.png" alt="V: the trigger box fitted to the room" width="1008">
+
+The trigger box.
+<ol><li value="1">The box's keys: S fit it to the room, X grow it to take the room in, Shift+click a face, + / - move it.</li><li value="2">Return or the right button ends.</li></ol>
+
+<ol start="3"><li><kbd>T</kbd>, click what it sets off, <kbd>Return</kbd>. <kbd>P</kbd>: a <b>Time Delay</b> waits before it fires.
+<b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/savdrop.png" alt="Invasion's dropswitch, an Area Switch" width="1008">
+
+Invasion's dropswitch.
+<ol><li value="1">Time Delay: it fires 5 s after the player walks in.</li><li value="2">Its target: the dropship, a placed hierarchy.</li></ol>
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>V</kbd></td><td>Edit the trigger box (in the switch's view)</td></tr><tr><td><kbd>Click</kbd></td><td>Pick a room (red)</td></tr><tr><td><kbd>S</kbd></td><td>The box fits the room</td></tr><tr><td><kbd>X</kbd></td><td>The box grows to take the room in</td></tr><tr><td><kbd>Shift+click</kbd></td><td>Pick a face of the box (green)</td></tr><tr><td><kbd>+ / -</kbd></td><td>Move the face (Shift: faster)</td></tr><tr><td><kbd>Return</kbd> or <kbd>right button</kbd></td><td>Done</td></tr></tbody></table></div>
+<ul><li>E on a placed hierarchy target picks which of its sequences plays.</li></ul>
+
+#### A door that needs two switches
+
+<p>For: a door that opens only when every switch of a set is on.</p>
+<ol><li>The switches, as in step 1 of <i>Making a switch open a door</i>, each given a switch strategy.</li>
+<li><b>Create Virtual Object, Here</b>, right click, <b>Assign Strategy, Linked Switch</b>. <kbd>T</kbd>, click the door, <kbd>Return</kbd>.</li>
+<li>Each switch: <kbd>T</kbd>, click the Linked Switch's V, <kbd>Return</kbd>. They appear under its <b>Links</b>. <b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/slinked.png" alt="Genshd1's linktoeverything, a Linked Switch" width="1008">
+
+A Linked Switch and its links.
+<ol><li value="1">Its target.</li><li value="2">Links: the switches that target it.</li></ol>
+
+<ul><li>The game fires the Linked Switch's target only when it and every switch under its Links are on.</li>
+<li>At most 5 links. Its <kbd>P</kbd> is a switch's, but a Time Delay becomes a Timer, as inteng.</li></ul>
+
+#### One switch, many targets
+
+<p>For: one switch that does several things: opens doors, starts a generator, shows a message.</p>
+<ol><li><b>Find Object</b> the switch (a <b>Multi Switch</b>), <kbd>E</kbd>, <kbd>T</kbd>, click each target in turn, <kbd>Return</kbd>.</li>
+<li>Each target is <b>(on)</b> or <b>(off)</b>: <kbd>S</kbd> on its line changes it. <kbd>E</kbd> on it: its own request (open, close, lock: by its kind).</li></ol>
+
+<img src="images/smulti.png" alt="Temple's exitmultiswitch, a Multi Switch" width="1008">
+
+Temple's exit switch.
+<ol><li value="1">Its targets, each (on) or (off): two doors, a message, another switch.</li><li value="2">Links: the switches that target it.</li><li value="3">Its keys.</li></ol>
+
+<ul><li>Past 15 targets the list goes on pages: <kbd>Space</kbd> for the next.</li></ul>
+
 #### Picking and assigning
 
 <ol><li><b>Click</b> an object: it becomes the current object (red), its name and "ID" top left. Objects with a strategy are green.
