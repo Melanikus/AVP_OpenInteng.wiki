@@ -1107,6 +1107,80 @@ The texture window.
 
 <ul><li>The texture window always starts on the first corner (inteng kept the last one, and an arrow could then write past a triangle's corners).</li>
 <li>A drag moves only the corners you took (inteng snapped every corner again at any scale but x1).</li></ul>
+
+#### Copying texturing
+
+<p>For: the same picture and mapping on other polygons: a second door of the same shape, a row of panels.</p>
+<ol><li>Two objects of the same shape: <b>Copy Texturing, Object</b>. Click the object to copy from, then the one to copy to.</li></ol>
+
+<img src="images/tcopyask.png" alt="Copy Texturing, Object" width="1008">
+
+Copy Texturing, Object.
+<ol><li value="1">Select object to copy from: a click on one of its polygons (Esc cancels).</li></ol>
+
+<ol start="2"><li>Some polygons: select the ones to copy from, <b>Copy Texturing, From Multiple</b>. Select the ones to copy to, <b>To Multiple</b>.
+<kbd>T</kbd>: copied, matched by how the polygons join.</li></ol>
+
+<img src="images/tcopydone.png" alt="From Multiple, To Multiple, T" width="1008">
+
+Copied.
+<ol><li value="1">The texturing of 2 polygons copied, matched by how they join.</li></ol>
+
+<p>No picture of the copied polygons: in the screen tests they are out of view. The status line says what was copied.</p>
+
+#### Animating a texture
+
+<p>For: a screen that flickers, a sign that blinks, a surface that moves.</p>
+<ol><li>Select the polygon, <b>Anim, Create</b>: animation 0, one sequence of one frame.</li></ol>
+
+<img src="images/tanim.png" alt="Anim, Create on a selected polygon" width="1008">
+
+Anim, Create.
+<ol><li value="1">Animation 0: 1 polygon, sequence 1 of 1, frame 1 of 1, anim number 0.</li></ol>
+
+<ol start="2"><li><b>Anim, Frame, Add</b>: another frame. Give each frame its picture and corners as usual. <b>Anim, Sequence, Add</b>: another sequence.</li>
+<li><b>Anim, Set Anim Number</b>: its number. <kbd>Return</kbd> saves.</li></ol>
+<ul><li><kbd>1</kbd> / <kbd>2</kbd>: previous / next frame. <kbd>Shift</kbd>+<kbd>1</kbd> / <kbd>2</kbd>: previous / next sequence.</li>
+<li><b>Anim, Destroy</b> removes the animation (it asks first).</li></ul>
+
+#### Polygon flags
+
+<p>For: how a polygon behaves in the game, such as lit or not.</p>
+<ol><li>Select polygons. Right click, <b>Flags, Add</b>, a flag (here <b>No Light</b>). <b>Flags, Remove</b> takes it off.</li>
+<li><b>Flags, View</b>: every polygon with that flag, yellow.</li></ol>
+
+<img src="images/tflagview.png" alt="Flags, View: No Light" width="1008">
+
+Flags, View: No Light.
+<ol><li value="1">The polygons with the flag, yellow.</li><li value="2">How many have it.</li></ol>
+
+<ul><li>Right click, <b>Hide Selection</b>: the selected polygons hidden while you work. <b>Show All</b> brings them back.</li></ul>
+
+<img src="images/tflaghide.png" alt="Hide Selection" width="1008">
+
+Hide Selection.
+<ol><li value="1">The selected polygon, hidden.</li></ol>
+
+#### Making and splitting polygons
+
+<p>For: filling a gap, or making part of a shape an object of its own (a panel that will move).</p>
+<ol><li>A new polygon: <b>Selection, Vertex</b>, click three or four corners, <b>Misc, Poly edit, Create poly</b>: a plain white polygon facing
+the camera. Texture it next.</li></ol>
+
+<img src="images/tpoly.png" alt="Misc, Poly edit, Create poly" width="1008">
+
+Create poly.
+<ol><li value="1">One polygon made: plain white, facing the camera. Texture it next.</li></ol>
+
+<ol start="2"><li>A new object: select polygons, <b>Misc, Split Object, As Placed Obj</b>, <b>Yes</b>: at the next save they become a placed object
+of their own.</li></ol>
+
+<img src="images/tsplit.png" alt="Misc, Split Object, As Placed Obj" width="1008">
+
+Split Object.
+<ol><li value="1">The new object's name.</li></ol>
+
+<ul><li>Splits and deleted polygons happen at the save; leaving the mode asks first.</li></ul>
 <details><summary><span>Every menu item and its state</span> <span><b>130</b> work · <b>17</b> not built yet · of 147</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Polygon</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Texture</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Merge</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Select As</td><td><span>Not built yet</span></td></tr><tr><td>Options</td><td>Triangle</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Quad</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Polys Shown</td><td><span>Not built yet</span></td></tr><tr><td>Options</td><td>Untextured</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Textured</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Select on GotoPoly</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Repeating Texture Options</td><td><span>Not built yet</span></td></tr><tr><td>Options</td><td>Select Number of Repeats</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Default to 1X1</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Maintain Used Area</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Maintain Num Repeats</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Show Gouraud</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Toggle Flag List</td><td><span>Works</span></td></tr><tr><td>Options</td><td>AutoSave</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Add 1 to texture area</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Fake Merge Data</td><td><span>Works</span></td></tr><tr><td>Options</td><td>Show Imported Shapes</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Help</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>General</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Movement</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Screenshot</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Find</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Untextured polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>textured poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Invalid PSX UV coords</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Find and select</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Untextured polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>textured poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Invalid PSX UV coords</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Fix wrapping textures (PSX)</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Merge selected polygons</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Unmerge selected polygons</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Poly edit</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>Create poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Delete polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Restore polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Delete 0-normal polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Removed polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Hide Removed polys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Split Object</td><td><span>Not built yet</span></td></tr><tr><td>Misc</td><td>As Module</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>As Placed Obj</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Recentre Shape</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Select</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Create</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Destroy</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Sequence</td><td><span>Not built yet</span></td></tr><tr><td>Anim</td><td>Next</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Previous</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Remove</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Copy</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Change Properties</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Frame</td><td><span>Not built yet</span></td></tr><tr><td>Anim</td><td>Next</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Previous</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Remove</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Set Anim Number</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Add Polys</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Remove Polys</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Copy</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Play</td><td><span>Works</span></td></tr><tr><td>Anim</td><td>Play All</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>Polygon</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>Object</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>From Multiple</td><td><span>Works</span></td></tr><tr><td>Copy Texturing</td><td>To Multiple</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>by Polygon</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>by Object</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>by Element</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Rect (In or On)</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Rect (In)</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Vertex</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Invert</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Angle</td><td><span>Works</span></td></tr><tr><td>Selection</td><td>Set 'Arrow' Repeat Count</td><td><span>Works</span></td></tr><tr><td>Texture</td><td>Select</td><td><span>Works</span></td></tr><tr><td>Texture</td><td>Reset Source Rect</td><td><span>Works</span></td></tr><tr><td>Texture</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Clear Selection</td><td><span>Works</span></td></tr><tr><td></td><td>Select Texture</td><td><span>Works</span></td></tr><tr><td></td><td>Select Colour</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>Add</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>No Light</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Not Visible</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No BFC</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Translucency</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Remove</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>No Light</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Not Visible</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No BFC</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Translucency</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>View</td><td><span>Not built yet</span></td></tr><tr><td>Flags</td><td>None</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Animation</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No Light</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Not Visible</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>No BFC</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Translucency</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Light Corona</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Mirror</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Light Corona</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Mirror</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Light Corona</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Mirror</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Non-Planar Quads</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Texture Across Sel</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Shift UV Coords</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Scale UV Coords</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Hide Selection</td><td><span>Works</span></td></tr><tr><td>Flags (AvP)</td><td>Hide Unselected</td><td><span>Works</span></td></tr><tr><td>Show All</td><td>Don't select</td><td><span>Works</span></td></tr><tr><td>Show All</td><td>Select</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Clockwise</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Top Left</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Top Right</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Right</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Left</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Anti-Clockwise</td><td><span>Not built yet</span></td></tr><tr><td>Nodes To Corners</td><td>Top Left</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Top Right</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Right</td><td><span>Works</span></td></tr><tr><td>Nodes To Corners</td><td>Bottom Left</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>90 Texture Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>180 Texture Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>270 Texture Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>90 Node Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>180 Node Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>270 Node Centre</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>X-Flip</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Y-Flip</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Next Texture</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Prev Texture</td><td><span>Works</span></td></tr><tr><td>Rotate Nodes</td><td>Toggle Texture Resize</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x1/4</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x1/2</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x1</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x2</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>x3</td><td><span>Works</span></td></tr><tr><td>Set Default Size</td><td>Toggle Node Selection</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
