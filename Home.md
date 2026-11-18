@@ -331,10 +331,138 @@ way, alien, deviation...). <kbd>,</kbd> and <kbd>.</kbd> step through the waypoi
 
 ## Strategy
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <p>Giving things their behaviour: doors, lifts, switches, enemies, generators, messages, objectives. Go in with
 <b>Mode, Strategy Data, Normal</b> (or <b>No Textures</b>: the level as white lines, easier to click through).</p>
+
+#### Making a switch open a door
+
+<p>For: a door that opens when the player uses a switch.</p>
+<ol><li>A switch by the door: in <b>Object Placement</b>, <b>Object, Find</b> a switch of the level, put the camera where the new one goes,
+<kbd>P</kbd>: a copy of it at the camera (its name first). <b>Mode, Exit</b>.</li>
+<li><b>Mode, Strategy Data: Normal</b>. <b>Find Object</b> the door, right click, <b>Assign Strategy, Door</b> (<b>Yes</b> if it asks to replace).</li></ol>
+
+<img src="images/sdmenu.png" alt="Strategy Data: the right button's menu" width="1008">
+
+The right button's menu.
+<ol><li value="1">The right button's menu: Assign Strategy is here.</li></ol>
+
+<ol start="3"><li>Click line 1: a new Door is a <b>proximity door</b>; now it is a <b>switch-activated door</b>. <kbd>Esc</kbd>.</li></ol>
+<div>
+
+<img src="images/sddoorprox.png" alt="A new Door strategy: a proximity door" width="1008">
+
+A new Door.
+<ol><li value="1">Line 1: the kind of door. A new Door is a proximity door.</li></ol>
+
+<img src="images/sddoorsw.png" alt="Line 1 clicked: a switch-activated door" width="1008">
+
+Line 1 clicked.
+<ol><li value="1">Now a switch-activated door (&quot;lift door&quot;).</li></ol>
+
+</div>
+<ol start="4"><li><b>Find Object</b> the switch, <b>Assign Strategy, Multi Switch</b>. <kbd>T</kbd>, click the door: it turns red. <kbd>Return</kbd>.</li></ol>
+
+<img src="images/sdpick.png" alt="T, then a click on the door" width="1008">
+
+The door picked.
+<ol><li value="1">The door, red: picked as the switch's target.</li><li value="2">Its name.</li></ol>
+
+<ol start="5"><li>The switch's view lists the door, on. <kbd>E</kbd> on that line: what the switch tells it. <b>Mode, Exit</b>, then <a href="#saving">Save</a>.</li></ol>
+
+<img src="images/sdtargets.png" alt="The switch's view after Return" width="1008">
+
+The switch and its target.
+<ol><li value="1">Its target: the door, on.</li><li value="2">The view's keys: D, E, P, T, S.</li></ol>
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>T</kbd></td><td>Pick the switch's targets in the view (Ctrl+T: from a list)</td></tr><tr><td><kbd>Return</kbd></td><td>Done picking</td></tr><tr><td><kbd>E</kbd></td><td>What the switch tells the target under the pointer</td></tr><tr><td><kbd>P</kbd></td><td>The switch's properties: timer, delays, rest state</td></tr><tr><td><kbd>S</kbd></td><td>A target on / off</td></tr><tr><td><kbd>D / Shift+D</kbd></td><td>Copy / remove a target</td></tr><tr><td><kbd>Esc</kbd></td><td>Leave the view</td></tr></tbody></table></div>
+<ul><li><b>Find Object</b> takes the camera to the object.</li>
+<li>A click takes the nearest polygon drawn: on an icon with a hole (the G), click its stroke.</li></ul>
+
+#### A lift and its switch
+
+<p>For: a platform lift the player starts with a switch.</p>
+<ol><li>A switch by the lift, as for a door (step 1 above).</li>
+<li><b>Find Object</b> the lift, right click, <b>Edit Strategy</b>. Click line 1: <b>Starts disabled</b>. <kbd>Esc</kbd>.</li></ol>
+
+<img src="images/sllift.png" alt="The platform lift's page" width="1008">
+
+The lift's page.
+<ol><li value="1">Line 1, clicked: Starts disabled, so a switch starts it.</li></ol>
+
+<ol start="3"><li><b>Find Object</b> the switch, <b>Assign Strategy, Multi Switch</b>, <kbd>T</kbd>: the lift is green. Click it: red. <kbd>Return</kbd>.
+<b>Mode, Exit</b>, then Save.</li></ol>
+<div>
+
+<img src="images/sltarget.png" alt="T: the lift shown green" width="1008">
+
+T.
+<ol><li value="1">The lift, green: it has a strategy and can be a target.</li></ol>
+
+<img src="images/slpicked.png" alt="The click: the lift red" width="1008">
+
+The click.
+<ol><li value="1">Clicked: red, picked.</li></ol>
+
+</div>
+
+#### An enemy with a mission
+
+<p>For: a marine, predator or alien that guards, wanders or follows a path.</p>
+<ol><li><b>Object Placement</b>, camera where it goes, <b>Create, AVP Bad Guy</b>, its name, <b>OK</b>. It starts as an alien.</li>
+<li><kbd>E</kbd>: <b>Edit object properties</b>. The type and its subtype (a marine's weapon). <b>OK</b>, <b>Mode, Exit</b>.</li></ol>
+
+<img src="images/seprops.png" alt="Edit object properties of a new bad guy" width="1008">
+
+A marine with a Smartgun.
+<ol><li value="1">Type of Object Marine, Subtype Smartgun.</li></ol>
+
+<ol start="3"><li><b>Strategy Data</b>: <b>Find Object</b> it, right click, <b>Assign Strategy, Enemy</b>. Click the <b>Mission</b> line, pick one.
+<kbd>Esc</kbd>, <b>Mode, Exit</b>, then Save.</li></ol>
+<div>
+
+<img src="images/semission.png" alt="The Mission line clicked: Select Mission Type" width="1008">
+
+The missions.
+<ol><li value="1">Wait then wander, Wander, Guard, Local Guard, Noncombatant, Path follower.</li></ol>
+
+<img src="images/seguard.png" alt="The enemy on Local Guard" width="1008">
+
+Local Guard.
+<ol><li value="1">Its mission now.</li></ol>
+
+</div>
+<ul><li>Set the type first: an alien has one mission, <i>Wait then wander</i>.</li>
+<li>Under the mission, its <b>Death Target</b>: what it sets off when killed.</li>
+<li>Differences from inteng: <i>Edit object properties</i> no longer mangles text that isn't a number, wraps negative numbers, or saves 2.3 s as 2.2.</li></ul>
+
+#### Lights driven by a switch
+
+<p>For: a room's lights that flicker, strobe or switch when the player uses a switch.</p>
+<ol><li><b>Strategy Data</b>: click the room's wall (the room turns red). Right click, <b>Assign Strategy, Lighting Effects</b>.</li></ol>
+
+<img src="images/sxkinds.png" alt="Assign Strategy on a room" width="1008">
+
+A room's kinds.
+<ol><li value="1">A room's kinds: Lift, Door, Airlock, Switch Door, Lighting Effects.</li></ol>
+
+<ol start="2"><li><b>Light FX</b>: the type (Random Flicker, Strobe, Switch, Flicky Switch), the fade up and down in seconds, the state it starts in.
+<b>OK</b>, then <b>Ok</b> on inteng's <i>Radio num</i> note.</li></ol>
+
+<img src="images/sxfx.png" alt="Light FX, filled in" width="1008">
+
+Light FX.
+<ol><li value="1">Its type (here Switch), the fade up and down in seconds, and which state it starts in.</li></ol>
+
+<ol start="3"><li><b>Find Object</b> the switch, <kbd>E</kbd>, <kbd>T</kbd>, click the room's wall, <kbd>Return</kbd>. <b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/sxtargets.png" alt="The switch with the room's lights as a target" width="1008">
+
+The room's lights, a target.
+<ol><li value="1">Its targets: a generator, and now the room's lights.</li></ol>
+
+<ul><li>The lights are the room's own: its polygons are what fade, flicker or switch.</li></ul>
 
 #### Picking and assigning
 
