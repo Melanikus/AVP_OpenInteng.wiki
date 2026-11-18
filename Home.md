@@ -279,10 +279,25 @@ has any).</p>
 
 ## Adjacent Modules
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <p>The AI's map of the level: for each module, the modules next to it and the <b>entry points</b> where you cross from one to the other.
 The game builds its AI module graph from these, so aliens and NPCs find their way room to room when you can't see them.</p>
+
+#### Working out the AI's entry points
+
+<p>For: after building or changing rooms, so aliens and NPCs find their way.</p>
+<ol><li><b>Mode, Adjacent Modules</b> on the hub, <b>Misc, Recalculate Entry Points</b>, <b>Ok</b>: they are worked out, and the level is saved.</li></ol>
+
+<img src="images/adjcalc.png" alt="Misc, Recalculate Entry Points" width="1008">
+
+Entry points calculated.
+<ol><li value="1">Entry points calculated: Ok, and the level is saved.</li><li value="2">How many were worked out, and how many changed.</li></ol>
+
+<ul><li>Or leave Module Linking with <b>Exit + New Adjacencies</b>: the same, for the modules that changed.</li></ul>
+
+#### By hand
+
 <ul><li><b>Base, Set Current</b> a module; <b>Link, Add / Delete</b> its neighbours.</li>
 <li><b>Recalculate Entry Points</b>: inteng's own computation (it matches the stock levels).</li>
 <li><b>Find Not Done</b>: the modules with no neighbours yet. <b>Show All</b>: which modules have a list.</li>
@@ -295,13 +310,34 @@ The game builds its AI module graph from these, so aliens and NPCs find their wa
 
 ## Path
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <p><b>Patrol routes.</b> A path is a named route through modules; an enemy or a generator follows it once its strategy is given that
 path (<b>Select Path</b> in Strategy) with a patrolling mission.</p>
-<ol><li><b>Create Path</b> (an optional name). It takes a number no other path uses.</li>
-<li>Click modules and <b>Add Module</b> (<kbd>L</kbd>): the route between them is filled in with the modules in between, as inteng did.</li>
-<li><b>Delete Module</b> takes the last one off. <b>Properties</b>: loop, or back and forth. <b>Select Path</b>, <b>Delete Path</b>.</li></ol>
+
+#### Making a patrol route
+
+<p>For: the rooms an enemy or a generator's creatures patrol.</p>
+<ol><li><b>Mode, Path</b> on the hub. <b>Create Path</b> (an optional name): it takes a number no other path uses.</li>
+<li>Click a module (purple), <kbd>L</kbd> (<b>Add Module</b>): it joins the path (blue). Click the next one, <kbd>L</kbd>: the modules in
+between are filled in, as inteng did.</li></ol>
+<div>
+
+<img src="images/pathpick.png" alt="Path: a module picked" width="1008">
+
+A module picked.
+<ol><li value="1">The path, and the module picked.</li><li value="2">Its number and name.</li></ol>
+
+<img src="images/pathadded.png" alt="L: the modules joined to the path" width="1008">
+
+The path so far.
+<ol><li value="1">The path's modules, blue.</li><li value="2">How many modules it holds.</li></ol>
+
+</div>
+<ol start="3"><li><b>Properties</b>: loop, or back and forth. <b>Mode, Exit</b>, then Save. In Strategy, give the enemy or generator this path
+(<b>Select Path</b>) and a patrolling mission.</li></ol>
+<ul><li><b>Delete Module</b> takes the last one off. <b>Select Path</b>, <b>Delete Path</b>.</li>
+<li><kbd>8</kbd> / <kbd>9</kbd>: the level as lines / filled lines.</li></ul>
 <details><summary><span>Every menu item and its state</span> <span><b>8</b> work · of 8</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Keys</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Select Path</td><td><span>Works</span></td></tr><tr><td></td><td>Properties</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Module</td><td><span>Works</span></td></tr><tr><td></td><td>Create Path</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Path</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
@@ -780,6 +816,20 @@ The fan, picked by a switch.
 
 <ul><li><kbd>P</kbd> copies the whole object, strategy and track too, when its shape has no outside file.</li></ul>
 
+#### Setting a room's echo
+
+<p>For: the game's reverb in each room: a hangar booms, a vent is tight.</p>
+<ol><li><b>Object Placement, Mode, Acoustic Mode</b>. Click a room: it turns red; its name, type and reverb show top left.</li>
+<li><b>Module, Acoustic type</b> (Concert Hall, Hangar, Arena...), pick one. <b>Module, Reverb</b>: type a number.</li></ol>
+
+<img src="images/acoustic.png" alt="Acoustic Mode: a room given Concert Hall" width="1008">
+
+A room given Concert Hall.
+<ol><li value="1">The level's default type and reverb, then the room under the pointer: its name, Type, Reverb.</li><li value="2">The picked room (red).</li></ol>
+
+<ol start="3"><li><b>Default, Acoustic type</b> and <b>Reverb</b>: the level's own, for every room left on Default. <b>Mode, Exit</b>, then Save.</li></ol>
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>Click</kbd></td><td>Pick a room (red); Module sets every picked one</td></tr><tr><td><kbd>Shift+click</kbd></td><td>Let a room go</td></tr><tr><td><kbd>L</kbd></td><td>Let every room go</td></tr></tbody></table></div>
+
 #### Placing
 
 <ul><li>Every <b>Create</b> asks <i>Name Object</i> first. Ready-made lists make weapons, ammo, lights and pickups at the view.</li>
@@ -896,9 +946,17 @@ Doors closed.
 
 ## Hierarchy (animation)
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <p>Watching and editing a model's skeleton and animations: HUD weapons, aliens, marines, predators.</p>
+
+#### Playing a model's animation
+
+<p>For: watching a weapon, alien or marine move, before changing it.</p>
+<ol><li>Open the model's own file. <b>Mode, Hierarchy</b>, <kbd>H</kbd>: pick the hierarchy.</li>
+<li>Pick a sequence in <b>Select Sequence</b> (<kbd>S</kbd> brings it back).</li>
+<li><kbd>P</kbd> plays it, <kbd>O</kbd> stops it; <kbd>N</kbd> / <kbd>M</kbd> key frames; <kbd>,</kbd> / <kbd>.</kbd> held scrub it.</li></ol>
+<p>Pictures and every key: sections 1 to 3 below.</p>
 
 #### The words
 
