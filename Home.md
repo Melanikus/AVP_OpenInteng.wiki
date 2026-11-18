@@ -623,6 +623,95 @@ The switch now targets the generator.
 <ul><li>Generator Settings keeps <i>Use global generator times</i> and <i>Use own max npc setting</i> as you set them (inteng swapped the two on every
 OK), and a rate of 0.29 stays 0.29 (inteng saved 0.28).</li></ul>
 
+#### Placing a weapon or pickup
+
+<p>For: guns, ammo, armour, medikits, lights.</p>
+<ol><li><b>Object Placement</b>, camera where it goes. Right click: <b>Create Weapon</b>, <b>Ammo</b>, <b>Light</b> or <b>Other</b>.</li></ol>
+<div>
+
+<img src="images/qcmenu.png" alt="Object Placement: the right button's lists" width="1008">
+
+The right button.
+<ol><li value="1">Create Weapon, Ammo, Light, Other.</li></ol>
+
+<img src="images/qcweapons.png" alt="Create Weapon" width="1008">
+
+Create Weapon.
+<ol><li value="1">Pulse Rifle, Smartgun, Flame Thrower, Sadar, Grenade Launcher, Minigun, Pistol, Skeeter.</li></ol>
+
+</div>
+<ol start="2"><li>Pick one: it is made at the camera, selected (red), named after its shape (pulse1, pulse2...).</li></ol>
+
+<img src="images/qcmade.png" alt="A pulse rifle made at the camera" width="1008">
+
+Made at the camera.
+<ol><li value="1">The pulse rifle, made at the camera and selected (red).</li><li value="2">Its object panel.</li><li value="3">Its name: the shape's, numbered.</li></ol>
+
+<ol start="3"><li><kbd>F</kbd> flies it with the camera, <kbd>F</kbd> again puts it down. <b>Mode, Exit</b>, then Save.</li></ol>
+<ul><li>With <b>Misc, Toggle Gravity</b> on, <kbd>F</kbd>, <kbd>E</kbd>, Edit and Delete do nothing: turn it off first.</li>
+<li>A shape the level doesn't hold asks <i>... is not in this file. Would you like to have it imported?</i> <b>Yes</b> looks for its file.</li></ul>
+
+#### Placing a model
+
+<p>For: crates, lockers, furniture: any shape the level holds.</p>
+<ol><li><b>Create, With shape, Choose</b>: the <b>Shape Chooser</b>, one shape alone. <kbd>,</kbd> / <kbd>.</kbd> previous / next.</li></ol>
+
+<img src="images/scchooser.png" alt="Create, With shape, Choose: the Shape Chooser" width="1008">
+
+The Shape Chooser.
+<ol><li value="1">Polys, verts and the shape's name.</li><li value="2">S the list, Return take it, Escape leave.</li></ol>
+
+<ol start="2"><li><kbd>S</kbd>: the list, pick one. <kbd>Return</kbd> takes it; type its name. It is made at the camera.</li></ol>
+
+<img src="images/sclist.png" alt="S: every shape the level holds" width="1008">
+
+The list.
+<ol><li value="1">Pick one: it is shown alone.</li></ol>
+
+<ol start="3"><li><kbd>E</kbd>: its own window (its type, a key...). <b>Mode, Exit</b>, then Save.</li></ol>
+<ul><li><kbd>P</kbd> (<b>Create, With shape, Selected</b>): a copy of the selected object at the camera.</li>
+<li><kbd>Escape</kbd> leaves the chooser with no shape.</li></ul>
+
+#### Placing a sound
+
+<p>For: a hum, a drip, an alarm: a sound in a place.</p>
+<ol><li><b>Create, Sound</b>: at the camera, its name. <kbd>E</kbd>: <b>Sound Edit</b>: the sound (<b>Play</b> to hear it), inner and outer
+range, volume, pitch, loop. <b>OK</b>.</li></ol>
+
+<img src="images/sndedit.png" alt="Sound Edit" width="1008">
+
+Sound Edit.
+<ol><li value="1">The sound file, inner and outer range in metres, pitch, volume, Play, Playing at Start, Sound Loops.</li></ol>
+
+<ol start="2"><li>Started by a switch: untick <b>Playing at Start</b>. In Strategy Data, the switch's <kbd>T</kbd>, click the sound's S, <kbd>Return</kbd>.
+<b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/sndtargets.png" alt="A switch that starts the sound" width="1008">
+
+The switch starts the sound.
+<ol><li value="1">The switch's targets: the sound too.</li></ol>
+
+<ul><li>Placed sounds play in the view: each starts when made or edited, and stops beyond its outer range.</li></ul>
+
+#### Placing a particle generator
+
+<p>For: sparks, steam, smoke, flame.</p>
+<ol><li><b>Create, Particle Generator</b>: at the camera, its name. <kbd>E</kbd>: <b>Particle generator properties</b>. <b>Type</b>: pick one.</li></ol>
+
+<img src="images/ptypes.png" alt="Particle generator properties: Type" width="1008">
+
+The types.
+<ol><li value="1">Black smoke, Flame, Intermittent Sparks, Steam.</li></ol>
+
+<ol start="2"><li>How often (seconds), how likely (%), how many, how fast (m/s), <b>Active</b>, a sound. <b>Ok</b>. <b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/pfilled.png" alt="Particle generator properties, filled in" width="1008">
+
+Steam, filled in.
+<ol><li value="1">Type, its sound, Active, how often (s), how likely (%), how many, how fast (m/s).</li></ol>
+
+<ul><li>Differences from inteng: 2.3 s and 1.15 m/s stay as typed (inteng saved 2.2 and 1.14).</li></ul>
+
 #### Placing
 
 <ul><li>Every <b>Create</b> asks <i>Name Object</i> first. Ready-made lists make weapons, ammo, lights and pickups at the view.</li>
