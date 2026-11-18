@@ -80,7 +80,7 @@ runs anything from a level, never uses a name from inside a level as a path, and
 
 ## The screen
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <img src="images/hub.png" alt="Construction, the hub: a selected object in orange, inteng's own lines top left" width="1008">
 
@@ -113,6 +113,18 @@ where inteng showed them, with its words. <kbd>Return</kbd> and <kbd>Esc</kbd> b
 
 <p>Two small things inteng didn't have: the line at the <b>bottom left</b> saying what the last command did, and the <b>field panel</b> (top
 right) showing the fields of whatever is selected.</p>
+
+#### Taking a screenshot that remembers where you were
+
+<p>For: a picture of your map to share, or to show a problem: the picture itself says where you were and what you were doing.</p>
+<ol><li><kbd>Print Screen</kbd>, or <kbd>Shift</kbd>+<kbd>F12</kbd> when Windows keeps Print Screen for its own capture.</li>
+<li>The status line says <i>Screenshot saved</i>. The picture is in <code>Documents\AVP_OpenInteng\shots</code>, named
+<code>&lt;map&gt;-&lt;date&gt;-&lt;time&gt;.png</code>.</li></ol>
+<ul><li>The frame is saved as shown, menus and windows included. The key changes nothing: an open menu or question stays as it was.</li>
+<li>Inside the picture: the map's name, the screen you are in, the camera's place (in metres) and turn, the current module, what is selected
+or picked (modules, objects, a light, a strategy, a hierarchy and sequence), the status line and the log's last lines.</li>
+<li>No folders and no user names go into it, so it is safe to send.</li>
+<li>Differences from inteng: inteng has no such key.</li></ul>
 
 [Back to the contents](#contents)
 
