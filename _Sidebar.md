@@ -1,4 +1,4 @@
-**[Home](Home)** · **[What's new](Whats-new)**
+**[Home](Home)** · **[What's new](Whats-new)** · **[Differences from inteng](Differences-from-inteng)**
 
 1. [Start here](Home#start-here)
 2. [The screen](Home#the-screen)
