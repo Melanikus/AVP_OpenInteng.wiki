@@ -358,7 +358,7 @@ The path so far.
 
 ## Waypoint
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <img src="images/waypoint.png" alt="Waypoint mode: the three views with boxes and links (an earlier build's picture)" width="1008">
 
@@ -367,10 +367,20 @@ Waypoint mode on Invasion: boxes, links, the current and base waypoints.
 
 <p><b>Walking inside a room.</b> Waypoints are boxes inside a module that NPCs move between to get round obstacles, and the links between
 them. (Path is the route between rooms; Adjacent Modules the map of the rooms.)</p>
+
+#### Making waypoints
+
+<p>For: letting NPCs walk round obstacles inside a room.</p>
 <ol><li>Click a module, then <b>Edit Module</b>. <b>Show Alien / Ground</b> waypoints.</li>
 <li><b>Create Waypoint</b> (at the view), <b>Set Base</b>, click another waypoint, then <b>Add Link</b> of the kind you want (normal, one
 way, alien, deviation...). <kbd>,</kbd> and <kbd>.</kbd> step through the waypoints.</li>
 <li><b>Edit Extents</b>: type the box, or drag a face in any of the three views.</li></ol>
+
+<img src="images/wpground.png" alt="Waypoint: a waypoint box in its module" width="1008">
+
+A waypoint box in its module.
+<ol><li value="1">A waypoint box.</li><li value="2">The waypoint and the mode (Ground or Alien).</li></ol>
+
 <details><summary><span>Every menu item and its state</span> <span><b>28</b> work · of 28</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Show Alien Waypoints</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Show Ground Waypoints</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Fly</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Recalculate all</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Module</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Remove Module</td><td><span>Works</span></td></tr><tr><td></td><td>Set Base</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Extents</td><td><span>Works</span></td></tr><tr><td></td><td>Create Waypoint</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Waypoint</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Add Can Crawl</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Remove Can Crawl</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Alien</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Deviation allowed</td><td><span>Works</span></td></tr><tr><td></td><td>Add Link</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Link</td><td><span>Works</span></td></tr><tr><td></td><td>Finish Linking</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Link - 1 way</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Alien Link</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Alien Link - 1 way</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Deviation Link</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Deviation Link - 1 way</td><td><span>Works</span></td></tr><tr><td></td><td>Finish Extent Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Reset Waypoint Centre</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
@@ -569,6 +579,18 @@ Temple's exit switch.
 
 <ul><li>Past 15 targets the list goes on pages: <kbd>Space</kbd> for the next.</li></ul>
 
+#### A Volume of Death
+
+<p>For: a place that kills whoever enters: a pit, a crusher, a vat.</p>
+<ol><li><b>Strategy Data</b>: right click, <b>Create Virtual Object, Here</b>. Click its V, right click, <b>Assign Strategy, Volume of Death</b>.</li>
+<li><kbd>V</kbd>: its box, as for an area switch. Click the room, <kbd>S</kbd> fits the box to it; <kbd>Shift</kbd>+click a face,
+<kbd>+</kbd> / <kbd>-</kbd> move it. <kbd>Return</kbd>. <b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/vodeath.png" alt="A Volume of Death's box" width="1008">
+
+The Volume of Death's box.
+<ol><li value="1">The box's keys, as for an area switch.</li><li value="2">Edit Volume of Death.</li></ol>
+
 #### Picking and assigning
 
 <ol><li><b>Click</b> an object: it becomes the current object (red), its name and "ID" top left. Objects with a strategy are green.
@@ -670,6 +692,19 @@ The switch now targets the generator.
 
 <ul><li>Generator Settings keeps <i>Use global generator times</i> and <i>Use own max npc setting</i> as you set them (inteng swapped the two on every
 OK), and a rate of 0.29 stays 0.29 (inteng saved 0.28).</li></ul>
+
+#### Placing the player's start
+
+<p>For: where the game starts the player. A level needs one.</p>
+<ol><li><b>Object Placement</b>, camera where the player starts, facing the way they should look. <b>Create, Player starting position</b>:
+made at the camera, selected.</li></ol>
+
+<img src="images/pstart.png" alt="Create, Player starting position" width="1008">
+
+The player's start, made.
+<ol><li value="1">Its lines: the new start and the module it is in.</li><li value="2">Made at the view and selected.</li></ol>
+
+<ol start="2"><li><b>Object, Edit</b> changes it; <b>Object, Delete</b> takes it away. <b>Mode, Exit</b>, then Save.</li></ol>
 
 #### Placing a weapon or pickup
 
@@ -928,28 +963,41 @@ Its Light properties (P).
 
 <ul><li>A changed light <b>spins</b>: it is lit every frame (slower) until <kbd>U</kbd>, as inteng.</li>
 <li><b>Toggle on/off</b> and <b>Switch all on</b> only change which lights count; they write nothing to the level.</li>
-<li><b>Doors, Close / Open</b>: which state of the doors Save Intensities lights.</li>
 <li>A click that finds no light keeps the one picked before.</li>
 <li>The markers are inteng's own, read from your <code>inteng.exe</code> in Tools; without it they are grey, and the status line says why.</li>
-<li><b>Edge, Soft</b> smooths an object's vertex normals up to an angle. Lights can also be placed from <b>Object Placement, Create, Light</b>.</li></ul>
+<li>Lights can also be placed from <b>Object Placement, Create, Light</b>.</li></ul>
 
 #### Differences from inteng
 
 <ul><li>A placed lamp's Spread is its own (inteng showed the headlight's 87.89 deg for every lamp, and a change went nowhere). The game does not use it.</li>
 <li>A pasted lamp loads in the game: it takes the copied lamp's load settings (inteng's paste was in the editor only).</li>
 <li>The spin is not saved into the level (inteng saved the turned marker).</li></ul>
+
+#### Lighting the doors
+
+<p>For: doors lit right when shut: the level is lit with the doors in the state you choose.</p>
+<ol><li><b>Light Sourcing</b>, <b>Doors, Close</b>: every door drawn shut.</li></ol>
 <div>
 
-<img src="images/doorsopen.png" alt="Doors open" width="1008">
+<img src="images/ldopen.png" alt="Light Sourcing: a door open" width="1008">
 
-Doors open.
+Open.
 
-<img src="images/doorsshut.png" alt="Doors closed, as Save Intensities lights them" width="1008">
+<img src="images/ldshut.png" alt="Doors, Close" width="1008">
 
-Doors closed.
-<ol><li value="1">Doors closed: drawn shut, and Save Intensities lights them so, as inteng did.</li></ol>
+Doors, Close.
+<ol><li value="1">Drawn shut: Save Intensities lights them so.</li></ol>
 
 </div>
+<ol start="2"><li><b>Mode, Save Intensities for Game</b>: lit with the doors shut, as inteng did. <b>Doors, Open</b> draws them open again.</li>
+<li>Smooth shading on a rounded object: <b>Select, Object</b>, click it, <b>Edge, Soft</b>, type the largest angle to smooth across,
+<kbd>Return</kbd>.</li></ol>
+
+<img src="images/lsoft.png" alt="Edge, Soft" width="1008">
+
+Edge, Soft.
+<ol><li value="1">How many points got a new normal; the view is lit again.</li></ol>
+
 <details><summary><span>Every menu item and its state</span> <span><b>26</b> work · <b>2</b> not built yet · of 28</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Save Intensities for Game</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Save Intensities for Tools</td><td><span>Works</span></td></tr><tr><td>Doors</td><td>Close</td><td><span>Works</span></td></tr><tr><td>Doors</td><td>Open</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Hide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Unhide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Toggle on/off</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Switch all on</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Object</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Light</td><td><span>Works</span></td></tr><tr><td>Edge</td><td>Soft</td><td><span>Works</span></td></tr><tr><td>Help</td><td>General</td><td><span>Works</span></td></tr><tr><td>Help</td><td>Screenshot</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Mode</td><td>Save Intensities for Game</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Save Intensities for Tools</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Hierarchy</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Sequence</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Hide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Unhide All</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Toggle on/off</td><td><span>Works</span></td></tr><tr><td>Lights</td><td>Switch all on</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Object</td><td><span>Works</span></td></tr><tr><td>Select</td><td>Light</td><td><span>Works</span></td></tr><tr><td>Edge</td><td>Soft</td><td><span>Works</span></td></tr><tr><td>Help</td><td>General</td><td><span>Works</span></td></tr><tr><td>Help</td><td>Screenshot</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
