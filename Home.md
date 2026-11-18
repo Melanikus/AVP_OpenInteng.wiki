@@ -1306,4 +1306,6 @@ Shift+T.
 
 It's the same, but works, and you can move the camera with the mouse.
 
+Everything the editor does differently from classic inteng: [Differences from inteng](Differences-from-inteng).
+
 [Back to the contents](#contents)
