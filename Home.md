@@ -712,6 +712,74 @@ Steam, filled in.
 
 <ul><li>Differences from inteng: 2.3 s and 1.15 m/s stay as typed (inteng saved 2.2 and 1.14).</li></ul>
 
+#### Moving and fitting an object
+
+<p>For: putting an object exactly where it goes.</p>
+<ol><li>Click it (red). <kbd>F</kbd>: it flies. The movement keys move it, the camera stays (<kbd>R</kbd> ties the camera to it). <kbd>F</kbd> again puts it down.</li></ol>
+
+<img src="images/mvfly.png" alt="F: the switch flying" width="1008">
+
+Flying.
+<ol><li value="1">The object, flying.</li><li value="2">Flying object, and Colliding (L).</li><li value="3">The keys: the movement keys move the object, R ties the camera to it, F lets it go.</li></ol>
+
+<ol start="2"><li>Against a wall or floor: while it flies, <b>Misc, Move rel. to poly</b>, click a polygon, type a distance in metres: it sits that far
+off the polygon, facing it.</li></ol>
+
+<img src="images/mvrel.png" alt="Misc, Move rel. to poly" width="1008">
+
+Move rel. to poly.
+<ol><li value="1">Click the polygon, then type the distance.</li></ol>
+
+<ol start="3"><li>On a corner: <kbd>V</kbd> (<b>Misc, Snap To Vertex</b>): it follows the pointer to the nearest vertex. Click to keep it;
+<kbd>Shift</kbd> aligns it to the polygon; <kbd>Escape</kbd> puts it back.</li></ol>
+
+<img src="images/mvsnap.png" alt="V: Snap To Vertex" width="1008">
+
+Snap To Vertex.
+<ol><li value="1">The switch on the window frame's nearest vertex.</li><li value="2">Click to keep, Shift aligns it to the polygon, Escape puts it back.</li></ol>
+
+<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>F</kbd></td><td>Fly the selected object / put it down</td></tr><tr><td><kbd>Movement keys</kbd></td><td>Move the flying object</td></tr><tr><td><kbd>R</kbd></td><td>Tie the camera to the flying object</td></tr><tr><td><kbd>L</kbd></td><td>Collisions on / off while it flies</td></tr><tr><td><kbd>V</kbd></td><td>Snap To Vertex</td></tr><tr><td><kbd>Escape</kbd></td><td>Snap: put it back</td></tr></tbody></table></div>
+<ul><li>Not flying, <b>Move rel. to poly</b> moves the camera instead.</li>
+<li><b>Object, Rescale</b>: a placed shape's new scale, typed.</li>
+<li>With <b>Misc, Toggle Gravity</b> on, <kbd>F</kbd>, <kbd>E</kbd>, Edit and Delete do nothing.</li>
+<li>An object with a track: after moving it, <kbd>Shift</kbd>+<kbd>T</kbd> brings its track along (see <a href="#track-editing">Track Editing</a>).</li></ul>
+
+#### A fan or a moving object
+
+<p>For: a turning fan, or an object that runs on a track and sets things off along it.</p>
+<ol><li><b>Object Placement</b>: <b>Find</b> a fan (or moving object) of the level, camera where the new one goes, <kbd>P</kbd>: a copy,
+its track with it. <b>Mode, Exit</b>.</li>
+<li><b>Strategy Data</b>: <b>Find Object</b> it, right click, <b>Assign Strategy, Fan</b> (or <b>Track Object</b>).</li></ol>
+
+<img src="images/fankinds.png" alt="Assign Strategy on a placed object" width="1008">
+
+A placed object's kinds.
+<ol><li value="1">Platform Lift, Multi Switch, Linked Switch, Track Object, Track Object (Destructable), Fan, Placed Object.</li></ol>
+
+<ol start="3"><li>A fan: click each line to change it: speed up time, slow down time, wind strength.</li></ol>
+
+<img src="images/fanview.png" alt="The Fan's page" width="1008">
+
+The Fan.
+<ol><li value="1">Speed up time, slow down time, wind strength: click a line to change it.</li></ol>
+
+<ol start="4"><li>A Track Object: <kbd>P</kbd> adds a track point. On the point: its target, which way the object must be going, and
+(<kbd>E</kbd>) what the target is told.</li></ol>
+
+<img src="images/trkpoint.png" alt="A Track Object's page" width="1008">
+
+A track point with a target.
+<ol><li value="1">Point effects: at track point 0, one target is told.</li><li value="2">P: a new track point; E: what its target is told.</li></ol>
+
+<ol start="5"><li>A switch to start it, as for a door: <kbd>T</kbd>, click it, <kbd>Return</kbd>. <b>Mode, Exit</b>, then Save.</li></ol>
+
+<img src="images/fanpick.png" alt="A switch's T: the fan picked" width="1008">
+
+The fan, picked by a switch.
+<ol><li value="1">The fan, red: picked as the switch's target.</li></ol>
+
+<ul><li><kbd>P</kbd> copies the whole object, strategy and track too, when its shape has no outside file.</li></ul>
+
 #### Placing
 
 <ul><li>Every <b>Create</b> asks <i>Name Object</i> first. Ready-made lists make weapons, ammo, lights and pickups at the view.</li>
@@ -721,8 +789,7 @@ Steam, filled in.
 
 #### Moving
 
-<p><kbd>F</kbd> flies the selected object with the camera (<kbd>F</kbd> again drops it); <b>Gravity</b> drops it to the floor;
-<b>Rescale</b>, <b>Replace shape</b>, <b>Move rel. to poly</b>; the split views show it from three sides.</p>
+<p>See <i>Moving and fitting an object</i> above. Also <b>Replace shape</b>, and <b>Misc, Toggle Split Screen</b>: the object from three sides.</p>
 
 #### Editing: inteng's own windows
 
@@ -990,7 +1057,7 @@ The texture window.
 
 ## Track Editing
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
 
 <img src="images/track.png" alt="Track Editing: a platform lift's track playing (an earlier build's picture)" width="1008">
 
@@ -998,12 +1065,31 @@ A platform lift's track, played.
 <ol><li value="1">The track's sections in the three views (orange); the cross is the object's place.</li><li value="2">Play Track moves the object with the game's own track code.</li></ol>
 
 <p>Tracks: the paths moving objects (lifts, platforms) follow.</p>
-<ol><li><b>Object Placement, Edit Track</b> on an object with a track.</li>
-<li><b>Add Section</b>, then click in the three views to put the section's end; <b>Finish End Pos Edit</b>.</li>
-<li><b>Properties</b> (section, track), <b>Sound</b> (start, end), <b>Pivot</b> (edit, move to centre).</li>
-<li><b>Play Track</b> moves the object with the game's own track code; <b>Stop</b>.</li>
-<li><b>Delete</b> (section, track); <b>Stop Track Edit</b>.</li></ol>
-<details><summary><span>Every menu item and its state</span> <span><b>46</b> work · <b>33</b> not built yet · of 79</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Acoustic Type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Edit Section End Position</td><td><span>Works</span></td></tr><tr><td></td><td>Next Section</td><td><span>Works</span></td></tr><tr><td></td><td>Previous Section</td><td><span>Works</span></td></tr><tr><td></td><td>Add Section</td><td><span>Works</span></td></tr><tr><td></td><td>Play Track</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Track</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Track</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Pivot Point</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>This Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Next Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Finish End Pos Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Stop track play</td><td><span>Works</span></td></tr><tr><td></td><td>Move Pivot To Centre</td><td><span>Works</span></td></tr><tr><td></td><td>Stop Pivot Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Play</td><td><span>Works</span></td></tr><tr><td></td><td>Stop</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Edit sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Choose sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Add sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Delete sequence</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Edit</td><td><span>Not built yet</span></td></tr><tr><td>Sounds</td><td>Add</td><td><span>Not built yet</span></td></tr><tr><td>Sounds</td><td>Remove</td><td><span>Not built yet</span></td></tr><tr><td>Sound Timing</td><td>Edit</td><td><span>Not built yet</span></td></tr><tr><td>Sound Timing</td><td>Add</td><td><span>Not built yet</span></td></tr><tr><td>Sound Timing</td><td>Remove</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Branch</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Create Event</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use Start Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use End Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Snap To Dummy</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Set Time To Next Point</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Change Time</td><td><span>Not built yet</span></td></tr><tr><td></td><td>1: MinX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>2: MinY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>3: MinZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>4: MaxX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>5: MaxY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>6: MaxZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>7: Secret Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Trigger Volume</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Toggle 'Only Trigger On Exit'</td><td><span>Not built yet</span></td></tr></tbody></table></div></details>
+
+#### Making a lift's track
+
+<p>For: the path a lift, platform or moving object follows, and how long each stretch takes.</p>
+<ol><li><b>Object Placement</b>: click the object, <b>Object, Edit Track</b>.</li>
+<li><b>Add Section</b>, then click in the three views to put the section's end; <b>Finish End Pos Edit</b>. The object is drawn at the
+current section's end, a copy of it at the start (<kbd>O</kbd> hides the copy).</li>
+<li><b>Properties, Section</b>: the section's time in seconds. <b>Sound</b>: start and end sounds (inteng's Sound Edit).</li></ol>
+
+<img src="images/trktime.png" alt="Properties, Section: Time for section" width="1008">
+
+Time for section.
+<ol><li value="1">The section's time, in seconds.</li></ol>
+
+<ol start="4"><li><b>Play Track</b> moves the object with the game's own track code; <b>Stop</b>. <b>Stop Track Edit</b>, then Save.</li></ol>
+<p>No picture yet of a track being drawn in the three views from this build's screen tests: the one above is an earlier build's.</p>
+<ul><li>Moved an object with a track in Object Placement? <kbd>Shift</kbd>+<kbd>T</kbd>: every track starts again where its object stands.</li></ul>
+
+<img src="images/trkshift.png" alt="Shift+T in Object Placement" width="1008">
+
+Shift+T.
+<ol><li value="1">Updating track positions: each object with a track takes it to where the object now stands.</li></ol>
+
+<ul><li><b>Pivot</b> (edit, move to centre); <b>Delete</b> (section, track).</li></ul>
+<details><summary><span>Every menu item and its state</span> <span><b>52</b> work · <b>27</b> not built yet · of 79</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Acoustic Type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Edit Section End Position</td><td><span>Works</span></td></tr><tr><td></td><td>Next Section</td><td><span>Works</span></td></tr><tr><td></td><td>Previous Section</td><td><span>Works</span></td></tr><tr><td></td><td>Add Section</td><td><span>Works</span></td></tr><tr><td></td><td>Play Track</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Track</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Track</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Pivot Point</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>This Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Next Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Finish End Pos Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Stop track play</td><td><span>Works</span></td></tr><tr><td></td><td>Move Pivot To Centre</td><td><span>Works</span></td></tr><tr><td></td><td>Stop Pivot Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Play</td><td><span>Works</span></td></tr><tr><td></td><td>Stop</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Edit sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Choose sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Add sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Delete sequence</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Remove</td><td><span>Works</span></td></tr><tr><td>Sound Timing</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sound Timing</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Sound Timing</td><td>Remove</td><td><span>Works</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Branch</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Create Event</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use Start Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use End Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Snap To Dummy</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Set Time To Next Point</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Change Time</td><td><span>Not built yet</span></td></tr><tr><td></td><td>1: MinX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>2: MinY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>3: MinZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>4: MaxX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>5: MaxY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>6: MaxZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>7: Secret Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Trigger Volume</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Toggle 'Only Trigger On Exit'</td><td><span>Not built yet</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
 
