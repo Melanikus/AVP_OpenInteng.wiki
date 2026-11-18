@@ -1052,11 +1052,19 @@ section</b>, by its polygons under the pointer.</p>
 
 #### 4. Deltas and the turret
 
-<img src="images/hierplay.png" alt="A delta on top of a standing sequence" width="1008">
+<p>For: a move played on top of another (recoil while standing, a turret turning), as the game layers them.</p>
+<div>
 
-MarineHUD_Stationary standing, MarineHUD_Standard_Fire as a delta on top.
-<ol><li value="1">The main sequence (MarineHUD_Stationary), standing at timer 0.</li><li value="2">The delta's own timer and time: Shift+P played it, Shift+O stopped it.</li><li value="3">The delta (MarineHUD_Standard_Fire, flagged &quot;relative to middle frame&quot;) swings the gun on top of the main pose.</li></ol>
+<img src="images/hdstand.png" alt="MarineHUD_Stationary standing" width="1008">
 
+Standing.
+
+<img src="images/hdplay.png" alt="A delta playing on top" width="1008">
+
+The Fire delta on top.
+<ol><li value="1">The delta's own timer and time.</li><li value="2">The delta moves the parts on top of the standing pose.</li></ol>
+
+</div>
 <ol><li>Choose the delta's sequence, right click, <b>Flag delta</b> (relative to the first, middle or current frame).</li>
 <li>Back on the main sequence, <b>Add delta</b> (<kbd>Shift+S</kbd>) and pick it: it plays on top of the main pose.</li>
 <li><kbd>Shift+P</kbd> / <kbd>Shift+O</kbd> play / stop the delta; <kbd>Shift+-</kbd> / <kbd>Shift++</kbd> its time; <kbd>Shift+,</kbd> /
@@ -1064,6 +1072,13 @@ MarineHUD_Stationary standing, MarineHUD_Standard_Fire as a delta on top.
 <li>The turret (models with a turret section): <kbd>Shift+T</kbd> adds a turret delta, <kbd>K</kbd> / <kbd>L</kbd> turn it 10 degrees.</li></ol>
 
 #### 5. Key frame flags and sounds
+
+<p>For: a footstep, a thud or a hit at the right frame: a sound plays there, and a flag tells the game's code.</p>
+
+<img src="images/hflag.png" alt="A key frame with a flag and a new sound" width="1008">
+
+Key frame 6 with a flag and a sound.
+<ol><li value="1">Key frame 6: flag 6 (Hit Floor Thud), and the new sound 100.</li></ol>
 
 <ul><li><kbd>0</kbd>-<kbd>9</kbd> put / take a flag on the key frame now; <kbd>Shift+0</kbd>-<kbd>9</kbd> on the delta.</li>
 <li><b>Sound, New sound</b>, <b>Edit sound</b>, <b>Delete sound</b>, <b>Apply frame sound</b> (<kbd>Q</kbd>), <b>Clear frame sound</b>
