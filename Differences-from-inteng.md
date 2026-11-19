@@ -139,3 +139,15 @@ What the editor does differently from classic inteng, release by release. alpha.
 - AutoLink in the background: the editor keeps drawing and you can keep looking around, and a right click still cancels it; inteng froze until it finished.
 - AutoLink tiles: while it runs, the pictures it works from show as 320 x 240 tiles in the view's bottom-right corner; inteng showed only a counter.
 - AutoLink keeps old links: it never leaves a module with no links, so if it finds none, even with 'delete old', the old links stay, unlike inteng.
+
+## alpha.2
+
+### What's different from classic inteng
+
+- Gizmo: arrows to move, rings to turn and a centre ball on everything you place, in Object Placement, Light Sourcing, Track Editing, Strategy Data and Waypoint; inteng had no gizmo.
+- Gizmo keys: G switches between the world's axes and the object's own, Shift turns in 15-degree steps, Esc while dragging puts it back and Ctrl+Z undoes the last move; none of these are keys of inteng's Object Placement.
+- Live dragging: what you drag is drawn moving, in the 3D view and the split screen's three views, and where you let go, with no save needed.
+- Slide placement: the centre ball slides an object over the floor or wall under the pointer, meeting each with its side nearest that surface and turned as little as possible; G while sliding stands it on its up side instead. Inteng had no surface placement.
+- Waypoint mode, alien list: a click picks the box nearest along your view, a click on the floor makes a 2 x 2 x 2 m waypoint, a drag from box to box links them (Shift aliens only, Ctrl one way), a click on a link cycles its flags, and Delete takes out the picked link or waypoint; inteng did these from its menus.
+- Video picker: Strategy's Message view lists the videos in your game's FMVs folder and plays one with its sound; inteng took a typed number only.
+- Screen text names a file, never its full path (Sound Edit's title, "Saved a copy:"), so your Windows user name stays out of screenshots; inteng showed the full folder.
