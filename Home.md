@@ -1576,10 +1576,10 @@ it gives back the light values the levels store.</p>
 
 #### Picking a light
 
-<p>For: any change to a light starts with picking it.</p>
+<p>For: any change to a light starts with picking it. Go in from the first screen with <b>Mode, Light Sourcing</b>: the view is then lit by the level's lights.</p>
 <ol><li>Put the camera where the light can be seen (here it is the small marker in the middle of the picture).</li></ol>
 
-<img src="images/ls-scene.png" alt="Light Sourcing: a light's marker, a small olive and blue shape, in the middle of a room" width="1008">
+<img src="images/ls-scene.png" alt="Light Sourcing: a light's marker, a small olive and blue shape, on the ground beside the landed ship" width="1008">
 
 A light, before it is picked.
 <ol><li value="1">The light's marker.</li><li value="2">Top left: the view distance and the ambience.</li></ol>
@@ -1598,6 +1598,7 @@ The status line: <b>A click on the view picks a light</b>.
 
 The light picked.
 <ol><li value="1">The marker, red, with the gizmo.</li><li value="2">What the light does, in two columns: Brightness, Range, Atten, Omni, Red, Blue, Specular, Light saved; Spread, Shadows, Spread Atten, Runtime, Green, No PreLight.</li><li value="3">The status line: <b>Picked: light 5, its marker under the pointer</b>.</li></ol>
+<p>The ground is darker than in the first picture: while a light is picked, the view is lit without it.</p>
 
 #### Moving a light
 
@@ -1639,6 +1640,8 @@ After the click.
 <ol><li value="1">The marker, red, with the gizmo; its numbers top left (Brightness, Range, Red, Green, Blue and the rest).</li><li value="2">The ground is darker than before: <b>while a light is picked, the view is lit without it</b>. Let it go (below) and it counts again.</li></ol>
 
 <ol start="2"><li>Change its colour: <kbd>&lt;</kbd> and <kbd>&gt;</kbd> choose the number, <kbd>+</kbd> and <kbd>-</kbd> change it (hold to keep changing). Here Red is raised to 255, then Green and Blue lowered to 0.</li></ol>
+
+<img src="images/lx-lit-colour-set.png" alt="The numbers read Red 255, Green 0, Blue 0; the ground is still dark: the light is picked" width="1008">
 
 The numbers changed; the light is still picked, so the view does not use it yet.
 
@@ -1703,7 +1706,7 @@ The view before saving.
 
 The status line: <b>Intensities saved for the game (doors open): 63 modules, 2867 vertices, 0 lights off, 1 placed lights that follow a parent (AvPx) left out; Mode &gt; Exit writes it to a file</b>.
 <ol><li value="1">The count: modules, vertices, lights that were off, and placed lights that follow a parent (AvPx) that were left out.</li><li value="2">Nothing is written to a file until <b>Mode, Exit</b>.</li></ol>
-<p>On Stranded the view looks the same before and after the save: the view draws the light the level already holds, so the picture shows no change. The status words are the proof. A light that was switched off when the save ran is counted in them: <b>Light 5 is on</b> ends the step that switches it off, saves, and switches it on again; its save said <b>Intensities saved for the game (doors open): 63 modules, 2867 vertices, 1 lights off, 1 placed lights that follow a parent (AvPx) left out; Mode &gt; Exit writes it to a file</b>.</p>
+<p>The view looks the same before and after the save: it is already lit from the lights as they stand, and the save writes those same numbers into the level. The status words are the proof. A light that was switched off when the save ran is counted in them: <b>Light 5 is on</b> ends the step that switches it off, saves, and switches it on again; its save said <b>Intensities saved for the game (doors open): 63 modules, 2867 vertices, 1 lights off, 1 placed lights that follow a parent (AvPx) left out; Mode &gt; Exit writes it to a file</b>.</p>
 
 <ol start="3"><li><b>Mode, Save Intensities for Tools</b> is the other Save row; its status line has the same words, with "for the tools".</li></ol>
 
@@ -1722,9 +1725,10 @@ The status line: <b>Intensities saved for the tools (doors open): 63 modules, 28
 
 <img src="images/ls-toggle-menu.png" alt="The Lights menu with Toggle on/off lit" width="1008">
 
-<img src="images/ls-toggle.png" alt="After Toggle on/off: the status line says light 1 is off" width="1008">
+<img src="images/ls-toggle.png" alt="After Toggle on/off: the status line says light 5 is off" width="1008">
 
 The status line: <b>Light 5 is off</b>.
+<p>With the light still picked, the view does not change: it is lit without the picked light already. Let the light go (click empty ground) and the ground it lit goes dark.</p>
 
 <ol start="2"><li><b>Lights, Switch all on</b> puts every light back on.</li></ol>
 
