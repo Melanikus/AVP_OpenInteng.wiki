@@ -1258,6 +1258,11 @@ After <kbd>Return</kbd>. The status line: <b>Alt Locations: 1 objects show their
 
 <ol start="2"><li>With Track Editing open, right-click: <b>Play Track</b>. It moves <code>bunky0</code> along its 5 sections; the status line ends on <b>The track has reached its end (Stop track play goes back to editing it)</b>.</li></ol>
 
+<img src="images/op-playtrack.gif" alt="Play Track: the pop-up with Play Track lit, then the green track object moves from the top of the pad out to the right and back, the camera standing still outside the bunker" width="1008">
+
+Play Track on <code>bunky0</code>, from outside, slowed down about 2 times.
+<ol><li value="1">The right-click list with <b>Play Track</b> lit: Edit Section End Position, Next Section, Previous Section, Add Section, Play Track, Properties, Sound, Start Sound, End Sound, Delete.</li><li value="2">The object that moves is drawn in green. It starts on the pad, goes out to the right of it and comes back, all in view.</li><li value="3">The status line (below this picture's frame) says <b>Play Track: the game's own track code moves the object along 5 sections</b>, and at the end <b>The track has reached its end (Stop track play goes back to editing it)</b>.</li></ol>
+
 <ol start="3"><li><b>Object, Copy Track</b>: the picked object's track is copied. The status line says <b>Track copied</b>.</li></ol>
 
 <img src="images/op-copytrack-menu.png" alt="The Object menu with Copy Track lit" width="1008">
