@@ -2043,6 +2043,51 @@ The imported picture, on the polygon.
 The window.
 
 
+#### Picking more polygons
+
+<p>For: giving a picture to a whole wall, floor or object. <b>Selection</b> chooses how a click or a drag picks. These pictures are taken from inside the corridor, so the yellow is seen on the faces that are drawn.</p>
+<ol><li><b>Selection, by Object</b>: a click takes the whole object the polygon belongs to.</li></ol>
+
+<img src="images/tm-more-menu.png" alt="The Selection menu with by Object lit: by Polygon, by Object, by Element, Rect (In or On), Rect (In), Vertex, Invert, Angle, Set 'Arrow' Repeat Count" width="1008">
+
+<img src="images/tm-more-object.png" alt="After a click on the floor: the whole corridor, floor, walls and ceiling, is yellow" width="1008">
+
+The object, selected.
+<ol><li value="1">Yellow is what is selected: the floor and the walls of the corridor.</li><li value="2">The status line: <b>Texture Map: the object selected: 881 polygons, 881 selected</b>.</li></ol>
+
+<ol start="2"><li>Right-click: <b>Clear Selection</b> lets everything go (<b>Texture Map: all polygons deselected</b>).</li></ol>
+
+<img src="images/tm-more-clear-menu.png" alt="The right-click pop-up with Clear Selection lit" width="1008">
+
+<ol start="3"><li><b>Selection, Rect (In or On)</b>, then drag a rectangle with the left button: it takes every polygon it touches. <b>Rect (In)</b> takes only those wholly inside it. <kbd>Shift</kbd> with a drag or a click takes polygons out again.</li></ol>
+
+<img src="images/tm-more-rect-menu.png" alt="The Selection menu with Rect (In or On) lit" width="1008">
+
+<img src="images/tm-more-rect.png" alt="After a drag: the left wall and the near floor are yellow, the far floor and the right wall are not" width="1008">
+
+After a drag.
+<ol><li value="1">The left wall and the floor under the rectangle are yellow; the rest is not.</li><li value="2">The status line: <b>Texture Map: the rectangle selected 72 polygons (Rect (In or On)), 72 selected</b>.</li></ol>
+
+<ol start="4"><li>Clear the selection again. <b>Selection, Angle</b> asks for an angle from the vertical (here <code>30</code>, then <b>Ok</b>): it takes every polygon of the level within that angle, which is the floors and the ceilings.</li></ol>
+
+<img src="images/tm-more-angle-menu.png" alt="The Selection menu with Angle lit" width="1008">
+
+<img src="images/tm-more-angle.png" alt="After Angle: the floor is yellow, the walls are not" width="1008">
+
+After <b>Angle</b>.
+<ol><li value="1">The floor is yellow, the walls are not. The ceiling is out of this view.</li><li value="2">The status line: <b>Texture Map: selected the polygons within 30 degrees of vertical: 3316 polygons, 2980 selected</b>. (The count is the whole level's; the picture shows the part in view.)</li></ol>
+
+<ol start="5"><li><b>Selection, Invert</b> asks you to click an object, then turns that object's selection over: what was selected is not, and what was not is.</li></ol>
+
+<img src="images/tm-more-invert-menu.png" alt="The Selection menu with Invert lit" width="1008">
+
+<img src="images/tm-more-invert.png" alt="After Invert: the floor is no longer yellow, the walls are" width="1008">
+
+After <b>Invert</b>.
+<ol><li value="1">The floor, selected a moment ago, is not; the walls of the same object are.</li><li value="2">The status line: <b>Texture Map: selection inverted over the object: 881 polygons toggled, 3637 selected</b>.</li></ol>
+
+<p>Also in the bar: <b>by Element</b>, <b>Vertex</b> (a click takes the corner nearest it) and <b>Set 'Arrow' Repeat Count</b>. A pop-up of the right button has <b>Clear Selection</b>, <b>Hide Selection</b>, <b>Hide Unselected</b> and <b>Show All</b>; their status lines are in the table.</p>
+
 #### The rest of the bar, by its status words
 
 <p>The run covered every other row of the bar and the pop-ups. Their pictures show little (a flag or a hidden polygon is a small part of the view, and the polygon the run works on is out of sight), so for these the editor's own words are given: the status line each row leaves.</p>
