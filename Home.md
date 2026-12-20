@@ -673,6 +673,59 @@ The virtual switch with its two doors.
 
 The status line: <b>The object's strategy is deleted (kept in the editor's bytes until Save &gt; Save)</b>. The marker stays: the object is still in the level.
 
+#### Copying a strategy to other objects
+
+> Written from test runs of this build (Windows, Direct3D 9) on Stranded: <code>switch 1</code>, the front door's switch, copied onto <code>switch 2</code>. Each menu row is shown lit in its menu, then what it does.
+
+<p>For: giving other objects the same strategy as one you have already set up, without making each by hand. Here <code>switch 2</code> gets the Multi Switch of <code>switch 1</code>, with the same two doors as targets.</p>
+<ol><li>The source: <b>Find Object, Find Object</b>, and click <code>switch 1</code> in the list. The source is the current object.</li></ol>
+
+<img src="images/st-copy-source-list.png" alt="Select Object: the list of the level's objects, with switch 1 and switch 2 in the last column" width="1008">
+
+The list of the level's objects.
+
+<ol start="2"><li>Right click, <b>Copy Strategy</b>.</li></ol>
+
+<img src="images/st-copy-menu.png" alt="The right-click menu with Copy Strategy lit" width="1008">
+
+<img src="images/st-copy-mode.png" alt="Copy mode: the words Press return when finished, top left, and Select objects to copy to" width="1008">
+
+Copy mode.
+<ol><li value="1"><b>Press return when finished</b>, top left: the targets you click are listed under it.</li><li value="2"><b>Select objects to copy to</b>, along the foot.</li></ol>
+
+<ol start="3"><li>Click each target, one click each. A small object is clicked on its <b>drawn</b> polygons: <b>click the frame of an object that has a hole, not the hole</b>. A click in the opening goes through it and picks what is behind it. Here <code>switch 2</code> is a square frame with a hole in it:</li></ol>
+
+<img src="images/st-copy-hole.png" alt="A click in the opening of switch 2's frame: the room's wall behind it is picked, drawn red, and the list says base" width="1008">
+
+A click in the hole.
+<ol><li value="1">The wall behind the frame, red: it was picked.</li><li value="2">The list says <b>base</b>, the room's module, not the switch. Return here would copy the strategy to the room.</li></ol>
+
+<img src="images/st-copy-frame.png" alt="A click on the frame's left stroke: the frame is red and the list says switch 2" width="1008">
+
+A click on the frame.
+<ol><li value="1">The frame, red: picked.</li><li value="2">The list says <b>switch 2</b>.</li></ol>
+<p>Shift and a click takes a target out of the list again.</p>
+
+<ol start="4"><li>Press <kbd>Return</kbd>. The status line says how many objects got the strategy.</li></ol>
+
+<img src="images/st-copy-done.png" alt="After Return: the status line says Copy Strategy: 1 object(s) got the strategy" width="1008">
+
+After <kbd>Return</kbd>.
+<ol><li value="1">The status line: <b>Copy Strategy: 1 object(s) got the strategy (kept in the editor's bytes until Save &gt; Save)</b>.</li><li value="2">The source, <code>switch 1</code>, is the current object again.</li></ol>
+
+<ol start="5"><li>To see what the target holds now: <b>Find Object</b> the target, right click, <b>Edit Strategy</b>.</li></ol>
+
+<img src="images/st-copy-edit-menu.png" alt="The right-click menu with Edit Strategy lit" width="1008">
+
+<img src="images/st-copy-form.png" alt="switch 2 : Multiple Target Switch: Off, Toggle, Door 01 and Door 02 as targets, both On" width="1008">
+
+The target's form afterwards.
+<ol><li value="1"><b>switch 2 : Multiple Target Switch</b>: Rest State <b>Off</b>, Mode <b>Toggle</b>, Switch off message <b>Same as switch on</b>: the settings of <code>switch 1</code>.</li><li value="2">Targets <code>Door 01</code> and <code>Door 02</code>, each a Track object, both <b>On</b>.</li></ol>
+
+<ul><li><b>When it asks.</b> If the target already has a strategy that does something, Copy asks first: <i>"... already has a strategy. Do you want to replace it?"</i> with <b>Yes All</b>, <b>Yes</b>, <b>No</b> and <b>No All</b>. It does not ask for a target that has none, or a Placed Object strategy with no target: that is replaced at once. In the run above <code>switch 2</code> held a Placed Object strategy with no target and was replaced without a question.</li>
+<li>An object that cannot take the kind of strategy is passed by.</li>
+<li>Copying changes the level only in the editor until <b>Save</b>.</li></ul>
+
 #### Making a switch open a door
 
 <p>For: a door that opens when the player uses a switch.</p>
