@@ -1306,7 +1306,7 @@ Shift+T.
 ## Shape Mode
 
 > Written from test runs of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary; the two gizmo pictures are from a test run on Linux (OpenGL). Still missing: a picture of each menu with its row lit.
+> The pictures are temporary; the gizmo animation is from a test run on Linux (OpenGL). Still missing: a picture of each menu with its row lit.
 
 <p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
 the break as the game does, and put the new pieces into the level.</p>
@@ -1389,13 +1389,9 @@ The new pieces, pulled apart a little.
 <p>Nothing is written before Apply. If you leave Shape Mode with new pieces not applied, it asks first: Apply, Leave out (they are
 thrown away) or Go back.</p>
 
-<img src="images/shapemode-gizmo.png" alt="Shape Mode: a picked piece with the gizmo's arrows and rings" width="1008">
+<img src="images/shapemode-turn.gif" alt="Shape Mode: a piece picked, the camera brought nearer, the piece turned 45 degrees with a ring of the gizmo and turned back" width="640">
 
-A picked piece and its gizmo: the arrows move it, the rings turn it.
-
-<img src="images/shapemode-turn.png" alt="Shape Mode: the same piece turned 45 degrees with its yellow ring" width="1008">
-
-The same piece, turned 45 degrees with its yellow ring.
+A piece picked, then turned 45 degrees with a ring of its gizmo and turned back. The arrows move the piece, the rings turn it.
 
 #### Playing the break
 
