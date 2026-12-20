@@ -436,6 +436,243 @@ A waypoint box in its module.
 <p>Giving things their behaviour: doors, lifts, switches, enemies, generators, messages, objectives. Go in with
 <b>Mode, Strategy Data, Normal</b> (or <b>No Textures</b>: the level as white lines, easier to click through).</p>
 
+#### Making a new switch open the bunker's front doors
+
+> Written from test runs of this build (Windows, Direct3D 9) on Stranded: the bunker, its switches and its doors. Each menu row is shown lit in its menu, then what it does. Everything here is what the editor shows; none of it was played in the game.
+
+<p>For: a switch you make yourself that has the same two targets as the level's own switch 1: <code>Door 01</code> and <code>Door 02</code>, the track objects of the bunker's front door. A switch is an object with a <b>Multi Switch</b> strategy; the doors are the objects it points at.</p>
+<ol><li><b>Object Placement</b>, in Stranded: the bunker, seen from above.</li></ol>
+
+<img src="images/st-new-bunker-op.png" alt="Object Placement on Stranded: the bunker from above, 135 round and 45 up" width="1008">
+
+The bunker, in Object Placement.
+<ol><li value="1">The bunker: its object is <code>bunky0</code> (read in the second part below).</li></ol>
+
+<ol start="2"><li>Put the camera in front of a switch of the level. Here it is <code>switch 1</code>, seen from 1 m. Nothing is picked yet.</li></ol>
+
+<img src="images/st-new-switch1.png" alt="Object Placement: switch 1 seen from 1 m, before the click" width="1008">
+
+Switch 1 from 1 m, before the click.
+
+<ol start="3"><li>Left click the switch. It is drawn red with the gizmo on it, and the panels name it.</li></ol>
+
+<img src="images/st-new-switch1-picked.png" alt="Object Placement: switch 1 picked, red, with its name and strategy in the panels" width="1008">
+
+After the click on <code>switch 1</code>.
+<ol><li value="1">The picked object, red, with the gizmo.</li><li value="2">Left: its name (<code>switch 1</code>), and what it is in.</li><li value="3">Right: its strategy, <b>Multiple Target Switch</b>, Mode <b>Toggle</b>, <b>Targets: 2</b>.</li><li value="4">The status line: <b>Picked: object ..., 0.9 m away</b>.</li></ol>
+
+<ol start="4"><li><b>Create, With shape, Selected</b>: a copy of the picked object. It asks for a name.</li></ol>
+
+<img src="images/st-new-withshape-selected-menu.png" alt="The Create menu with With shape open and Selected lit" width="1008">
+
+<img src="images/st-new-name.png" alt="After Selected: the Name Object window" width="1008">
+
+The window asks for the new object's name.
+
+<ol start="5"><li>Type a name (here <code>sw3</code>) and press <kbd>Return</kbd>. The copy is made at the view.</li></ol>
+
+<img src="images/st-new-made.png" alt="After the name: the status line says Object sw3 was made at the view; the panels name sw3" width="1008">
+
+The copy, <code>sw3</code>.
+<ol><li value="1">Left: <b>Num Objects</b> is 67 (it was 66), and the object named is <code>sw3</code>.</li><li value="2">Right: the copy came with switch 1's strategy: <b>Multiple Target Switch</b>, <b>Toggle</b>, <b>Targets: 2</b>. Step 9 replaces it.</li><li value="3">The status line: <b>Object sw3 made at the view (a copy of the whole object: its shape has no outside file name)</b>.</li></ol>
+
+<ol start="6"><li><b>Mode, Exit</b>: back to the first screen.</li></ol>
+
+<img src="images/st-new-exit-menu.png" alt="The Mode menu with Exit lit" width="1008">
+
+<img src="images/st-new-exit.png" alt="The first screen: the level as white lines" width="1008">
+
+The first screen.
+
+<ol start="7"><li><b>Mode, Strategy Data, Normal</b>.</li></ol>
+
+<img src="images/st-new-sd-normal-menu.png" alt="The Mode menu with Strategy Data open and Normal lit" width="1008">
+
+<img src="images/st-new-sd-normal.png" alt="Strategy Data: the level in green, the status line says Strategy Data" width="1008">
+
+Strategy Data.
+<ol><li value="1">Objects that have a strategy are drawn green.</li><li value="2">The status line: <b>Strategy Data</b>.</li></ol>
+
+<ol start="8"><li><b>Find Object, Find Object</b>: the level's objects by name. Click <code>sw3</code>.</li></ol>
+
+<img src="images/st-new-find-menu.png" alt="The Find Object menu lit on the bar" width="1008">
+
+<img src="images/st-new-find.png" alt="Select Object: the list of the level's objects by name, with sw3 between stry4 and swfl" width="1008">
+
+The list: <code>sw3</code> is there.
+
+<img src="images/st-new-sw3-selected.png" alt="Strategy Data: the bunker from above, with sw3 named in the panel" width="1008">
+
+<code>sw3</code> is the current object.
+<ol><li value="1">Its name and its ID, top left.</li><li value="2">The switch itself is inside the bunker, so it is not seen from here. The forms that follow open over this view.</li></ol>
+
+<ol start="9"><li>Right click, <b>Assign Strategy</b>. The copy has one already, so it asks first: <b>Yes</b>.</li></ol>
+
+<img src="images/st-new-assign-menu.png" alt="The right-click menu with Assign Strategy lit" width="1008">
+
+<img src="images/st-new-replace.png" alt="Object already has a strategy. Would you like to replace it?" width="1008">
+
+<b>Object already has a strategy. Would you like to replace it?</b>
+
+<ol start="10"><li>The kinds this object can take are listed. Click <b>Multi Switch</b>.</li></ol>
+
+<img src="images/st-new-kinds.png" alt="Select Strategy: Platform Lift, Multi Switch, Linked Switch, Track Object, Track Object (Destructable), Fan, Placed Object" width="1008">
+
+The kinds a placed object may take.
+
+<ol start="11"><li>The Multi Switch's form opens at once, with no target.</li></ol>
+
+<img src="images/st-new-multi-empty.png" alt="sw3: Multiple Target Switch, empty: Rest State Off, Mode Wait, no targets" width="1008">
+
+A new Multi Switch.
+<ol><li value="1">Rest State <b>Off</b>, Mode <b>Wait</b>, Switch off message <b>Reversed (default)</b>. (Switch 1's form, below, reads Toggle and Same as switch on: click a line to change it.)</li><li value="2">The line <b>+</b> <b>Pick</b> <i>add a target</i>: the next steps use <b>+</b>.</li></ol>
+
+<ol start="12"><li>Click <b>+</b>: the level's objects are listed. Click <code>Door 01</code>. Click <b>+</b> again and click <code>Door 02</code>.</li></ol>
+
+<img src="images/st-new-pick-list.png" alt="Select Object after +: the level's objects, with Door 01 and Door 02 in the first column" width="1008">
+
+The list of targets.
+
+<img src="images/st-new-targets.png" alt="sw3: Multiple Target Switch with Door 01 - Track object and Door 02 - Track object as targets" width="1008">
+
+Both doors are targets.
+<ol><li value="1">Each target is a line: its name and kind, <b>Pick</b>, its <b>On</b> box (marked), <b>Extra data...</b>, <b>Duplicate</b>, <b>Remove</b>.</li><li value="2"><b>Ok</b> closes the form.</li></ol>
+
+<ol start="13"><li>Click <b>Ok</b>. To see what was set, right click, <b>Edit Strategy</b>.</li></ol>
+
+<img src="images/st-new-edit-menu.png" alt="The right-click menu with Edit Strategy lit" width="1008">
+
+<img src="images/st-new-edit.png" alt="Edit Strategy: the form shows Door 01 and Door 02 as targets, both On" width="1008">
+
+Edit Strategy shows the two targets, both on. <kbd>Esc</kbd> closes it.
+
+<ol start="14"><li>Right click, <b>Save</b>.</li></ol>
+
+<img src="images/st-new-save-menu.png" alt="The right-click menu with Save lit" width="1008">
+
+<img src="images/st-new-saved.png" alt="After Save: the status line says Saved a copy: Stranded-edited.rif" width="1008"> This example ran on a copy of the level, which the status line names.
+
+The status line: <b>Saved a copy: Stranded-edited.rif</b>.
+
+#### Reading what a level already does
+
+<p>For: learning from a level's own strategies. Pick an object (<b>Find Object</b>, as above), right click, <b>Edit Strategy</b>: the form says what it is and what it does. Stranded has three groups worth reading.</p>
+
+<p><b>The carrier and its switch: bunky0 and swfl</b></p>
+<ol><li>Find <code>bunky0</code> (the bunker). It is red when picked.</li></ol>
+
+<img src="images/st-read-bunky0.png" alt="Strategy Data: bunky0 picked, drawn red with the gizmo, named in the panel" width="1008">
+
+<code>bunky0</code> picked.
+<ol><li value="1">The object, red, with the gizmo.</li><li value="2">Its name and ID, top left.</li></ol>
+
+<ol start="2"><li>Right click, <b>Edit Strategy</b>.</li></ol>
+
+<img src="images/st-read-edit-menu.png" alt="The right-click menu with Edit Strategy lit" width="1008">
+
+<img src="images/st-read-bunky0-form.png" alt="bunky0 : Track (Destructable): Point Effects, Integrity 0, Destruct Target on, Destruct Target none" width="1008">
+
+<code>bunky0</code>'s form.
+<ol><li value="1">The title: <b>bunky0 : Track (Destructable)</b>, a track object that can be destroyed.</li><li value="2"><b>Point Effects</b>: none; <b>+</b> adds one.</li><li value="3"><b>Integrity</b>: 0 (0 or more).</li><li value="4"><b>Destruct Target on</b> is not ticked, and the <b>Destruct Target</b> is (none): no target is set.</li></ol>
+
+<ol start="3"><li>Find <code>swfl</code>, the switch of the carrier, and read its form the same way.</li></ol>
+
+<img src="images/st-read-swfl-form.png" alt="swfl : Multiple Target Switch: Toggle, targets bunky0 - Destructable track object and msg - Message" width="1008">
+
+<code>swfl</code>'s form.
+<ol><li value="1"><b>swfl : Multiple Target Switch</b>: Rest State <b>Off</b>, Mode <b>Toggle</b>, Switch off message <b>Same as switch on</b>.</li><li value="2">Its first target is <code>bunky0</code>, a <b>Destructable track object</b>, <b>On</b>.</li><li value="3">Its second target is <code>msg</code>, a <b>Message</b>, <b>On</b>.</li><li value="4"><b>Links</b>: None.</li></ol>
+
+<p><b>A switch and the door it targets: swtopdr and base</b></p>
+<ol><li>Find <code>swtopdr</code>. It is the square frame on the bunker's roof, seen here from 1.5 m with its red part picked.</li></ol>
+
+<img src="images/st-read-swtopdr.png" alt="Strategy Data: swtopdr picked, from 1.5 m, with the gizmo on its red part" width="1008">
+
+<code>swtopdr</code> picked.
+
+<ol start="2"><li>Right click, <b>Edit Strategy</b>.</li></ol>
+
+<img src="images/st-read-swtopdr-form.png" alt="swtopdr : Multiple Target Switch: Toggle, targets base - Door, palm2 - Destructable track object, palmtree0 - Track object" width="1008">
+
+<code>swtopdr</code>'s form.
+<ol><li value="1"><b>swtopdr : Multiple Target Switch</b>, Mode <b>Toggle</b>, Switch off message <b>Same as switch on</b>.</li><li value="2">Three targets, each <b>On</b>: <code>base</code> (a <b>Door</b>), <code>palm2</code> (a <b>Destructable track object</b>) and <code>palmtree0</code> (a <b>Track object</b>).</li></ol>
+
+<ol start="3"><li>Find <code>base</code>, the door, and read its form.</li></ol>
+
+<img src="images/st-read-base.png" alt="Strategy Data: base picked, drawn red" width="1008">
+
+<code>base</code> picked.
+
+<img src="images/st-read-base-form.png" alt="base : Door: Proximity door, Door is locked, Door is vertical (standard), time to open 1, time to close 0.5" width="1008">
+
+<code>base</code>'s form.
+<ol><li value="1"><b>base : Door</b>: Door <b>Proximity door</b>, Lock <b>Door is locked</b>, Way <b>Door is vertical (standard)</b>.</li><li value="2">Time to open <b>1</b> and time to close <b>0.5</b> (each 0.1 to 25.5).</li></ol>
+
+<p><b>The front door: switch 1, Door 01 and Door 02</b></p>
+<p>Switch 1 is the one picked in the first part, step 3.</p>
+<ol><li>Find <code>switch 1</code>, right click, <b>Edit Strategy</b>.</li></ol>
+
+<img src="images/st-read-switch1-form.png" alt="switch 1 : Multiple Target Switch: Toggle, targets Door 01 - Track object and Door 02 - Track object" width="1008">
+
+<code>switch 1</code>'s form.
+<ol><li value="1"><b>switch 1 : Multiple Target Switch</b>: Rest State <b>Off</b>, Mode <b>Toggle</b>, Switch off message <b>Same as switch on</b>.</li><li value="2">Two targets, both <b>On</b>: <code>Door 01</code> and <code>Door 02</code>, each a <b>Track object</b>.</li></ol>
+
+<ol start="2"><li>Find <code>Door 01</code> and read its form.</li></ol>
+
+<img src="images/st-read-door01-form.png" alt="Door 01 : Track: Point Effects, none" width="1008">
+
+<code>Door 01</code>'s form.
+<ol><li value="1"><b>Door 01 : Track</b>: a track object with no <b>Point Effects</b>.</li></ol>
+
+#### A virtual switch
+
+<p>For: a switch that has no shape of its own: a <b>virtual object</b>, made beside the selected object. The new switch below is wired to the same two doors as switch 1.</p>
+<ol><li>Pick <code>bunky0</code> (<b>Find Object</b>, as above; it is red, first picture of the second part). The virtual object is made beside the object that is picked.</li>
+<li>Right click, <b>Create Virtual Object, Front</b>. The cascade lists <b>Here</b>, <b>Above</b>, <b>Below</b>, <b>Left</b>, <b>Right</b>, <b>Front</b> and <b>Behind</b>.</li></ol>
+
+<img src="images/st-virt-create-menu.png" alt="The right-click menu with Create Virtual Object lit and its cascade open: Here, Above, Below, Left, Right, Front, Behind" width="1008">
+
+<img src="images/st-virt-name.png" alt="Type name for new virtual object" width="1008">
+
+<b>Type name for new virtual object</b>.
+
+<ol start="3"><li>Type the name (here <code>sw3</code>) and click <b>Ok</b>.</li></ol>
+
+<img src="images/st-virt-made.png" alt="The new virtual switch: two blue planes beside bunky0, with the status line" width="1008">
+
+The new switch.
+<ol><li value="1">Its mark: two blue planes, beside <code>bunky0</code>.</li><li value="2">The status line: <b>Virtual object sw3 is in the level (kept in the editor's bytes until Save &gt; Save); the game uses it once a strategy is assigned to it</b>.</li></ol>
+
+<img src="images/st-virt-marker.png" alt="The same new switch seen from 6 m back at 20 degrees: its blue marker" width="1008">
+
+The same switch, seen from 6 m back.
+
+<ol start="4"><li><b>Find Object, Find Object</b>, click <code>sw3</code> (the list now holds it; Create leaves <code>bunky0</code> picked). Right click, <b>Assign Strategy</b>.</li></ol>
+
+<img src="images/st-virt-assign-menu.png" alt="The right-click menu with Assign Strategy lit" width="1008">
+
+<img src="images/st-virt-kinds.png" alt="Select Strategy for a virtual object: Multi Switch, Linked Switch, Area Switch, Mission Objective, Message, Volume of Death, Self Destruct" width="1008">
+
+The kinds a virtual object may take.
+
+<ol start="5"><li>Click <b>Multi Switch</b>, then <b>+</b> and <code>Door 01</code>, <b>+</b> and <code>Door 02</code>, <b>Ok</b>, as in the first part. <b>Edit Strategy</b> shows what was set.</li></ol>
+
+<img src="images/st-virt-targets.png" alt="sw3 : Multiple Target Switch with Door 01 and Door 02 as targets, both On" width="1008">
+
+The virtual switch with its two doors.
+<ol><li value="1">Mode <b>Wait</b>, Switch off message <b>Reversed (default)</b>, as a new Multi Switch starts.</li><li value="2">Targets <code>Door 01</code> and <code>Door 02</code>, both <b>On</b>.</li></ol>
+
+<ol start="6"><li>To take the strategy off again: right click, <b>Delete Strategy</b>, and answer <b>Yes</b>.</li></ol>
+
+<img src="images/st-virt-delete-menu.png" alt="The right-click menu with Delete Strategy lit" width="1008">
+
+<img src="images/st-virt-delete-ask.png" alt="Are you sure you want to delete the strategy on this object? Yes, No" width="1008">
+
+<b>Are you sure you want to delete the strategy on this object?</b>
+
+<img src="images/st-virt-deleted.png" alt="After Yes: the switch's marker is still there, the status line says the strategy is deleted" width="1008">
+
+The status line: <b>The object's strategy is deleted (kept in the editor's bytes until Save &gt; Save)</b>. The marker stays: the object is still in the level.
+
 #### Making a switch open a door
 
 <p>For: a door that opens when the player uses a switch.</p>
