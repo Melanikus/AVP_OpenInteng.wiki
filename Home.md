@@ -1396,6 +1396,10 @@ The same kind of turn, on a piece of an earlier 8-piece run: turned with its yel
 shape, the new pieces play as a trial.</li>
 <li>Afterwards everything is as it was, and a window says what the game would also do in the level.</li></ol>
 
+<img src="images/shapemode-break.gif" alt="Shape Mode: bunky0 with its 50 cut lines, then Play breaking it into the 50 pieces in its room" width="640">
+
+The break, played: the shape with its 50 cut lines, then the pieces flying in the object's room.
+
 <img src="images/shapemode-play.png" alt="Shape Mode: Play, the object is gone and its pieces are in the air" width="1008">
 
 Play, seven frames in: the object is gone and its 50 pieces are in the air.
