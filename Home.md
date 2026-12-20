@@ -178,9 +178,9 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
 
-![AutoLink > Environment](images/ml-autolink-env-menu-v2.png)
+<img src="images/ml-autolink-env-menu-v3.png" alt="Module Linking: AutoLink > Environment lit in the AutoLink menu" width="1008">
 
-① AutoLink > Environment
+AutoLink > Environment, lit in the AutoLink menu.
 
 ![AutoLink at work: its pictures run live in the corner](images/ml-autolink-environment-v3.gif)
 
@@ -190,9 +190,21 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 Pick the new module, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
 
-![AutoLink > Add Reverse Links > Module on the new room](images/ml-reverse-links-v2.png)
+<img src="images/ml-autolink-module-menu.png" alt="Module Linking: the new room picked, AutoLink > Module lit" width="1008">
 
-① AutoLink > Add Reverse Links > Module ② the new room (picked), after AutoLink > Module ③ the rooms it can see, linked (yellow) ④ a door it can see, its branch closed (red)
+The new room picked (purple), with AutoLink > Module lit.
+
+<img src="images/ml-autolink-module.png" alt="Module Linking: after AutoLink > Module, the rooms it can see are yellow and a door it can see is red" width="1008">
+
+After AutoLink > Module: the rooms it can see are linked (yellow); a door it can see has its branch closed (red).
+
+<img src="images/ml-reverse-menu.png" alt="Module Linking: AutoLink > Add Reverse Links > Module lit" width="1008">
+
+AutoLink > Add Reverse Links > Module, lit.
+
+<img src="images/ml-reverse.png" alt="Module Linking: after Add Reverse Links > Module" width="1008">
+
+After Add Reverse Links > Module: those rooms are linked back to the new room.
 
 
 ### If you see glitches, linking by hand
@@ -210,39 +222,63 @@ Here on Genshd1, from a room with no links yet:
 
 **1. Mode > Module Linking.** Everything starts white.
 
-![Mode > Module Linking](images/hub-mode-menu-v2.png)
+<img src="images/ml-step1-menu.png" alt="Module Linking: Mode > Module Linking lit in the hub's Mode menu" width="1008">
 
-① Mode > Module Linking
+Mode > Module Linking, lit in the Mode menu.
+
+<img src="images/ml-step1.png" alt="Module Linking: the level in Module Linking, everything white" width="1008">
+
+Module Linking: everything starts white.
 
 **2. Set the base (you, the player).** Click a room (it turns purple), right-click > **Set Base** (**S**). It turns **blue**; the foot of the screen names it and counts its links.
 
-![SHED06 set as base](images/ml-genshd-base-v2.png)
+<img src="images/ml-step2-menu.png" alt="Module Linking: SHED06 picked (purple), Set Base lit in the right-click menu" width="1008">
 
-① the base (you, the player), SHED06 (blue) ② Current module: SHED06 (0 links)
+The room picked (purple), with Set Base lit in the right-click menu.
+
+<img src="images/ml-step2.png" alt="Module Linking: SHED06 set as the base, blue" width="1008">
+
+SHED06 is the base (you, the player): blue.
 
 **3. Link every room you can see from the base (you, the player).** Click one, right-click > **Normal Link** (**N**). It turns yellow.
 
-![Normal Link on a room seen from the base (you, the player)](images/ml-branch-1-normal-v2.png)
+<img src="images/ml-step3-menu.png" alt="Module Linking: a room seen from the base, Normal Link lit in the right-click menu" width="1008">
 
-① Normal Link ② the room's name
+A room seen from the base, with Normal Link lit. Its name shows at the top left.
+
+<img src="images/ml-step3.png" alt="Module Linking: the room linked, yellow" width="1008">
+
+The room is linked: yellow.
 
 **4. A door: Normal Link the door itself**, not Branch Link.
 
-![Normal Link on the door](images/ml-branch-2-door-v2.png)
+<img src="images/ml-step4-menu.png" alt="Module Linking: the door picked, Normal Link lit in the right-click menu" width="1008">
 
-① Normal Link on the door ② the door's name
+The door, with Normal Link lit.
+
+<img src="images/ml-step4.png" alt="Module Linking: the door linked, yellow" width="1008">
+
+The door is linked: yellow.
 
 **5. Branch Link (B) on the first room behind the door.** The door turns **green**: it holds a branch, the rooms behind it. While it is green, Normal Link adds the next rooms *into* the branch.
 
-![The door green, holding its branch](images/ml-branch-3-result-v2.png)
+<img src="images/ml-step5-menu.png" alt="Module Linking: the first room behind the door picked, Branch Link lit in the right-click menu" width="1008">
 
-① the door, green ② the branch's rooms
+The first room behind the door, with Branch Link lit.
+
+<img src="images/ml-step5.png" alt="Module Linking: the door green, holding its branch, with the branch's room yellow" width="1008">
+
+The door is green: it holds a branch. The branch's room is yellow.
 
 **6. Close Branch (C) on the door when its branch is done.** It turns **red** and its rooms are hidden. Until you close it, every Normal Link keeps going into the branch. **Open Branch (O)** reopens it, to add more rooms to it.
 
-![The door red: its branch closed](images/ml-branch-4-closed-v2.png)
+<img src="images/ml-step6-menu.png" alt="Module Linking: the door picked, Close Branch lit in the right-click menu" width="1008">
 
-① the door, red ② where its rooms were: hidden now ③ Close Branch done
+The door, with Close Branch lit.
+
+<img src="images/ml-step6.png" alt="Module Linking: the door red, its branch closed and its rooms hidden" width="1008">
+
+The door is red: its branch is closed and its rooms are hidden.
 
 **7. Next room:** click it and **Set Base**; the previous base's links are written as you move on. Leaving the mode saves, like inteng (the first save of a sitting keeps your file as `.bak`). **Delete Link (D)** takes a picked room's link off.
 
