@@ -1305,13 +1305,8 @@ Shift+T.
 
 ## Shape Mode
 
-> Written from a test run of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary. Still missing: a turned piece from the 50-piece run.
-
-<img src="images/shapemode-open.png" alt="Shape Mode: bunky0 alone, with its polygons and pieces in the status line" width="1008">
-
-Shape Mode on <code>bunky0</code>.
-<ol><li value="1">The object alone, without the level around it.</li><li value="2">The status line: its polygons, its strategy, and the pieces it already has (52).</li></ol>
+> Written from test runs of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
+> The pictures are temporary. Still missing: the <b>Shape Mode</b> row lit under the pointer, and a turned piece from the 50-piece run.
 
 <p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
 the break as the game does, and put the new pieces into the level.</p>
@@ -1319,23 +1314,33 @@ the break as the game does, and put the new pieces into the level.</p>
 #### Opening Shape Mode
 
 <p>For: an object that breaks, such as one of the game's inanimate objects or a destroyable track object.</p>
-<ol><li><b>Object Placement</b>: click the object (here <code>bunky0</code>).</li>
-<li>Right-click, <b>Shape Mode</b>. The object is shown alone.</li>
-<li>Drag with the right mouse button to turn the camera round it; <kbd>A</kbd> moves nearer, <kbd>Z</kbd> farther.</li></ol>
+<ol><li><b>Object Placement</b>: find the object in the level (here <code>bunky0</code>).</li></ol>
 
 <img src="images/shapemode-before-pick.png" alt="Object Placement: bunky0 in the level, before the click" width="1008">
 
 Object Placement, before the click: nothing is selected.
 
+<ol start="2"><li>Click the object. It is drawn red, and the panels name it.</li></ol>
+
 <img src="images/shapemode-world.png" alt="Object Placement: bunky0 after a click on it, drawn red, with its name in the panel" width="1008">
 
 After a click on <code>bunky0</code>.
 <ol><li value="1">The selected object is drawn red, with the gizmo on it.</li><li value="2">The panels name it and say what it is: a track object that can be destroyed.</li><li value="3">The status line says an object was picked.</li></ol>
+
+<ol start="3"><li>Right-click, then <b>Shape Mode</b>, the last row of the menu.</li></ol>
+
 <img src="images/shapemode-rightclick.png" alt="Object Placement: the right-click menu, with Shape Mode as its last row" width="1008">
 
 The right-click menu.
 <ol><li value="1">The Create rows, as for any right click in Object Placement.</li><li value="2"><b>Shape Mode</b>, the last row, is there when a placed object is selected.</li></ol>
 <p>In this build, right-click a little away from the object: a right click on its centre opens another list, without Shape Mode. The next build opens this menu wherever you right-click.</p>
+
+<ol start="4"><li>The object is shown alone. Drag with the right mouse button to turn the camera round it; <kbd>A</kbd> moves nearer, <kbd>Z</kbd> farther.</li></ol>
+
+<img src="images/shapemode-open.png" alt="Shape Mode: bunky0 alone, with its polygons and pieces in the status line" width="1008">
+
+Shape Mode on <code>bunky0</code>.
+<ol><li value="1">The object alone, without the level around it.</li><li value="2">The status line: its polygons, its strategy, and the pieces it already has (52).</li></ol>
 
 #### Cutting the shape into pieces
 
