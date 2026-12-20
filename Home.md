@@ -1346,20 +1346,14 @@ Shape Mode on <code>bunky0</code>.
 
 <p>For: new pieces for a shape, cut with straight planes (auto-frag).</p>
 <ol><li><b>Shape, Slice the shape...</b></li>
-<li><b>Pieces</b> is 8 by default. For a larger shape like this one, the example raises it from 8 to 50: click the box and type <code>50</code>.</li>
+<li>Change the number of <b>Pieces</b> (highlighted in the picture). It is 8 by default; for a larger shape like this one, the example raises it to 50.</li>
 <li>Tick <b>Close an open shape's cuts too</b> (see why below).</li>
-<li><b>Seed</b> chooses the planes. The same numbers and seed always give the same pieces; <b>Another seed</b> tries other planes.</li>
-<li><b>Slice</b>. The window says how many pieces and cut lines it made, and warns when a piece has more polygons than the stock
-game's pieces (60 at the most). <b>Close</b>.</li></ol>
+<li>Press <b>Slice</b>. The window says what the slice made and gives its warnings. Then <b>Close</b>.</li></ol>
 
-<img src="images/shapemode-slicer-ticked.png" alt="Shape Mode: the slicer's window with 50 pieces and Close an open shape's cuts too ticked" width="1008">
+<img src="images/shapemode-slicer.png" alt="Shape Mode: the slicer's window after Slice, with 50 highlighted in Pieces and what the slice made" width="1008">
 
-Before Slice: 50 pieces, and <b>Close an open shape's cuts too</b> ticked.
-
-<img src="images/shapemode-slicer.png" alt="Shape Mode: the slicer's window after Slice, with what the slice made" width="1008">
-
-After Slice.
-<ol><li value="1">Pieces, seed, how far off centre a cut may go, and the thinnest piece allowed.</li><li value="2">Close each cut with caps fills each cut where the shape is solid; the box under it also fills cuts through an open shape.</li><li value="3">What the slice made, and its warnings.</li></ol>
+The slicer's window after Slice.
+<ol><li value="1"><b>Pieces</b>, highlighted, then the seed, how far off centre a cut may go, and the thinnest piece allowed. The same numbers and seed always give the same pieces; <b>Another seed</b> tries other planes.</li><li value="2">Close each cut with caps fills each cut where the shape is solid; the box under it also fills cuts through an open shape.</li><li value="3">What the slice made, and its warnings.</li></ol>
 
 <img src="images/shapemode-cuts.png" alt="Shape Mode: the cut lines, yellow on the shape" width="1008">
 
