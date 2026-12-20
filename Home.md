@@ -178,6 +178,16 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 **AutoLink > Environment**, then wait. AutoLink goes through every room, and the coloured pictures run in the corner; the level is linked only when they stop. That's all a new map needs.
 
+For this example the level's links were emptied first, so it starts as a new map does: **AutoLink > Delete Links > Environment**. It asks before it deletes.
+
+<img src="images/ml-reset-menu.png" alt="Module Linking: AutoLink > Delete Links > Environment lit in the AutoLink menu" width="1008">
+
+AutoLink > Delete Links > Environment, lit.
+
+<img src="images/ml-reset.png" alt="Module Linking: after Delete Links > Environment, every module white and the count at the foot of the screen" width="1008">
+
+After Delete Links > Environment: no module has a link left (294 modules here), and the foot of the screen says so. This example ran on a copy of the level, which the foot names.
+
 <img src="images/ml-autolink-env-menu-v3.png" alt="Module Linking: AutoLink > Environment lit in the AutoLink menu" width="1008">
 
 AutoLink > Environment, lit in the AutoLink menu.
@@ -193,6 +203,10 @@ Pick the new module, **AutoLink > Module**, then **AutoLink > Add Reverse Links 
 <img src="images/ml-autolink-module-menu.png" alt="Module Linking: the new room picked, AutoLink > Module lit" width="1008">
 
 The new room picked (purple), with AutoLink > Module lit.
+
+<img src="images/ml-autolink-module.gif" alt="Module Linking: AutoLink > Module on the emptied map, every frame: the row lit, AutoLink's pictures in the corner, then the rooms it can see yellow and the doors red" width="1008">
+
+AutoLink > Module on the emptied map, every frame: the row lit, AutoLink's pictures in the corner, then the rooms it can see in yellow and the doors in red. For one module AutoLink takes two frames here; the animation holds them so you can see them. Every link is new on the emptied map, so the foot counts 16; on the map as it was (the next picture) it adds 13.
 
 <img src="images/ml-autolink-module.png" alt="Module Linking: after AutoLink > Module, the rooms it can see are yellow and a door it can see is red" width="1008">
 
