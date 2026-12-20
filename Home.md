@@ -1306,7 +1306,7 @@ Shift+T.
 ## Shape Mode
 
 > Written from test runs of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary; the three Object Placement pictures are from a test run on Linux (OpenGL). Still missing: a turned piece from the 50-piece run.
+> The pictures are temporary. Still missing: a turned piece from the 50-piece run, and the break played with the cuts closed (the animation below is from a run with the box not ticked).
 
 <p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
 the break as the game does, and put the new pieces into the level.</p>
@@ -1347,18 +1347,32 @@ Shape Mode on <code>bunky0</code>.
 <p>For: new pieces for a shape, cut with straight planes (auto-frag).</p>
 <ol><li><b>Shape, Slice the shape...</b></li>
 <li><b>Pieces</b> is 8 by default. For a larger shape like this one, the example raises it from 8 to 50: click the box and type <code>50</code>.</li>
+<li>Tick <b>Close an open shape's cuts too</b> (see why below).</li>
 <li><b>Seed</b> chooses the planes. The same numbers and seed always give the same pieces; <b>Another seed</b> tries other planes.</li>
 <li><b>Slice</b>. The window says how many pieces and cut lines it made, and warns when a piece has more polygons than the stock
 game's pieces (60 at the most). <b>Close</b>.</li></ol>
 
-<img src="images/shapemode-slicer.png" alt="Shape Mode: the slicer's window after Slice" width="1008">
+<img src="images/shapemode-slicer-ticked.png" alt="Shape Mode: the slicer's window with 50 pieces and Close an open shape's cuts too ticked" width="1008">
 
-The slicer's window.
+Before Slice: 50 pieces, and <b>Close an open shape's cuts too</b> ticked.
+
+<img src="images/shapemode-slicer.png" alt="Shape Mode: the slicer's window after Slice, with what the slice made" width="1008">
+
+After Slice.
 <ol><li value="1">Pieces, seed, how far off centre a cut may go, and the thinnest piece allowed.</li><li value="2">Close each cut with caps fills each cut where the shape is solid; the box under it also fills cuts through an open shape.</li><li value="3">What the slice made, and its warnings.</li></ol>
 
 <img src="images/shapemode-cuts.png" alt="Shape Mode: the cut lines, yellow on the shape" width="1008">
 
 The cut lines, yellow on the shape.
+
+<p><b>Why the example ticks "Close an open shape's cuts too".</b> This shape is open: its walls have no thickness, so a cut leaves a
+hole, and each piece is a hollow shell you can see into as it flies. With the box ticked, the slicer fills each cut's outline
+wherever the shape has material there, and the pieces look solid.</p>
+<p>The box is off by default because closing costs polygons. On this shape, 50 pieces come to 1,242 polygons with the box off and
+2,156 with it on; 1,013 of those are the caps. Rebellion's own breaking shapes leave their cuts open for the same reason, to save
+polygons: the stock game's pieces have about 12 polygons each, and 60 at the most. The slicer warns when pieces go over that, as it
+does here (10 of the 50, the largest with 170). Not every cut can be closed: here 27 of the 46 were, and the window says which were
+left open and why.</p>
 
 #### Seeing the new pieces
 
