@@ -1622,6 +1622,70 @@ Spread changed.
 
 The status line: <b>Light 5 updated</b>.
 
+#### The view follows the light you change
+
+<p>For: seeing what a light does. Light Sourcing lights the level's view from its lights as they are now, so a change to a light shows at once. Start from the first screen: <b>Mode, Light Sourcing</b> (the view is then lit; the editor turns the lit view on as the screen opens).</p>
+<ol><li><b>Select, Light</b>, then click a light's marker. Here <code>light_5</code>, the one beside the landed ship: a blue light, 48.59% bright, range 38.20 m.</li></ol>
+
+<img src="images/lx-lit-before.png" alt="Light Sourcing: the landed ship and the ground lit blue by light_5, its marker in front" width="1008">
+
+Before: the ground and the ship are lit blue by this light.
+
+<img src="images/lx-select-light-menu.png" alt="The Select menu with Light lit" width="1008">
+
+<img src="images/lx-lit-picked.png" alt="light_5 picked: its marker red with a gizmo, its numbers top left, and the ground darker" width="1008">
+
+After the click.
+<ol><li value="1">The marker, red, with the gizmo; its numbers top left (Brightness, Range, Red, Green, Blue and the rest).</li><li value="2">The ground is darker than before: <b>while a light is picked, the view is lit without it</b>. Let it go (below) and it counts again.</li></ol>
+
+<ol start="2"><li>Change its colour: <kbd>&lt;</kbd> and <kbd>&gt;</kbd> choose the number, <kbd>+</kbd> and <kbd>-</kbd> change it (hold to keep changing). Here Red is raised to 255, then Green and Blue lowered to 0.</li></ol>
+
+The numbers changed; the light is still picked, so the view does not use it yet.
+
+<ol start="3"><li>Let the light go: click empty ground. The view is lit again with the light as it is now: the ground that was blue is red.</li></ol>
+
+<img src="images/lx-lit-colour-after.png" alt="The ground is lit red where it was blue; another light, picked by the click, shows its marker top left" width="1008">
+
+After.
+<ol><li value="1">The ground in front is lit red by the changed light; before, it was blue.</li><li value="2">The click picked another light (the status line says <b>Picked: light 78 of 104</b>; its marker is top left); its own light is left out while it is picked.</li></ol>
+
+<ol start="4"><li><b>Shift</b> and <kbd>+</kbd> or <kbd>-</kbd> change the ambience, the light every point of the level gets: <b>Ambience: 58%</b> lights the dark ground brown.</li></ol>
+
+<img src="images/lx-amb-after.png" alt="The same view with the ambience at 58%: the ground is a bright brown, the ship lit" width="1008">
+
+Ambience 58%. Compare the first picture of this part: the status line says <b>Ambience: 58%</b>.
+
+<p>The view starts as the level's own light, and a change to a light, a colour, a brightness, a range or the ambience is in the next frame. Nothing is saved in the level until <b>Mode, Save Intensities for Game</b> (or for Tools): see <i>Saving the level's light</i>.</p>
+
+#### Flying a light to another place
+
+<p>For: putting a light somewhere else. The light rides with the camera while <kbd>L</kbd> is on, and is put down where the camera is.</p>
+<ol><li>Pick the light (<b>Select, Light</b>, click it). Press <kbd>L</kbd>: the status line says <b>Fly light on: light 5 follows the camera (L again puts it down)</b>.</li></ol>
+
+<img src="images/lx-fly-before.png" alt="light_5's marker in the ground in front of the ship, the ground lit blue" width="1008">
+
+The light before: its marker is in front of the ship.
+
+<img src="images/lx-fly-riding.png" alt="L pressed: the light's marker is gone from the view and its numbers are shown" width="1008">
+
+<kbd>L</kbd> pressed. The light rides with the camera, so its marker is not in the view; the ground it lit is dark.
+
+<ol start="2"><li>Move the camera. Here it moves 3 m to the right, looking the same way.</li></ol>
+
+<img src="images/lx-fly-aside.png" alt="The view from 3 m to the right, the same ship; no marker" width="1008">
+
+<ol start="3"><li>Press <kbd>L</kbd> again: the light is put down where the camera is. <b>Fly light off: light 5 stays where the camera put it</b>.</li></ol>
+
+<img src="images/lx-fly-down.png" alt="After L again: the gizmo of the picked light sits in front of the ship, near the camera" width="1008">
+
+The light, put down at the camera: its gizmo, near the bottom of the view.
+
+<ol start="4"><li>Move the camera back where it was: the light is at its new place, lower in the view, nearer the camera than where it was.</li></ol>
+
+<img src="images/lx-fly-after.png" alt="The camera back in its first place: the gizmo of light 5 is lower in the view than where its marker was, on the ground in front of the ship" width="1008">
+
+The light at its new place (compare the first picture of this part).
+
 #### Saving the level's light
 
 <p>For: the light the game uses. The Save rows do not save the lights' places: they save the brightness of each shape's corners for the lights that were updated (<kbd>U</kbd>). Do it last, before the level goes into the game.</p>
@@ -1708,13 +1772,31 @@ The status line: <b>Doors closed: the doors are drawn shut and Save Intensities 
 
 The status line: <b>Doors open: the doors are drawn open and Save Intensities lights them so</b>.
 
-#### Picking an object and smoothing its edges
+#### Picking a module and smoothing its edges
 
-<p>For: the shading of a module's corners. <b>Select, Object</b> picks a module or an object instead of a light; <b>Edge, Soft</b> then asks for the maximum angle for soft edges (flat is 0). This part has no picture of the scene: the module in the test run is looked at from outside, where its faces are not drawn, so the view shows the sky through it. The words of the status line are what the run shows.</p>
-<ol><li><b>Select, Object</b>, then click the module. The status line says <b>A click on the view picks an object</b>, and after the click <b>Picked: canyon 02</b>.</li>
-<li><b>Edge, Soft</b>: a window asks for the angle (<b>Type in the maximum angle for soft edges (flat is 0)</b>, with Ok and Cancel). Type it and press <kbd>Return</kbd>.</li></ol>
+<p>For: the shading of a module's corners. Stand inside the module: from outside, a module's faces are not drawn and the view shows the sky through them.</p>
+<ol><li><b>Select, Object</b>, then click the wall: the module is picked.</li></ol>
 
-<p>The status line then says how many points have a new normal. For the module in this example, at 120 degrees, it said <b>Soft edges at 120 degrees: 35 points have a new normal, the view is lit again</b>. The picture hardly changes: the status words are the proof. Edge, Soft works on a module; it is refused on a placed object (a weapon, a tree) with &quot;this shape is one inteng leaves alone (its header flag 0x1000)&quot;.</p>
+<img src="images/lx-soft-room.png" alt="Inside a room of Stranded: girders, a window onto the rock outside" width="1008">
+
+The view from inside the room at the level's start.
+
+<img src="images/lx-select-object-menu.png" alt="The Select menu with Object lit" width="1008">
+
+<img src="images/lx-soft-picked.png" alt="After the click: the module grd4's flags are listed on the right and its gizmo is at the wall" width="1008">
+
+The module picked. The status line: <b>Picked: grd4</b>. The module's flags are listed on the right.
+
+<ol start="2"><li><b>Edge, Soft</b> (a one-row title of the bar: click it): a window asks for the largest angle between two faces that is still shaded smooth (flat is 0). Type <code>120</code> and press <kbd>Return</kbd>.</li></ol>
+
+<img src="images/lx-soft-window.png" alt="Type in the maximum angle for soft edges (flat is 0), with an empty box, Ok and Cancel" width="1008">
+
+The window.
+
+<img src="images/lx-soft-done.png" alt="After Return: the status line says soft edges at 120 degrees, 28 points have a new normal" width="1008">
+
+The status line: <b>Soft edges at 120 degrees: 28 points have a new normal, the view is lit again (kept in the editor's bytes until Mode &gt; Exit)</b>. The picture hardly changes: only 28 points of the module got a new normal, so the words are the proof.
+<p>A placed object's shape (a weapon, a tree) is refused: <i>this shape is one inteng leaves alone (its header flag 0x1000)</i> (from the editor's code; not shown in this run).</p>
 
 #### Help
 
