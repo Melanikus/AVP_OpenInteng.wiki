@@ -1118,6 +1118,124 @@ After <b>Next</b> the shown one is 1; after <b>Prev</b> it is 2 again.
 
 The list holds the level's track objects, the ones that move. Pick one in the list, or take the first row and pick it in the 3D view. Here <code>bunky0</code> is marked as already carrying riders.
 
+#### Making a copy of an object
+
+<p>For: a second object of the same kind and look, without choosing a shape: a copy of the one you have picked.</p>
+<ol><li>Pick the object (here the minigun, red). <b>Create, With shape, Selected</b>.</li></ol>
+
+<img src="images/op-copy-menu.png" alt="The Create menu with With shape open and Selected lit" width="1008">
+
+<ol start="2"><li>A window asks for its name. Type it (here <code>tourcopy</code>) and press <kbd>Return</kbd>.</li></ol>
+
+<img src="images/op-copy-name.png" alt="Name Object: tourcopy typed" width="1008">
+
+Name Object, with the name typed.
+
+<ol start="3"><li>The copy is made at the view and is the picked object. The status line says <b>Object tourcopy made at the view</b>, and Num Objects goes from 66 to 67. Its panel names it <code>tourcopy</code>, with the same settings as the first (Placed Object, Weapon).</li></ol>
+<p>It is made at the view, so the camera is next to it. Step back, or fly it away with <kbd>F</kbd>, to see it.</p>
+
+#### The Create rows
+
+<p>For: new things that are not a copy: a generator, a bad guy, a particle generator, a sound. Each row asks for a name first, then makes the thing at the view and picks it. The status line says what was made, and that <b>Object, Edit</b> changes it and <b>Object, Delete</b> takes it away.</p>
+
+<p><b>AVP generator.</b></p>
+<ol><li><b>Create, AVP generator</b>.</li></ol>
+
+<img src="images/op-gen-menu.png" alt="The Create menu with AVP generator lit" width="1008">
+
+<ol start="2"><li>Type a name (here <code>gen1</code>) and press <kbd>Return</kbd>.</li></ol>
+
+<img src="images/op-gen-name.png" alt="Name Object: gen1 typed" width="1008">
+
+Name Object, with the name typed.
+
+<img src="images/op-gen-made.png" alt="The generator gen1: a red G with the gizmo, its name on the panel" width="1008">
+
+The generator, made and picked.
+<ol><li value="1">Its icon, the red G, with the gizmo.</li><li value="2">The panel names it: <code>gen1</code>.</li></ol>
+<p>The status line: <b>AVP generator (gen1) made at the view and selected; Object &gt; Edit changes it, Object &gt; Delete takes it away</b>.</p>
+
+<p><b>AVP Bad Guy.</b> <b>Create, AVP Bad Guy</b>, a name (<code>bad1</code>), <kbd>Return</kbd>. The status line: <b>AVP Bad Guy (bad1) made at the view and selected</b>, and its panel reads <b>Alien (bad1)</b>.</p>
+
+<img src="images/op-bad-menu.png" alt="The Create menu with AVP Bad Guy lit" width="1008">
+
+<img src="images/op-bad-name.png" alt="Name Object: bad1 typed" width="1008">
+
+<p><b>Particle Generator.</b> <b>Create, Particle Generator</b>, a name (<code>part1</code>), <kbd>Return</kbd>. The status line: <b>Particle generator (part1) made at the view and selected</b>; its panel reads <b>Particle Generator, Type: Intermittent Sparks</b>.</p>
+
+<img src="images/op-part-menu.png" alt="The Create menu with Particle Generator lit" width="1008">
+
+<img src="images/op-part-name.png" alt="Name Object: part1 typed" width="1008">
+
+<p><b>Sound.</b> <b>Create, Sound</b>, a name (<code>snd1</code>), <kbd>Return</kbd>.</p>
+
+<img src="images/op-snd-menu.png" alt="The Create menu with Sound lit" width="1008">
+
+<img src="images/op-snd-name.png" alt="Name Object: snd1 typed" width="1008">
+
+<img src="images/op-snd-made.png" alt="The sound snd1: a red S-shaped marker with the gizmo, its panel naming snd1 with inner and outer radius" width="1008">
+
+The sound, made and picked.
+<ol><li value="1">Its marker, red, with the gizmo.</li><li value="2">The panel: <code>snd1</code>, with its inner radius 5 and outer radius 10.</li></ol>
+
+<p>No picture is shown of the bad guy or the particle generator as made: each is made at the view, so the camera is inside it or next to it and the view is mostly its red marker. Step back, or fly it away with <kbd>F</kbd>, to see it, as in <i>Placing a generator</i>.</p>
+
+#### Rescaling a shape
+
+<p>For: making an object's shape bigger or smaller. <b>Object, Rescale</b> asks for the <b>new scale of the shape</b>, not for a factor to multiply by.</p>
+<ol><li>Pick the object. <b>Object, Rescale</b>.</li>
+<li>A window titled <b>Rescale Shape</b> asks <b>Type in the new scale of the shape.</b>, with <b>OK</b>, <b>Cancel</b> and <b>Take scale from shape rif</b>, which takes the scale from the shape's own file. The panel behind it shows <b>Object scale</b>.</li>
+<li>Type <code>2</code> and press <kbd>Return</kbd>. The panel reads <b>Object scale 2.000000</b>, and the status line says <b>Rescaled: every point of the shape is 2.000000 times what it was (kept in the editor's bytes until Mode &gt; Save or Mode &gt; Exit)</b>.</li>
+<li>Rescale again: it asks the <b>new</b> scale, so the shape that is now at 2 asks again for a number, and <code>1</code> brings it back to its first size. The status line then says <b>every point of the shape is 0.500000 times what it was</b>.</li></ol>
+<ul><li>If other objects use the same shape, Rescale changes nothing and says so: <i>"other objects use this shape too (inteng would rescale it once for each: not copied), so nothing was changed"</i>.</li></ul>
+
+#### Alternate locations: group number and shown location
+
+<p>For: objects that have more than one place. An object needs a second location first: <b>Alt Locations, Add new</b> (above).</p>
+<ol><li><b>Alt Locations, Assign Group Number</b>: a window asks for the group number (0 means no group).</li></ol>
+
+<img src="images/op-group-menu.png" alt="The Alt Locations menu with Assign Group Number lit" width="1008">
+
+<img src="images/op-group-window.png" alt="Select alternate location group number (0 means no group)" width="1008">
+
+The window.
+
+<ol start="2"><li>Type <code>3</code> and press <kbd>Return</kbd>.</li></ol>
+
+<img src="images/op-group-done.png" alt="After the group number: the panel reads Location group 3 and the status line says the group number is 3" width="1008">
+
+After <kbd>Return</kbd>.
+<ol><li value="1">The panel: <b>Location 1/2</b> and <b>Location group 3</b>.</li><li value="2">The status line: <b>Alt Locations: the group number is 3</b>.</li></ol>
+
+<ol start="3"><li><b>Alt Locations, Change shown location (all objects)</b>: a window asks which location every object shows.</li></ol>
+
+<img src="images/op-shown-menu.png" alt="The Alt Locations menu with Change shown location (all objects) lit" width="1008">
+
+<img src="images/op-shown-window.png" alt="Select alternate location index for all objects" width="1008">
+
+The window.
+
+<ol start="4"><li>Type <code>2</code> and press <kbd>Return</kbd>.</li></ol>
+
+<img src="images/op-shown-done.png" alt="After Return: the status line says 1 objects show their location 2" width="1008">
+
+After <kbd>Return</kbd>. The status line: <b>Alt Locations: 1 objects show their location 2</b>. The panel now reads <b>Location 0/2</b>.
+
+#### Tracks: edit, copy, paste
+
+<p>For: an object that moves along a track (here <code>bunky0</code>, a track object), and giving another object the same track.</p>
+<ol><li><b>Object, Edit Track</b>: Track Editing opens on the picked object's track. The status line: <b>Edit Track: section 1 of 5</b>. <b>Mode, Stop Track Edit</b> goes back to placing.</li>
+<li><b>Object, Copy Track</b>: the picked object's track is copied. The status line says <b>Track copied</b>.</li></ol>
+
+<ol start="3"><li>Pick another object (here the minigun). <b>Object, Paste Track Relative</b>: it gets the copied track, turned and moved onto the object. <b>Paste Track Absolute</b> is the other row.</li></ol>
+
+<img src="images/op-pastetrack-menu.png" alt="The Object menu with Paste Track Relative lit" width="1008">
+
+<img src="images/op-pastetrack-done.png" alt="After Paste Track Relative: the minigun's panel reads Has Track and Track Edit, with the orange track lines at the gun" width="1008">
+
+After Paste Track Relative.
+<ol><li value="1">The panel: <b>Has Track</b> and <b>Track Edit</b>, <b>Section 0/5</b>.</li><li value="2">The track, in orange, starts at the gun.</li><li value="3">The status line: <b>Track pasted (relative: turned and moved onto the object): Edit Track: section 1 of 5</b>.</li></ol>
+
 #### Lighting, the keys page, and saving
 
 <ol><li><b>Misc, Lighting</b>: shades the level in its own light. Pick it again to go back to plain textures.</li></ol>
