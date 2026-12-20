@@ -372,27 +372,117 @@ path (<b>Select Path</b> in Strategy) with a patrolling mission.</p>
 
 #### Making a patrol route
 
-<p>For: the rooms an enemy or a generator's creatures patrol.</p>
-<ol><li><b>Mode, Path</b> on the hub. <b>Create Path</b> (an optional name): it takes a number no other path uses.</li>
-<li>Click a module (purple), <kbd>L</kbd> (<b>Add Module</b>): it joins the path (blue). Click the next one, <kbd>L</kbd>: the modules in
-between are filled in, as inteng did.</li></ol>
-<div>
+<p>For: the rooms an enemy or a generator's creatures patrol. A path is a list of <b>modules</b> (rooms), not of points: you pick a room, add it, pick the next one, add it. This part was written from a test run of this build on Stranded, from its start room. Each menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.</p>
+<ol><li>Put the camera inside a room: Path picks the room the camera is in (a camera outside every room picks nothing: the status line says <b>Nothing there to pick</b>). Then <b>Mode, Path</b> on the first screen.</li></ol>
 
-<img src="images/pathpick.png" alt="Path: a module picked" width="1008">
+<img src="images/lsp-mode-menu.png" alt="The Mode menu on the first screen with Path lit; the room is drawn as lines" width="1008">
 
-A module picked.
-<ol><li value="1">The path, and the module picked.</li><li value="2">Its number and name.</li></ol>
+<img src="images/lsp-entered.png" alt="The Path screen: the room drawn as lines, the status line says Path" width="1008">
 
-<img src="images/pathadded.png" alt="L: the modules joined to the path" width="1008">
+The Path screen. The status line says <b>Path</b>; top left, the view distance.
 
-The path so far.
-<ol><li value="1">The path's modules, blue.</li><li value="2">How many modules it holds.</li></ol>
+<ol start="2"><li>Click in the view: the module the camera is in is picked (it turns purple).</li></ol>
 
-</div>
-<ol start="3"><li><b>Properties</b>: loop, or back and forth. <b>Mode, Exit</b>, then Save. In Strategy, give the enemy or generator this path
-(<b>Select Path</b>) and a patrolling mission.</li></ol>
-<ul><li><b>Delete Module</b> takes the last one off. <b>Select Path</b>, <b>Delete Path</b>.</li>
-<li><kbd>8</kbd> / <kbd>9</kbd>: the level as lines / filled lines.</li></ul>
+<img src="images/lsp-picked.png" alt="A module picked: its lines purple, its number written at the top right, its name top left" width="1008">
+
+A module picked: <b>Picked: module 59</b>, then its name and how far away it is.
+<ol><li value="1">The module's lines, purple.</li><li value="2">Its number, top right; its name, top left.</li></ol>
+
+<ol start="3"><li>Right-click: the pop-up of the screen's six rows. <b>Create Path</b> asks for a name (optional).</li></ol>
+
+<img src="images/lsp-popup-create.png" alt="The pop-up with its six rows, Create Path lit" width="1008">
+
+<img src="images/lsp-name-prompt.png" alt="The window Name of path (optional) with a text box, Ok and Cancel" width="1008">
+
+Type a name and press <kbd>Enter</kbd>. The path takes a number no other path of the level uses, and the status line says <b>Path :0  Patrol: a new path</b>: it is in the level once a module is added.
+
+<img src="images/lsp-new-path.png" alt="The new path: its number and name are written top left, the picked module still purple" width="1008">
+
+<ol start="4"><li>Click the room, then press <kbd>L</kbd> (the pop-up's <b>Add Module</b> does the same). The module joins the path (blue) and the pick is cleared.</li></ol>
+
+<img src="images/lsp-added-one.png" alt="The module on the path: its lines blue, its name listed under the path's name top left" width="1008">
+
+The path with one module: <b>Path :0  Patrol (1 module(s))</b>. Top left, the path's number and name, then the name of each of its modules.
+
+<ol start="5"><li>Move the camera into the next room (here, forward with <kbd>A</kbd> held) and click it.</li></ol>
+
+<img src="images/lsp-picked-next.png" alt="The next module picked: purple, Module 2 at the top right, the path's first module still blue" width="1008">
+
+The next module picked: <b>Picked: module 2</b>.
+
+<ol start="6"><li>Right-click, <b>Add Module</b>. When the two modules are not neighbours the rooms between come with it, put in by the shortest route; they are marked as put in by the route, so <b>Delete Module</b> takes them off together with the module they lead to. (In this run the two rooms are neighbours, so nothing came between.)</li></ol>
+
+<img src="images/lsp-popup-add.png" alt="The pop-up with Add Module lit, the picked module purple" width="1008">
+
+<img src="images/lsp-added-two.png" alt="Two modules on the path, both blue, both named top left" width="1008">
+
+The path with two modules: <b>Path :0  Patrol (2 module(s))</b>. Adding the module you are already in puts it on the path a second time; move on to the next room first.
+
+#### How the route runs
+
+<p>For: an enemy that follows the path, once its strategy is given it with a patrolling mission.</p>
+<ol><li>Right-click, <b>Properties</b>.</li></ol>
+
+<img src="images/lsp-popup-properties.png" alt="The pop-up with Properties lit" width="1008">
+
+<img src="images/lsp-properties.png" alt="The window Path Properties with the boxes Loop path (ticked) and Go back and forth, and Ok and Cancel" width="1008">
+
+<b>Path Properties</b>: <b>Loop path</b> or <b>Go back and forth</b>: how the route goes on at its end, as the names say (it was not played in the game). <b>Loop path</b> is ticked when the path is new. Tick one and press <b>Ok</b>.
+
+#### Taking a module off
+
+<ol><li>Right-click, <b>Delete Module</b> (or press <kbd>D</kbd>): the last module goes, and with it every module before it that the route put in.</li></ol>
+
+<img src="images/lsp-popup-delete-module.png" alt="The pop-up with Delete Module lit" width="1008">
+
+<img src="images/lsp-deleted-module.png" alt="One module left on the path" width="1008">
+
+One module left: <b>Path :0  Patrol (1 module(s))</b>.
+
+#### Choosing a path, and deleting one
+
+<ol><li>Right-click, <b>Select Path</b>: the window lists the level's paths by name; <kbd>Enter</kbd> takes the one lit.</li></ol>
+
+<img src="images/lsp-popup-select.png" alt="The pop-up with Select Path lit" width="1008">
+
+<img src="images/lsp-select-list.png" alt="The window Select Path with one row, Patrol" width="1008">
+
+<ol start="2"><li>Right-click, <b>Delete Path</b> asks <b>Delete this path?</b>; <b>Yes</b> takes every module off the path and the path from the level.</li></ol>
+
+<img src="images/lsp-popup-delete-path.png" alt="The pop-up with Delete Path lit" width="1008">
+
+<img src="images/lsp-delete-confirm.png" alt="The window Delete this path? with Yes and No" width="1008">
+
+<img src="images/lsp-path-deleted.png" alt="After Yes: the view without the path's blue lines, the status line says the path is deleted" width="1008">
+
+The status line says <b>Path :0 is deleted from the level</b>: it stays in the editor's bytes until <b>Mode, Exit</b>.
+
+#### Keys, the lines, and leaving
+
+<ol><li><b>Keys, Keys</b>: the page of this screen's keys (<kbd>8</kbd>, <kbd>9</kbd>, <kbd>L</kbd>, <kbd>D</kbd>); a click puts it away.</li></ol>
+
+<img src="images/lsp-keys-menu.png" alt="The Keys menu with Keys lit" width="1008">
+
+<img src="images/lsp-keys-page.png" alt="The page of keys: 8 Polyline, 9 Filled Polyline, L Add selected module to path, D Delete last module from path" width="1008">
+
+<ol start="2"><li><kbd>8</kbd> draws the level as lines, <kbd>9</kbd> as filled lines.</li></ol>
+
+<img src="images/lsp-lines.png" alt="The level as lines" width="1008">
+
+<b>Draw mode: polyline, every polygon a white line</b>.
+
+<img src="images/lsp-filled.png" alt="The level as filled lines" width="1008">
+
+<b>Draw mode: filled polyline, the polygons with white lines</b>.
+
+<ol start="3"><li><b>Mode, Exit</b> goes back to the first screen and saves a copy of the level: <b>Saved a copy: Stranded-edited.rif; Camera position saved</b>.</li></ol>
+
+<img src="images/lsp-exit-menu.png" alt="The Mode menu with Exit lit" width="1008">
+
+<img src="images/lsp-exit.png" alt="The first screen" width="1008">
+
+The first screen. In Strategy, give the enemy or generator this path (<b>Select Path</b>) and a patrolling mission.
+
 <details><summary><span>Every menu item and its state</span> <span><b>8</b> work · of 8</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Keys</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Select Path</td><td><span>Works</span></td></tr><tr><td></td><td>Properties</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Module</td><td><span>Works</span></td></tr><tr><td></td><td>Create Path</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Path</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
