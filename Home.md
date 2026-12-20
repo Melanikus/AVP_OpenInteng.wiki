@@ -1495,6 +1495,8 @@ this object the 52 pieces sit exactly where the shape is, so the picture does no
 
 Textures off: each piece in its own tint.
 
+<p><b>To turn the textures back on, choose Shape, Textures again.</b> Do that before you go on. The next few pictures here were taken with the textures still off, so the shape shows in flat tints.</p>
+
 <p><b>Shape, Pieces...</b> opens the list of the shape's own pieces: how many, at how many places, and how many differ. Pick one in
 the list to light it on the shape.</p>
 
