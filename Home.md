@@ -1306,7 +1306,7 @@ Shift+T.
 ## Shape Mode
 
 > Written from a test run of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary. Still missing: a picture of the right-click menu, and a turned piece from the 50-piece run.
+> The pictures are temporary. Still missing: a turned piece from the 50-piece run.
 
 <img src="images/shapemode-open.png" alt="Shape Mode: bunky0 alone, with its polygons and pieces in the status line" width="1008">
 
@@ -1331,7 +1331,11 @@ Object Placement, before the click: nothing is selected.
 
 After a click on <code>bunky0</code>.
 <ol><li value="1">The selected object is drawn red, with the gizmo on it.</li><li value="2">The panels name it and say what it is: a track object that can be destroyed.</li><li value="3">The status line says an object was picked.</li></ol>
-<p>No picture yet of the right-click menu with <b>Shape Mode</b> on it.</p>
+<img src="images/shapemode-rightclick.png" alt="Object Placement: the right-click menu, with Shape Mode as its last row" width="1008">
+
+The right-click menu.
+<ol><li value="1">The Create rows, as for any right click in Object Placement.</li><li value="2"><b>Shape Mode</b>, the last row, is there when a placed object is selected.</li></ol>
+<p>In this build, right-click a little away from the object: a right click on its centre opens another list, without Shape Mode. The next build opens this menu wherever you right-click.</p>
 
 #### Cutting the shape into pieces
 
