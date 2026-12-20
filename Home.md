@@ -1323,10 +1323,14 @@ the break as the game does, and put the new pieces into the level.</p>
 <li>Right-click, <b>Shape Mode</b>. The object is shown alone.</li>
 <li>Drag with the right mouse button to turn the camera round it; <kbd>A</kbd> moves nearer, <kbd>Z</kbd> farther.</li></ol>
 
-<img src="images/shapemode-world.png" alt="Object Placement: bunky0 selected in the level, drawn red, with its name in the panel" width="1008">
+<img src="images/shapemode-before-pick.png" alt="Object Placement: bunky0 in the level, before the click" width="1008">
 
-Object Placement, with <code>bunky0</code> selected.
-<ol><li value="1">The selected object is drawn red, with the gizmo on it.</li><li value="2">The panel names it and says what it is: a track object that can be destroyed.</li></ol>
+Object Placement, before the click: nothing is selected.
+
+<img src="images/shapemode-world.png" alt="Object Placement: bunky0 after a click on it, drawn red, with its name in the panel" width="1008">
+
+After a click on <code>bunky0</code>.
+<ol><li value="1">The selected object is drawn red, with the gizmo on it.</li><li value="2">The panels name it and say what it is: a track object that can be destroyed.</li><li value="3">The status line says an object was picked.</li></ol>
 <p>No picture yet of the right-click menu with <b>Shape Mode</b> on it.</p>
 
 #### Cutting the shape into pieces
