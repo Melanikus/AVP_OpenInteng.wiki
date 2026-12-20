@@ -286,7 +286,7 @@ The door is red: its branch is closed and its rooms are hidden.
 
 **Doors:** only proximity doors, switch doors and lift doors ever open, so branches go on door modules; a branch on anything else stays closed forever. Green and red are only the editing state: in the game, open or closed is the door's own. Links go one way: what the room behind a door can see is set when that room is the base (you, the player) (**Add Reverse Links** copies links back).
 
-**Seeing what you link:** views **7** Filled, **8** Polyline, **9** Filled Polyline, **0** Mixed. **V** draws only the linked rooms. **H** hides the picked room, **U** shows every hidden room, **L** shows the last one hidden. **J / K** change the view distance.
+**Seeing what you link:** views **7** Filled, **8** Polyline, **9** Filled Polyline, **0** Mixed. **V** draws only the linked rooms. **H** hides the picked room, **U** shows every hidden room, **L** shows the last one hidden. **J / M** change the view distance.
 
 **Colours:** base **blue**, linked **yellow**, a door holding a branch **green** (open) or **red** (closed), picked **purple**, not linked **white**.
 
