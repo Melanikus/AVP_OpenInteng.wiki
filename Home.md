@@ -22,7 +22,8 @@ AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classi
 12. [Hierarchy (animation)](#hierarchy-animation)
 13. [Texture Map](#texture-map)
 14. [Track Editing](#track-editing)
-15. [Differences from inteng](#differences-from-inteng)
+15. [Shape Mode](#shape-mode)
+16. [Differences from inteng](#differences-from-inteng)
 
 ---
 
@@ -1297,6 +1298,132 @@ Shift+T.
 
 <ul><li><b>Pivot</b> (edit, move to centre); <b>Delete</b> (section, track).</li></ul>
 <details><summary><span>Every menu item and its state</span> <span><b>52</b> work · <b>27</b> not built yet · of 79</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Stop Track Edit</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Find</td><td><span>Works</span></td></tr><tr><td>Object</td><td>Move relative</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Keys</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Move rel. to poly</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Lighting</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Split Screen</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle Gravity</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Show Polygon Counts</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Acoustic Type</td><td><span>Not built yet</span></td></tr><tr><td>Module</td><td>Set To Default Reverb</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Acoustic type</td><td><span>Not built yet</span></td></tr><tr><td>Default</td><td>Reverb</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Edit Section End Position</td><td><span>Works</span></td></tr><tr><td></td><td>Next Section</td><td><span>Works</span></td></tr><tr><td></td><td>Previous Section</td><td><span>Works</span></td></tr><tr><td></td><td>Add Section</td><td><span>Works</span></td></tr><tr><td></td><td>Play Track</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Properties</td><td>Track</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Start Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>End Sound</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Section</td><td><span>Works</span></td></tr><tr><td>Delete</td><td>Track</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Pivot Point</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>This Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Next Section</td><td><span>Works</span></td></tr><tr><td>Jump To Start</td><td>Finish End Pos Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Stop track play</td><td><span>Works</span></td></tr><tr><td></td><td>Move Pivot To Centre</td><td><span>Works</span></td></tr><tr><td></td><td>Stop Pivot Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Play</td><td><span>Works</span></td></tr><tr><td></td><td>Stop</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Edit sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Choose sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Add sequence</td><td><span>Works</span></td></tr><tr><td>Sequence</td><td>Delete sequence</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Sounds</td><td>Remove</td><td><span>Works</span></td></tr><tr><td>Sound Timing</td><td>Edit</td><td><span>Works</span></td></tr><tr><td>Sound Timing</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Sound Timing</td><td>Remove</td><td><span>Works</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Branch</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add After</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Add Before</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Create Event</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use Start Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Use End Orientation</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Snap To Dummy</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Set Time To Next Point</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Change Time</td><td><span>Not built yet</span></td></tr><tr><td></td><td>1: MinX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>2: MinY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>3: MinZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>4: MaxX Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>5: MaxY Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>6: MaxZ Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>7: Secret Track</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Trigger Volume</td><td><span>Not built yet</span></td></tr><tr><td></td><td>Toggle 'Only Trigger On Exit'</td><td><span>Not built yet</span></td></tr></tbody></table></div></details>
+
+[Back to the contents](#contents)
+
+---
+
+## Shape Mode
+
+> Written from a test run of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded. The pictures are
+> temporary: they show the default 8 pieces, and pictures of the 50-piece example will replace them. The Apply question is from an
+> earlier test run on Linux.
+
+<img src="images/shapemode-open.png" alt="Shape Mode: bunky0 alone, with its polygons and pieces in the status line" width="1008">
+
+Shape Mode on <code>bunky0</code>.
+<ol><li value="1">The object alone, without the level around it.</li><li value="2">The status line: its polygons, its strategy, and the pieces it already has (52).</li></ol>
+
+<p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
+the break as the game does, and put the new pieces into the level.</p>
+
+#### Opening Shape Mode
+
+<p>For: an object that breaks, such as one of the game's inanimate objects or a destroyable track object.</p>
+<ol><li><b>Object Placement</b>: click the object (here <code>bunky0</code>).</li>
+<li>Right-click, <b>Shape Mode</b>. The object is shown alone.</li>
+<li>Drag with the right mouse button to turn the camera round it; <kbd>A</kbd> moves nearer, <kbd>Z</kbd> farther.</li></ol>
+
+#### Cutting the shape into pieces
+
+<p>For: new pieces for a shape, cut with straight planes (auto-frag).</p>
+<ol><li><b>Shape, Slice the shape...</b></li>
+<li><b>Pieces</b> is 8 by default. For a larger shape like this one, the example raises it from 8 to 50.</li>
+<li><b>Seed</b> chooses the planes. The same numbers and seed always give the same pieces; <b>Another seed</b> tries other planes.</li>
+<li><b>Slice</b>. The window says how many pieces and cut lines it made, and warns when a piece has more polygons than the stock
+game's pieces (60 at the most). <b>Close</b>.</li></ol>
+
+<img src="images/shapemode-slicer.png" alt="Shape Mode: the slicer's window after Slice" width="1008">
+
+The slicer's window.
+<ol><li value="1">Pieces, seed, how far off centre a cut may go, and the thinnest piece allowed.</li><li value="2">Close each cut with caps fills each cut where the shape is solid; the box under it also fills cuts through an open shape.</li><li value="3">What the slice made, and its warnings.</li></ol>
+
+<img src="images/shapemode-cuts.png" alt="Shape Mode: the cut lines, yellow on the shape" width="1008">
+
+The cut lines, yellow on the shape.
+
+#### Seeing the new pieces
+
+<ul><li><b>Shape, Show the new pieces</b>: the new pieces, pulled apart a little so you can see them. The same item again goes back to
+the whole shape.</li>
+<li><b>Shape, Show the pieces in place</b> does the same for the pieces the shape already has; <b>Shape, Textures</b> swaps
+the textures for flat tints, so each piece can be told apart.</li></ul>
+
+<img src="images/shapemode-pieces.png" alt="Shape Mode: the 8 new pieces, pulled apart a little" width="1008">
+
+The new pieces, pulled apart a little.
+
+#### Moving and turning a piece (the gizmo)
+
+<ol><li><b>Shape, Edit the pieces (gizmo)</b>.</li>
+<li>Click a piece to pick it. The gizmo appears on it.</li>
+<li>Drag an arrow to move the piece, or a ring to turn it. Hold <kbd>Shift</kbd> while dragging to snap the turn to 15 degrees;
+<kbd>Esc</kbd> gives up a drag.</li>
+<li><kbd>Delete</kbd> deletes the picked piece.</li></ol>
+<p>Nothing is written before Apply. If you leave Shape Mode with new pieces not applied, it asks first: Apply, Leave out (they are
+thrown away) or Go back.</p>
+
+<img src="images/shapemode-gizmo.png" alt="Shape Mode: a picked piece with the gizmo's arrows and rings" width="1008">
+
+A picked piece and its gizmo: the arrows move it, the rings turn it.
+
+<img src="images/shapemode-turn.png" alt="Shape Mode: the same piece turned with its yellow ring" width="1008">
+
+The same piece, turned with its yellow ring.
+
+#### Playing the break
+
+<ol><li><kbd>P</kbd>, or <b>Shape, Play the break (P)</b>.</li>
+<li>The object breaks the way the game breaks it, in its room, with its explosion and the game's own physics. If you have sliced the
+shape, the new pieces play as a trial.</li>
+<li>Afterwards everything is as it was, and a window says what the game would also do in the level.</li></ol>
+
+<img src="images/shapemode-play.png" alt="Shape Mode: Play, the object is gone and its pieces are in the air" width="1008">
+
+Play: the object is gone and its pieces are in the air.
+
+<img src="images/shapemode-gamewould.png" alt="Shape Mode: what the game would also do" width="1008">
+
+What the game would also do. Here, the object dies at the first hit, its track waits for a request, and in AvPx two objects follow it.
+
+#### Putting the new pieces into the level
+
+<ol><li><b>Shape, Apply the new pieces...</b> It asks first.</li>
+<li><b>Apply</b>. The new pieces replace the pieces the shape had (here 52), for every object that uses that shape.</li>
+<li><b>Shape, Put the applied pieces back</b> undoes it, as long as nothing else has changed since.</li>
+<li><b>Mode, Exit</b> leaves Shape Mode. Then save the level (see <a href="#saving">Saving</a>).</li></ol>
+<p>An outside shape is one whose file is not in the shape folder. For an outside shape, the level remembers the new pieces in its
+AvPx block, which the stock game ignores, and no shape file is written.</p>
+
+<img src="images/shapemode-apply.png" alt="Shape Mode: the Apply question" width="1008">
+
+The Apply question (from the earlier Linux test run).
+
+<table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Right mouse, drag</td><td>Turns the camera round the shape</td></tr>
+<tr><td><kbd>A</kbd> / <kbd>Z</kbd></td><td>Camera nearer / farther</td></tr>
+<tr><td><kbd>P</kbd></td><td>Plays the break</td></tr>
+<tr><td>Click a piece (gizmo on)</td><td>Picks it</td></tr>
+<tr><td><kbd>Shift</kbd> while dragging a ring</td><td>Snaps the turn to 15 degrees</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Gives up a drag</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Deletes the picked piece</td></tr>
+</tbody></table>
+
+<details><summary><span>Every item of the Shape menu</span></summary><div><table><thead><tr><th>Item</th><th>What it does</th><th>Changes the level</th></tr></thead><tbody>
+<tr><td>Reset the view</td><td>Puts the camera back to the starting view of the shape.</td><td>No</td></tr>
+<tr><td>Show the pieces in place</td><td>Switches between the whole shape and the pieces it already has in the level, each at its own place.</td><td>No</td></tr>
+<tr><td>Slice the shape...</td><td>Opens the slicer's window, where you set how the shape is cut. The cut lines are drawn on the shape. The same numbers and seed always give the same pieces.</td><td>No</td></tr>
+<tr><td>Show the new pieces</td><td>Switches between the shape and the slicer's new pieces, pulled apart a little so you can see them.</td><td>No</td></tr>
+<tr><td>Textures</td><td>Textures on, or flat tints so each piece can be told apart.</td><td>No</td></tr>
+<tr><td>Pieces...</td><td>The list of the shape's own pieces: how many, at how many places, how many share one place, repeated sets. Clicking a row lights that piece.</td><td>No</td></tr>
+<tr><td>Display overlapping shapes</td><td>Pieces that share one place are drawn side by side instead of on top of each other.</td><td>No</td></tr>
+<tr><td>Play the break (P)</td><td>Breaks the object as the game does, in its room, with its explosion and the game's own physics. Works on the game's inanimate objects and on destroyable track objects. If you have sliced, it plays the new pieces as a trial. Afterwards everything is as it was.</td><td>No</td></tr>
+<tr><td>Apply the new pieces...</td><td>Asks first, then writes the slicer's pieces into the level as the shape's own. It replaces any pieces or fragment type the shape had, and affects every object using that shape.</td><td>Yes</td></tr>
+<tr><td>Remove the pieces...</td><td>Asks first, then takes the shape's own pieces (or its link to a fragment type) out of the level. The object then breaks with no pieces. It affects every object using that shape.</td><td>Yes</td></tr>
+<tr><td>Put the applied pieces back</td><td>Undoes the last Apply or Remove, while nothing else was changed since.</td><td>Yes (undo)</td></tr>
+<tr><td>Edit the pieces (gizmo)</td><td>Click a piece to pick it; arrows move its place, rings turn it (Shift snaps to 15 degrees), Esc gives up a drag. Works on the shape's own pieces and on sliced ones.</td><td>No, until Apply</td></tr>
+<tr><td>Delete the picked piece</td><td>Deletes the piece you picked with the gizmo (the Delete key does the same).</td><td>No, until Apply</td></tr>
+</tbody></table></div></details>
 
 [Back to the contents](#contents)
 
