@@ -1389,9 +1389,14 @@ The new pieces, pulled apart a little.
 <p>Nothing is written before Apply. If you leave Shape Mode with new pieces not applied, it asks first: Apply, Leave out (they are
 thrown away) or Go back.</p>
 
-<img src="images/shapemode-turn.gif" alt="Shape Mode: a piece picked, the camera brought nearer, the piece turned 45 degrees with a ring of the gizmo and turned back" width="640">
+<img src="images/shapemode-turn.gif" alt="Shape Mode: a picked piece moved up and to the side with the gizmo's arrows, turned 30 degrees on two rings, then turned and moved back" width="640">
 
-A piece picked, then turned 45 degrees with a ring of its gizmo and turned back. The arrows move the piece, the rings turn it.
+A picked piece moved up and to the side with the arrows, turned 30 degrees on two rings, then put back.
+
+<p><b>What the gizmo sets: where the piece starts, and how it is turned, when the object breaks.</b> The arrows set the piece's
+place, measured from the object's centre; the rings turn the piece itself. When the object breaks, the game puts each piece at its
+place, turned as you left it, then pushes it outward and a little up, spins it, and gravity does the rest. A piece with no place set
+starts at a random spot inside the object.</p>
 
 #### Playing the break
 
