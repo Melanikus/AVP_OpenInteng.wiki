@@ -1938,6 +1938,248 @@ bones</i> and <kbd>Shift+V</kbd> (written as zeros today), the platform floor, a
 
 <p>Putting pictures on polygons. Each visit starts selecting <b>by polygon</b>, and <b>Exit</b> lets the selection go, as inteng.</p>
 
+> Written from test runs of this build (Linux, OpenGL) on Invasion. The first parts are one short run on a floor polygon in plain view, so each change shows on the polygon. The table at the end is from a run that covers every other row of the screen. Each menu row is shown lit in its menu, then what it does. Everything here is what the editor shows; none of it was played in the game.
+
+<p>Texture Map: which picture is on each polygon of a level, and how it sits there. Pick polygons, put a picture on them, move and turn the picture on the polygon, and bring in pictures of your own.</p>
+
+#### Picking a polygon
+
+<p>For: any change to a polygon's texture starts with picking it. Stand where the polygon is in plain view, about 2 m away: here the camera is in a corridor, looking down at its floor.</p>
+<ol><li>Texture Map shows the level as the game draws it. The bar across the top has <b>Mode</b>, <b>Options</b>, <b>Misc</b>, <b>Anim</b>, <b>Copy Texturing</b>, <b>Selection</b>, <b>Import</b> and <b>AvPx Sky Map</b>.</li></ol>
+
+<img src="images/tm-scene.png" alt="Texture Map: a corridor seen from its start, looking down at the floor" width="1008">
+
+The floor, before a pick.
+
+<ol start="2"><li>Click the floor. The polygon turns yellow and the status line names it.</li></ol>
+
+<img src="images/tm-picked.png" alt="After the click: the floor polygon is yellow and the status line says polygon 692 selected" width="1008">
+
+The polygon, picked.
+<ol><li value="1">Yellow is what is selected.</li><li value="2">The status line: <b>Texture Map: polygon 692 selected (picture number 13, 4 corners); 1 selected</b>.</li></ol>
+<p>Texture Map picks the polygon nearest along the line of your click, <b>including a face seen from behind</b>. From above, a click on a room's floor can meet the room's ceiling first: it is picked, but it is not drawn from that side, so nothing turns yellow. Stand inside the room, or where the polygon you want is the nearest thing under the pointer.</p>
+
+#### Putting a picture on the polygon
+
+<p>For: the picked polygon gets a texture of the level.</p>
+<ol><li>Right-click: <b>Select Texture</b>.</li></ol>
+
+<img src="images/tm-selecttexture-menu.png" alt="The right-click pop-up with Select Texture lit" width="1008">
+
+<ol start="2"><li>The texture chooser opens: every picture the level can use. The wheel or the bar on the right scrolls; <kbd>Esc</kbd> keeps what is there.</li></ol>
+
+<img src="images/tm-chooser.png" alt="The texture chooser: a grid of pictures with their names, 1259 pictures" width="1008">
+
+The chooser.
+<ol><li value="1">Each picture with its name.</li><li value="2">The foot: <b>A left click picks the picture; the wheel or the bar on the right scrolls; Esc keeps it as it is. 1259 pictures</b>.</li></ol>
+
+<ol start="3"><li>A left click on a picture puts it on the polygon (here <code>palmtree.RIM</code>).</li></ol>
+
+<img src="images/tm-palm.png" alt="The floor polygon, still yellow, with a faint pattern of leaf shadows in it" width="1008">
+
+The polygon with its new picture.
+<ol><li value="1">The polygon is still yellow because it is selected; the new picture shows only faintly through the yellow (the shadows of leaves), and the texture window below shows it whole.</li><li value="2">The status line: <b>Texture Map: picture graphics/Custom/palmtree/palmtree.RIM put on 1 polygon</b>.</li></ol>
+
+<ol start="4"><li><kbd>Tab</kbd> opens the texture window for the picked polygon: the bar becomes <b>Mode</b>, <b>Texture</b>, <b>Help</b>, the polygon's corners are listed top left, and its picture is shown at the bottom right. <kbd>Tab</kbd> again leaves it.</li></ol>
+
+<img src="images/tm-window.png" alt="The texture window: the corners listed top left, a thumbnail bottom right" width="1008">
+
+The texture window.
+
+<ol start="5"><li>In the texture window, right-click: <b>Next Texture</b> and <b>Prev Texture</b> put the next picture of the level's list, or the one before, on the polygon.</li></ol>
+
+<img src="images/tm-next-menu.png" alt="The texture window's pop-up with Next Texture lit" width="1008">
+
+<img src="images/tm-next.png" alt="After Next Texture: the floor polygon shows the Triggered Plot picture in bright green, the same picture large at the bottom right" width="1008">
+
+After <b>Next Texture</b>.
+<ol><li value="1">The floor polygon takes the new picture; the picture is shown large at the bottom right.</li><li value="2">The status line: <b>Texture Map: picture graphics/FMVs/triggered_plot.RIM put on 1 polygon</b>.</li></ol>
+
+<img src="images/tm-prev.png" alt="After Prev Texture: the palm tree again, large at the bottom right" width="1008">
+
+<b>Prev Texture</b> goes back: <b>Texture Map: picture graphics/Custom/palmtree/palmtree.RIM put on 1 polygon</b>.
+
+#### Importing a picture of your own
+
+<p>For: a PNG or BMP of your own as a texture. <b>Import, Import texture...</b> makes a new picture for the open level, saved under <code>graphics\Custom</code>, and offers it in Texture Map at once. <kbd>Tab</kbd> back to the level first.</p>
+<ol><li><b>Import, Import texture...</b></li></ol>
+
+<img src="images/tm-import-menu.png" alt="The Import menu with Import texture lit; Rename texture and Replace texture below it" width="1008">
+
+<ol start="2"><li>The editor's own file picker opens. Choose the picture, or type its name or its path (here <code>wall.png</code>, in the folder the editor runs in).</li>
+<li>A form asks for the texture's name and size.</li></ol>
+
+<img src="images/tm-import-form.png" alt="Import texture: Name wall, 128 x 128 ticked, Fit ticked, Crop, Stretch and Fit's bars see-through" width="1008">
+
+The form.
+<ol><li value="1">The words: <b>A texture for the open level, made from wall.png and saved under graphics\Custom: it is offered in Texture Map at once</b>.</li><li value="2">Name, then the size: <b>128 x 128</b> (ticked), <b>256 x 256</b> or <b>512 x 512</b>.</li><li value="3">How the picture fits its square: <b>Fit</b> (all of it, bars round it), <b>Crop</b> (the middle that fills it), <b>Stretch</b> (all of it, out of shape), and <b>Fit's bars see-through</b>.</li></ol>
+
+<ol start="4"><li>Click <b>Ok</b>. The texture is made.</li></ol>
+
+<img src="images/tm-import-done.png" alt="After Ok: the status line says the picture was imported as texture 37; the polygon is as before" width="1008">
+
+After <b>Ok</b>. The status line: <b>Imported Custom\Invasion\wall01.RIM as texture 37: 64 x 64 made 128 x 128, 14880 colours made 256. Save the level to keep it; in Texture Map now (Next / Prev Texture, or the chooser)</b>. The polygon still has its old picture.
+
+<ol start="5"><li>The new picture is in the chooser: right-click, <b>Select Texture</b>, and look for <code>wall01.RIM</code>.</li></ol>
+
+<img src="images/tm-chooser2.png" alt="The chooser with wall01.RIM among the pictures, next to the palm tree, whose frame is yellow" width="1008">
+
+The chooser, with <code>wall01.RIM</code> in it.
+
+<ol start="6"><li>Click it: it goes on the polygon.</li></ol>
+
+<img src="images/tm-import-put.png" alt="The floor polygon now shows the imported picture, a colour gradient with a yellow diagonal line" width="1008">
+
+The imported picture, on the polygon.
+<ol><li value="1">The polygon shows the picture you imported.</li><li value="2">The status line: <b>Texture Map: picture graphics/Custom/Invasion/wall01.RIM put on 1 polygon</b>.</li></ol>
+<p><b>Mode, Save</b> keeps the level and the new picture.</p>
+
+<ol start="7"><li><b>Import, Rename texture...</b> names the picked texture again: a new file is made and the old one is left. <b>Replace texture...</b> asks you to drop a new picture for it. <kbd>Esc</kbd> gives either up (<b>Rename texture: nothing renamed</b>). One of Rebellion's own pictures keeps its name: the status line says so and points at Replace texture.</li></ol>
+
+<img src="images/tm-rename-menu.png" alt="The Import menu with Rename texture lit" width="1008">
+
+<img src="images/tm-rename-window.png" alt="Rename texture Custom Invasion wall01.RIM: a new file is made, the old one is left; the name wall01 to edit, Ok and Cancel" width="1008">
+
+The window.
+
+
+#### The rest of the bar, by its status words
+
+<p>The run covered every other row of the bar and the pop-ups. Their pictures show little (a flag or a hidden polygon is a small part of the view, and the polygon the run works on is out of sight), so for these the editor's own words are given: the status line each row leaves.</p>
+
+<details><summary><span>Every other row and what it said (130)</span></summary><div><table><thead><tr><th>Row</th><th>The status line after it</th></tr></thead><tbody>
+<tr><td>Select As: Triangle</td><td>Texture Map: selecting as triangles (one polygon of the file at a time)</td></tr>
+<tr><td>Select As: Quad</td><td>Texture Map: selecting as quads (a polygon is selected with the one it was merged with)</td></tr>
+<tr><td>Select on GotoPoly</td><td>Texture Map: Select on GotoPoly on</td></tr>
+<tr><td>Select on GotoPoly, off again</td><td>Texture Map: Select on GotoPoly off</td></tr>
+<tr><td>Selection: by Polygon</td><td>Texture Map: selecting by Polygon (a left click selects, Shift deselects; Ctrl takes the whole object)</td></tr>
+<tr><td>Selection: by Element</td><td>Texture Map: selecting by Element (a left click selects, Shift deselects; Ctrl takes the whole object)</td></tr>
+<tr><td>Selection: Rect</td><td>Texture Map: selecting Rect (In) (drag a rectangle with the left button; Shift deselects)</td></tr>
+<tr><td>Selection: Vertex</td><td>Texture Map: selecting Vertex (a left click takes the corner nearest the click of the polygon under it, up to 4 of one shape; Shift takes one out; then Misc &gt; Poly edit: Create poly)</td></tr>
+<tr><td>Selection: by Polygon again</td><td>Texture Map: selecting by Polygon (a left click selects, Shift deselects; Ctrl takes the whole object)</td></tr>
+<tr><td>Selection: Set 'Arrow' Repeat Count</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Clear Selection</td><td>Texture Map: all polygons deselected</td></tr>
+<tr><td>Hide Selection</td><td>Texture Map: 1 polygon hidden (Show All brings them back)</td></tr>
+<tr><td>Show All: Don't select</td><td>Texture Map: 1 polygon shown again</td></tr>
+<tr><td>Hide Unselected</td><td>Texture Map: 22651 polygons hidden (Show All brings them back)</td></tr>
+<tr><td>Show All: Select</td><td>Texture Map: 19884 polygons shown again and selected</td></tr>
+<tr><td>Clear Selection, to leave it clear</td><td>Texture Map: all polygons deselected</td></tr>
+<tr><td>Polys Shown: Untextured</td><td>Texture Map: Polys Shown: Untextured</td></tr>
+<tr><td>Polys Shown: Textured</td><td>Texture Map: Polys Shown: Textured</td></tr>
+<tr><td>Select Colour</td><td>Not in the editor yet: one of the old editor's items, coming in a later version</td></tr>
+<tr><td>Texture: Select</td><td>Texture Map: the texture chooser (a left click picks the texture, the wheel or the bar scrolls, Esc cancels)</td></tr>
+<tr><td>Texture: Reset Source Rect</td><td>Texture Map: Reset Source Rect: the texture area is the whole picture, 0,0 to 128,128</td></tr>
+<tr><td>Toggle Texture Resize</td><td>Texture Map: Resizing Texture on</td></tr>
+<tr><td>Set Default Size: x1/4</td><td>Texture Map: Texture Scale x1/4</td></tr>
+<tr><td>Set Default Size: x1/2</td><td>Texture Map: Texture Scale x1/2</td></tr>
+<tr><td>Set Default Size: x1</td><td>Texture Map: Texture Scale x1</td></tr>
+<tr><td>Set Default Size: x2</td><td>Texture Map: Texture Scale x2</td></tr>
+<tr><td>Set Default Size: x3</td><td>Texture Map: Texture Scale x3</td></tr>
+<tr><td>Repeating Texture Options: Select Number of Repeats</td><td>Texture Map: Select number of repeats of texture to use (a left click on a cell picks it, Esc cancels)</td></tr>
+<tr><td>Repeating Texture Options: Default to 1X1</td><td>Texture Map: Default to 1X1: what the texture area does when the current texture changes</td></tr>
+<tr><td>Repeating Texture Options: Maintain Used Area</td><td>Texture Map: Maintain Used Area: what the texture area does when the current texture changes</td></tr>
+<tr><td>Repeating Texture Options: Maintain Num Repeats</td><td>Texture Map: Maintain Num Repeats: what the texture area does when the current texture changes</td></tr>
+<tr><td>Add 1 to texture area</td><td>Texture Map: Add 1 to texture area on: the texture window is the picture's size plus 1 (the flips, turns, wrap and tile use it)</td></tr>
+<tr><td>Texture Across Sel</td><td>Wrap: Choose Polygon for plane</td></tr>
+<tr><td>Mode: Polygon</td><td>Texture Map: Mode &gt; Polygon: the polygon screen is the one shown</td></tr>
+<tr><td>Mode: Texture</td><td>Texture Map: Mode &gt; Texture: the texture window edits the polygon's nodes (Tab opens it, and Tab again leaves it)</td></tr>
+<tr><td>Shift UV Coords</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Scale UV Coords</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Nodes To Corners: Clockwise: Top Left</td><td>Texture Map: the nodes were given to 1 polygon; the nodes are on the corners of the texture area 0,0 to 128,128, clockwise</td></tr>
+<tr><td>Nodes To Corners: Clockwise: Top Right</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Nodes To Corners: Clockwise: Bottom Right</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Nodes To Corners: Clockwise: Bottom Left</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Nodes To Corners: Anti-Clockwise: Top Left</td><td>Texture Map: the nodes were given to 1 polygon; the nodes are on the corners of the texture area 0,0 to 128,128, anti-clockwise</td></tr>
+<tr><td>Nodes To Corners: Anti-Clockwise: Top Right</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Nodes To Corners: Anti-Clockwise: Bottom Right</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Nodes To Corners: Anti-Clockwise: Bottom Left</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Rotate Nodes: 90 Texture Centre</td><td>Texture Map: Turn A done on 1 polygon</td></tr>
+<tr><td>Rotate Nodes: 180 Texture Centre</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Rotate Nodes: 270 Texture Centre</td><td>Texture Map: Turn B done on 1 polygon</td></tr>
+<tr><td>Rotate Nodes: 90 Node Centre</td><td>Texture Map: the nodes were given to 1 polygon</td></tr>
+<tr><td>Rotate Nodes: 180 Node Centre</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Rotate Nodes: 270 Node Centre</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>X-Flip</td><td>Texture Map: X-Flip done on 1 polygon</td></tr>
+<tr><td>Y-Flip</td><td>Texture Map: Y-Flip done on 1 polygon</td></tr>
+<tr><td>Copy Texturing: Polygon</td><td>Get UV coords from which polygon: click one (Esc: cancel)</td></tr>
+<tr><td>Copy Texturing: Object</td><td>Select object to copy from (a click on one of its polygons; Esc cancels)</td></tr>
+<tr><td>Copy Texturing: From Multiple</td><td>You must select at least 2 polygons to copy from</td></tr>
+<tr><td>Copy Texturing: To Multiple</td><td>You must select polygons to copy from first</td></tr>
+<tr><td>Options: Fake Merge Data</td><td>Texture Map: Fake merge data turned on (the pairing of triangles is a copy that Merge and Unmerge change without writing the file's merge data)</td></tr>
+<tr><td>Misc: Merge selected polygons</td><td>Texture Map: Merge selected polygons: 0 pairs made (in the fake merge data only)</td></tr>
+<tr><td>Misc: Unmerge selected polygons</td><td>Texture Map: Unmerge selected polygons: 0 pairs parted (in the fake merge data only)</td></tr>
+<tr><td>Mode: Merge</td><td>Texture Map: Merge: click a shape, then M views its merged polygons</td></tr>
+<tr><td>Mode: Polygon, back to the polygon screen</td><td>Texture Map: the polygons</td></tr>
+<tr><td>Flags: Add: No Light</td><td>Texture Map: No Light added to 1 polygon</td></tr>
+<tr><td>Flags: Add: Not Visible</td><td>Texture Map: Not Visible added to 1 polygon</td></tr>
+<tr><td>Flags: Add: No BFC</td><td>Texture Map: No BFC added to 1 polygon</td></tr>
+<tr><td>Flags: Add: Translucency</td><td>Texture Map: Translucency added to 1 polygon</td></tr>
+<tr><td>Flags: Remove: No Light</td><td>Texture Map: No Light taken from 1 polygon</td></tr>
+<tr><td>Flags: Remove: Not Visible</td><td>Texture Map: Not Visible taken from 1 polygon</td></tr>
+<tr><td>Flags: Remove: No BFC</td><td>Texture Map: No BFC taken from 1 polygon</td></tr>
+<tr><td>Flags: Remove: Translucency</td><td>Texture Map: Translucency taken from 1 polygon</td></tr>
+<tr><td>Flags: View: None</td><td>Texture Map: no flag is viewed</td></tr>
+<tr><td>Flags: View: Animation</td><td>Texture Map: the polygons with the flag Animation are shown: 0 found (None puts it back)</td></tr>
+<tr><td>Flags: View: No Light</td><td>Texture Map: the polygons with the flag No Light are shown: 6 found (None puts it back)</td></tr>
+<tr><td>Flags: View: Not Visible</td><td>Texture Map: the polygons with the flag Not Visible are shown: 414 found (None puts it back)</td></tr>
+<tr><td>Flags: View: No BFC</td><td>Texture Map: the polygons with the flag No BFC are shown: 116 found (None puts it back)</td></tr>
+<tr><td>Flags: View: Translucency</td><td>Texture Map: the polygons with the flag Translucency are shown: 134 found (None puts it back)</td></tr>
+<tr><td>Flags</td><td>Texture Map: Light Corona added to 1 polygon</td></tr>
+<tr><td>Flags</td><td>Texture Map: Mirror added to 1 polygon</td></tr>
+<tr><td>Flags</td><td>Texture Map: Light Corona taken from 1 polygon</td></tr>
+<tr><td>Flags</td><td>Texture Map: Mirror taken from 1 polygon</td></tr>
+<tr><td>Flags</td><td>Texture Map: the polygons with the flag Light Corona are shown: 0 found (None puts it back)</td></tr>
+<tr><td>Flags</td><td>Texture Map: the polygons with the flag Mirror are shown: 0 found (None puts it back)</td></tr>
+<tr><td>Flags</td><td>Texture Map: the polygons with the flag Non-Planar Quads (marked by Split Object) are shown: 0 found (None puts it back)</td></tr>
+<tr><td>Misc: Find: Untextured polys</td><td>Texture Map: polygon 257 (1 of 365) - 365 polygons haven't been done; G goes to the next, Shift+G to the previous</td></tr>
+<tr><td>Misc: Find: textured poly</td><td>Texture Map: no current texture is chosen yet (Next Texture picks one)</td></tr>
+<tr><td>Misc: Find: Invalid PSX UV coords</td><td>Texture Map: polygon 56 (1 of 599) - 599 polygons have invalid PSX UV coordinates (26 brought onto their pictures first); G goes to the next, Shift+G to the previous</td></tr>
+<tr><td>Misc: Find and select: Untextured polys</td><td>Texture Map: polygon 257 (1 of 365) - 365 polygons haven't been done, selected; G goes to the next, Shift+G to the previous</td></tr>
+<tr><td>Misc: Find and select: textured poly</td><td>Texture Map: no current texture is chosen yet (Next Texture picks one)</td></tr>
+<tr><td>Misc: Find and select: Invalid PSX UV coords</td><td>Texture Map: polygon 56 (1 of 599) - 599 polygons have invalid PSX UV coordinates, selected (0 brought onto their pictures first); G goes to the next, Shift+G to the previous</td></tr>
+<tr><td>Misc: Fix wrapping textures</td><td>Not in the editor yet: one of the old editor's items, coming in a later version</td></tr>
+<tr><td>Misc: Poly edit: Create poly</td><td>Texture Map: Create poly needs Selection &gt; Vertex with 3 or 4 corners held (inteng does nothing otherwise)</td></tr>
+<tr><td>Misc: Poly edit: Delete polys</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Misc: Poly edit: Restore polys</td><td>Texture Map: Restore polys: 0 polygons are not flagged for deletion any more</td></tr>
+<tr><td>Misc: Poly edit: Delete 0-normal polys</td><td>Texture Map: Delete 0-normal polys: nothing flagged</td></tr>
+<tr><td>Misc: Show Removed polys</td><td>Texture Map: Show Removed polys: the 0 flagged polygons are drawn (NAMED: only in the main view)</td></tr>
+<tr><td>Misc: Hide Removed polys</td><td>Texture Map: Hide Removed polys: the 0 flagged polygons are not drawn (NAMED: only in the main view)</td></tr>
+<tr><td>Misc: Split Object: As Module</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Misc: Split Object: As Placed Obj</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Misc: Recentre Shape</td><td>Recentre object: select a polygon in the object to recentre that object to the centre of the polygon (right button or Esc: cancel)</td></tr>
+<tr><td>Select As: Triangle</td><td>Texture Map: selecting as triangles (one polygon of the file at a time)</td></tr>
+<tr><td>Anim: Select</td><td>Click on a polygon in animation (Esc cancels)</td></tr>
+<tr><td>Anim: Create</td><td>Anim: only triangles of the file can be animated (the game's loader takes no other); nothing was made</td></tr>
+<tr><td>Anim: Add Polys</td><td>Anim: no animation is current (Select picks one by a click, Create makes one of the selected polygons)</td></tr>
+<tr><td>Anim: Sequence: Next</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Sequence: Previous</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Sequence: Add</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Sequence: Remove</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Sequence: Copy</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Sequence: Change Properties</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Frame: Next</td><td>Anim: no animation is current (Select picks one by a click, Create makes one of the selected polygons)</td></tr>
+<tr><td>Anim: Frame: Previous</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Frame: Add</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Frame: Remove</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Set Anim Number</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Remove Polys</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Anim: Copy</td><td>Get Anim from which polygon (click one in an animation; Esc cancels)</td></tr>
+<tr><td>Anim: Play</td><td>Anim: no animation is current (Select picks one by a click, Create makes one of the selected polygons)</td></tr>
+<tr><td>Anim: Play All</td><td>Anim: nothing to play</td></tr>
+<tr><td>Anim: Destroy</td><td>Anim: no animation is current (Select picks one by a click, Create makes one of the selected polygons)</td></tr>
+<tr><td>Options: Show Gouraud</td><td>Texture Map: Show Gouraud toggled</td></tr>
+<tr><td>Options: Toggle Flag List</td><td>Texture Map: the flag list is on (the polygon under the pointer is described at the top of the view)</td></tr>
+<tr><td>Options: AutoSave</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Options: Show Imported Shapes</td><td>Texture Map: Show Imported Shapes on (they can be selected, but what is done to them is never saved: inteng rebuilds only shapes with no SHPEXTFL)</td></tr>
+<tr><td>Misc: Move rel. to poly</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Misc: Help: General</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Misc: Help: Movement</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Mode: Merge, whose bar has its own Help menu</td><td>Texture Map: Merge: click a shape, then M views its merged polygons</td></tr>
+<tr><td>Help: General</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Help: Movement</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+<tr><td>Help: Help</td><td>(no new words: it opens a window or a page, or its words are the line before)</td></tr>
+</tbody></table></div></details>
+
 #### Mapping a texture onto polygons
 
 <p>For: the right picture on a wall, floor or object, the right way up.</p>
