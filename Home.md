@@ -2501,6 +2501,239 @@ A platform lift's track, played.
 
 <p>Tracks: the paths moving objects (lifts, platforms) follow.</p>
 
+> Written from a test run of this build (Windows, Direct3D 9) on <code>bunky0</code> in Stranded, a track object with 5 sections. The camera stands outside the bunker, 28 m back, so the whole path of the object is in view. Each menu row is shown lit in its menu, then what it does. Everything here is what the editor shows; none of it was played in the game.
+
+<p>Tracks: the path a moving object follows, in sections. Each section has an end position and a time. This part opens an object's track, walks its sections, moves one's end, adds and deletes sections, plays the track, and leaves.</p>
+
+#### Opening a track
+
+<p>For: any change to a track starts with opening it.</p>
+<ol><li>In <b>Object Placement</b>, click the object (here <code>bunky0</code>). <b>Object, Edit Track</b>.</li></ol>
+
+<img src="images/te-open-menu.png" alt="The Object menu with Edit Track lit" width="1008">
+
+<img src="images/te-open.png" alt="Track Editing: the bunker seen from outside, the track object green on its pad with the gizmo, the panel reading Track Edit, Section 0/5" width="1008">
+
+Track Editing, on the first section.
+<ol><li value="1">The object, green, at the end of the current section, with the gizmo.</li><li value="2">The panel: <b>Has Track</b>, <b>Track Edit</b>, <b>Section 0/5</b> (the sections count from 0).</li><li value="3">The status line: <b>Edit Track: section 1 of 5</b>.</li></ol>
+
+#### Walking the sections
+
+<p>For: seeing where each section ends.</p>
+<ol><li>Right-click: <b>Next Section</b>. The object goes to the end of the next section, and an orange line joins the starts and ends.</li></ol>
+
+<img src="images/te-next-menu.png" alt="The right-click list with Next Section lit: Edit Section End Position, Next Section, Previous Section, Add Section, Play Track, Properties, Sound, Start Sound, End Sound, Delete" width="1008">
+
+<img src="images/te-next.png" alt="After Next Section: the panel reads Section 1/5 and the status line says section 2 of 5" width="1008">
+
+After <b>Next Section</b>. The status line: <b>Next Section: section 2 of 5</b>.
+
+<img src="images/te-next2.png" alt="After a second Next Section: the panel reads Section 2/5; the object is at the end of section 3, on the right of the bunker" width="1008">
+
+<b>Next Section</b> again: <b>section 3 of 5</b>; the object stands at the end of section 3, outside the bunker, and a copy of its shape is drawn where the section started.
+
+<ol start="2"><li><b>Previous Section</b> goes back.</li></ol>
+
+<img src="images/te-prev-menu.png" alt="The right-click list with Previous Section lit" width="1008">
+
+<img src="images/te-prev.png" alt="After Previous Section: section 2 of 5, the object at the end of section 2" width="1008">
+
+The status line: <b>Previous Section: section 2 of 5</b>.
+
+#### Moving a section's end
+
+<p>For: changing where a section ends.</p>
+<ol><li>On the section: <b>Edit Section End Position</b>. The end marker, a 3D cursor, can now be moved.</li></ol>
+
+<img src="images/te-end-menu.png" alt="The right-click list with Edit Section End Position lit" width="1008">
+
+<img src="images/te-end.png" alt="After Edit Section End Position: the panel reads Track Edit: Edit Section End and the object is at the old end" width="1008">
+
+The status line: <b>Edit Section End Position: section 2 of 5 ends at the end marker (the 3D cursor): press F to fly it with the camera, F again to let it go, then Finish End Pos Edit</b>.
+
+<ol start="2"><li>Press <kbd>F</kbd>: the marker flies with the camera. Move the camera; press <kbd>F</kbd> again to let it go. The status line says <b>Fly end marker: off, the marker is where it flew to</b>. The object, drawn at the end, is now where the marker was left.</li></ol>
+
+<img src="images/te-fly.png" alt="After the flight: the green object stands far to the right of the bunker, the orange line runs to it" width="1008">
+
+The end marker, flown to the right.
+
+<ol start="3"><li>Right-click: <b>Finish End Pos Edit</b>. The section ends there, and the next section starts there.</li></ol>
+
+<img src="images/te-finish-menu.png" alt="The list of Edit Section End: Edit Pivot Point, Add Section, Jump To Start, Next Section, Previous Section, Finish End Pos Edit lit" width="1008">
+
+<img src="images/te-finish.png" alt="After Finish End Pos Edit: the orange line is straight from the bunker to the object at its new end" width="1008">
+
+The status line: <b>Finish End Pos Edit: section 2 of 5 now ends at ... (the next section starts there)</b>, with the position in millimetres.
+
+#### Adding a section
+
+<ol><li>Right-click: <b>Add Section</b>. A new section is made after the current one, 5 seconds long, starting from the old end; fly its end marker and finish as above.</li></ol>
+
+<img src="images/te-add-menu.png" alt="The right-click list with Add Section lit" width="1008">
+
+<img src="images/te-add.png" alt="After Add Section: the panel reads Section 1/6" width="1008">
+
+The status line: <b>Add Section: section 2 of 6 added after it, 5 seconds, from the old end: press F to fly the end marker with the camera, F again to let it go, then Finish End Pos Edit</b>. The panel now counts 6 sections.
+
+#### Time, and the track's properties
+
+<ol><li><b>Properties, Section</b>: the section's time in seconds.</li></ol>
+
+<img src="images/te-props-menu.png" alt="The right-click list with Properties open: Section and Track" width="1008">
+
+<img src="images/te-props-section.png" alt="Time for section: 5, with Ok and Cancel" width="1008">
+
+<b>Time for section</b>, here 5 seconds. <kbd>Esc</kbd> leaves it as it was.
+
+<ol start="2"><li><b>Properties, Track</b>: the flags of the whole track.</li></ol>
+
+<img src="images/te-props-track-menu.png" alt="The right-click list with Properties, Track" width="1008">
+
+<img src="images/te-props-track.png" alt="Track Properties: Loop Track, Loop back and forth, Playing at start, Use Track Smoothing, Carries riders (AvPx), the last one ticked" width="1008">
+
+Track Properties.
+<ol><li value="1"><b>Loop Track</b>, <b>Loop back and forth</b>, <b>Playing at start</b>, <b>Use Track Smoothing</b>.</li><li value="2"><b>Carries riders (AvPx)</b>, ticked for this track.</li></ol>
+
+#### Playing the track
+
+<ol><li>Right-click: <b>Play Track</b>. The object moves along its 5 sections with the game's own track code; the editor's Play moves the object itself.</li></ol>
+
+<img src="images/te-play.gif" alt="Play Track: the pop-up with Play Track lit, then the green object goes from its pad out to the right and back, the camera standing still outside the bunker" width="1008">
+
+Play Track, slowed down about 2 times. The status line first says <b>Play Track: the game's own track code moves the object along 5 sections</b>, then <b>The track has reached its end (Stop track play goes back to editing it)</b>.
+
+<ol start="2"><li><b>Stop track play</b> (the one row of the list while it plays) goes back to editing, on the first section.</li></ol>
+
+<img src="images/te-stop-menu.png" alt="While a track plays the list has one row, Stop track play, lit" width="1008">
+
+<img src="images/te-stop.png" alt="After Stop track play: the object is back at its first position, the panel reads Section 0/5" width="1008">
+
+The status line: <b>Stopped: section 1 of 5</b>.
+
+#### Deleting a section or the track
+
+<ol><li><b>Delete, Section</b> takes the current section away. The status line says <b>Deleted the section: section 2 of 4 is now the one shown</b>, and the panel counts 4 sections.</li></ol>
+
+<img src="images/te-delsec-menu.png" alt="The right-click list with Delete open: Section and Track" width="1008">
+
+<img src="images/te-delsec.png" alt="After Delete, Section: the panel reads Section 1/4" width="1008">
+
+After <b>Delete, Section</b>.
+
+<ol start="2"><li><b>Delete, Track</b> asks first: <b>Delete this track?</b> <b>Yes</b> takes away the object's track and its sounds, and the editor goes back to placing.</li></ol>
+
+<img src="images/te-deltrack-menu.png" alt="The right-click list with Delete open, Section and Track" width="1008">
+
+<img src="images/te-deltrack-ask.png" alt="Delete this track? Yes, No" width="1008">
+
+<img src="images/te-deltrack.png" alt="After Yes: Object Placement, the object picked and red; the status line says the track and its sounds are deleted" width="1008">
+
+After <b>Yes</b>. The status line: <b>Delete Track: the object's track and its sounds are deleted</b>. The panel says the riders are left out, because <code>bunky0</code> is no longer a track object.
+
+#### Sounds of a track
+
+<ol><li><b>Sound, Edit</b>, <b>Start Sound, Edit</b> and <b>End Sound, Edit</b> open inteng's <b>Sound Edit</b> window for the track's own sound, the sound at the start and the sound at the end: the wave file, inner and outer range in metres, pitch, volume, <b>Play</b>, <b>Playing at Start</b>, <b>Sound Loops</b>. <b>Delete</b> of each takes it away, and says <b>Delete Sound: the track has none</b> when it has none.</li></ol>
+
+<img src="images/te-sound-menu.png" alt="The right-click list with Sound open: Edit and Delete" width="1008">
+
+<img src="images/te-sound.png" alt="Sound Edit: Wav file name Not Set, Inner Range 5, Outer Range 10, Pitch 0, Volume 100, Play, Playing at Start, Sound Loops" width="1008">
+
+Sound Edit, for a track with no sound yet.
+
+#### The pivot, and Jump To Start
+
+<ol><li><b>Jump To Start, This Section</b> and <b>Next Section</b> (in the list of Edit Section End Position) put the end marker at the start of a section, turned as it starts: <b>Jump To Start: the end marker is at the start of section 1, turned as it starts</b>.</li></ol>
+
+<img src="images/te-jump-menu.png" alt="The list with Jump To Start open: This Section and Next Section" width="1008">
+
+<img src="images/te-jump.png" alt="After Jump To Start: the marker is at the start of the section, on the pad" width="1008">
+
+<ol start="2"><li><b>Edit Pivot Point</b>: three views of the object and the main view; click a view to place the pivot, then <b>Stop Pivot Edit</b>. <b>Move Pivot To Centre</b> puts the cursor at the object's centre.</li></ol>
+
+<img src="images/te-pivot-menu.png" alt="The list of Edit Section End with Edit Pivot Point lit" width="1008">
+
+<img src="images/te-pivot.png" alt="Pivot edit: the object's wireframe in three views, the pivot cross in each, the main view bottom right" width="1008">
+
+Edit Pivot Point. The status line: <b>Edit Pivot Point: section 1 of 5: click a view to place the pivot, then Stop Pivot Edit</b>.
+
+#### The bar
+
+<p>The bar has <b>Mode</b> (Stop Track Edit), <b>Object</b> (Find, Move relative) and <b>Misc</b> (Keys, Move rel. to poly, Lighting, Toggle Split Screen, Toggle Gravity, Show Polygon Counts).</p>
+<ol><li><b>Object, Find</b> asks for part of an object's name or its 16-digit ID.</li></ol>
+
+<img src="images/te-find-menu.png" alt="The Object menu with Find lit" width="1008">
+
+<img src="images/te-find.png" alt="Find: type part of an object's name, or its 16-digit ID; Enter: do it, Esc: cancel" width="1008">
+
+<ol start="2"><li><b>Misc, Lighting</b> shades the level in its own light (<b>Gouraud: on, shaded in the level's own light</b>).</li></ol>
+
+<img src="images/te-lighting.png" alt="The same view lit: the bunker dark, the ground red and blue by the level's lights" width="1008">
+
+<ol start="3"><li><b>Misc, Show Polygon Counts</b> paints each room by its polygon count: here all 67 are green, under 1200.</li></ol>
+
+<img src="images/te-counts.png" alt="Every module painted green" width="1008">
+
+<ol start="4"><li><b>Misc, Keys</b>: the keys page opens over the screen, the same page as in Object Placement, with its section on editing track positions. A click goes back (the page says <b>Click to continue.</b>; a key does not close it): the track is still open, on the same section. <b>Toggle Split Screen</b> shows the object from three sides in three more views; the view in front of the object is inside it, so one of the four views is a plain green.</li></ol>
+
+<img src="images/te-keys-after.png" alt="Misc, Keys on Track Editing: the keys page, Click to continue" width="1008">
+
+The keys page on Track Editing.
+ from three sides in three more views; the view in front of the object is inside it, so one of the four views is a plain green.</li></ol>
+
+#### Leaving
+
+<ol><li><b>Mode, Stop Track Edit</b> goes back to Object Placement, with the object picked.</li></ol>
+
+<img src="images/te-leave-menu.png" alt="The Mode menu with Stop Track Edit lit" width="1008">
+
+<img src="images/te-leave.png" alt="Object Placement: bunky0 picked and red, the status line says Object Placement" width="1008">
+
+Back in Object Placement.
+
+
+<details><summary><span>Every step of the run and the status line it ended on (37)</span></summary><div><table><thead><tr><th>Step</th><th>The status line after it</th></tr></thead><tbody>
+<tr><td>Next Section</td><td>Next Section: section 2 of 5</td></tr>
+<tr><td>Next Section again</td><td>Next Section: section 3 of 5</td></tr>
+<tr><td>Previous Section</td><td>Previous Section: section 2 of 5</td></tr>
+<tr><td>Next Section: section 2 of 5</td><td>Next Section: section 2 of 5</td></tr>
+<tr><td>Edit Section End Position: the end marker can be flown</td><td>Edit Section End Position: section 2 of 5 ends at the end marker (the 3D cursor): press F to fly it with the camera, F again to let it go, then Finish End Pos Edit</td></tr>
+<tr><td>F flies the end marker with the camera, the camera moves, F lets it go</td><td>Fly end marker: off, the marker is where it flew to (Finish End Pos Edit takes it)</td></tr>
+<tr><td>Finish End Pos Edit</td><td>Finish End Pos Edit: section 2 of 5 now ends at -21903 -8709 20280 (the next section starts there)</td></tr>
+<tr><td>Add Section: a new section after the first</td><td>Add Section: section 2 of 6 added after it, 5 seconds, from the old end: press F to fly the end marker with the camera, F again to let it go, then Finish End Pos Edit</td></tr>
+<tr><td>Finish End Pos Edit</td><td>Finish End Pos Edit: section 2 of 6 now ends at -1902 -8709 719 (the next section starts there)</td></tr>
+<tr><td>Properties, Section</td><td>Time for section (section 2 of 6)</td></tr>
+<tr><td>Properties, Track</td><td>Track Properties: type the letters of the flags that are on</td></tr>
+<tr><td>Play Track, from the pop-up</td><td>Play Track: the game's own track code moves the object along 5 sections</td></tr>
+<tr><td>Stop track play</td><td>Stopped: section 1 of 5</td></tr>
+<tr><td>Next Section</td><td>Next Section: section 2 of 5</td></tr>
+<tr><td>Delete, Section</td><td>Deleted the section: section 2 of 4 is now the one shown</td></tr>
+<tr><td>Delete, Track</td><td>Delete this track?</td></tr>
+<tr><td>Yes: the track is deleted</td><td>Delete Track: the object's track and its sounds are deleted</td></tr>
+<tr><td>Sound, Edit</td><td>Sound</td></tr>
+<tr><td>Sound, Delete</td><td>Delete Sound: the track has none</td></tr>
+<tr><td>Start Sound, Edit</td><td>Start Sound</td></tr>
+<tr><td>Start Sound, Delete</td><td>Delete Start Sound: the track has none</td></tr>
+<tr><td>End Sound, Edit</td><td>End Sound</td></tr>
+<tr><td>End Sound, Delete</td><td>Delete End Sound: the track has none</td></tr>
+<tr><td>Edit Section End Position</td><td>Edit Section End Position: section 1 of 5 ends at the end marker (the 3D cursor): press F to fly it with the camera, F again to let it go, then Finish End Pos Edit</td></tr>
+<tr><td>Jump To Start, This Section</td><td>Jump To Start: the end marker is at the start of section 1, turned as it starts</td></tr>
+<tr><td>Jump To Start, Next Section</td><td>Jump To Start: the end marker is at the start of section 2, turned as it starts</td></tr>
+<tr><td>Edit Pivot Point</td><td>Edit Pivot Point: section 1 of 5: click a view to place the pivot, then Stop Pivot Edit</td></tr>
+<tr><td>Move Pivot To Centre</td><td>Move Pivot To Centre: the 3D cursor is at 0 0 0</td></tr>
+<tr><td>Stop Pivot Edit</td><td>Stop Pivot Edit: the object's offset from the pivot is minus the cursor (section 1 of 5)</td></tr>
+<tr><td>Object &gt; Find</td><td>(no new words)</td></tr>
+<tr><td>Misc &gt; Keys</td><td>(no new words)</td></tr>
+<tr><td>A click closes the keys page (the page says Click to continue)</td><td>(no new words)</td></tr>
+<tr><td>Misc &gt; Lighting</td><td>Gouraud: on, shaded in the level's own light</td></tr>
+<tr><td>Misc &gt; Toggle Split Screen</td><td>Toggle Split Screen: on (three more views of the level 5 m from the current object, back along z, x and y; the main view is the bottom right)</td></tr>
+<tr><td>Misc &gt; Toggle Split Screen, off</td><td>Toggle Split Screen: off</td></tr>
+<tr><td>Misc &gt; Show Polygon Counts</td><td>Show Polygon Counts: on: 67 modules painted by polygon count: 67 green (under 1200), 0 blue (1200 up), 0 orange (1500 up), 0 red (2000 up), 0 white (no data)</td></tr>
+<tr><td>Mode &gt; Stop Track Edit</td><td>Object Placement</td></tr>
+</tbody></table></div></details>
+
+
+[Back to the contents](#contents)
+
 #### Making a lift's track
 
 <p>For: the path a lift, platform or moving object follows, and how long each stretch takes.</p>
