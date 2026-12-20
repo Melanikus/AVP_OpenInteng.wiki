@@ -1131,8 +1131,13 @@ The list holds the level's track objects, the ones that move. Pick one in the li
 
 Name Object, with the name typed.
 
-<ol start="3"><li>The copy is made at the view and is the picked object. The status line says <b>Object tourcopy made at the view</b>, and Num Objects goes from 66 to 67. Its panel names it <code>tourcopy</code>, with the same settings as the first (Placed Object, Weapon).</li></ol>
-<p>It is made at the view, so the camera is next to it. Step back, or fly it away with <kbd>F</kbd>, to see it.</p>
+<ol start="3"><li>The copy is made at the view and is the picked object. The status line says <b>Object tourcopy made at the view</b>, and Num Objects goes from 66 to 67.</li></ol>
+
+<img src="images/op-copy-made.png" alt="The copy tourcopy picked, red with the gizmo, its panel naming tourcopy" width="1008">
+
+The copy.
+<ol><li value="1">The copy, red, with the gizmo.</li><li value="2">Its panel (right): <code>tourcopy</code>, Placed Object, Type of Object: Weapon, the same settings as the first.</li></ol>
+<p>It is made at the view, so the camera is next to it. This picture is taken from the side where nothing is in front of the copy.</p>
 
 #### The Create rows
 
@@ -1183,10 +1188,33 @@ The sound, made and picked.
 #### Rescaling a shape
 
 <p>For: making an object's shape bigger or smaller. <b>Object, Rescale</b> asks for the <b>new scale of the shape</b>, not for a factor to multiply by.</p>
-<ol><li>Pick the object. <b>Object, Rescale</b>.</li>
-<li>A window titled <b>Rescale Shape</b> asks <b>Type in the new scale of the shape.</b>, with <b>OK</b>, <b>Cancel</b> and <b>Take scale from shape rif</b>, which takes the scale from the shape's own file. The panel behind it shows <b>Object scale</b>.</li>
-<li>Type <code>2</code> and press <kbd>Return</kbd>. The panel reads <b>Object scale 2.000000</b>, and the status line says <b>Rescaled: every point of the shape is 2.000000 times what it was (kept in the editor's bytes until Mode &gt; Save or Mode &gt; Exit)</b>.</li>
-<li>Rescale again: it asks the <b>new</b> scale, so the shape that is now at 2 asks again for a number, and <code>1</code> brings it back to its first size. The status line then says <b>every point of the shape is 0.500000 times what it was</b>.</li></ol>
+<ol><li>Pick the object (here <code>bunky0</code>). <b>Object, Rescale</b>.</li></ol>
+
+<img src="images/op-rescale-menu.png" alt="The Object menu with Rescale lit" width="1008">
+
+<img src="images/op-rescale-window.png" alt="Rescale Shape: Type in the new scale of the shape, with OK, Cancel and Take scale from shape rif; the panel reads Object scale 1.000000" width="1008">
+
+The window.
+<ol><li value="1">The question: <b>Type in the new scale of the shape.</b> The panel behind it reads <b>Object scale 1.000000</b>.</li><li value="2"><b>Take scale from shape rif</b> takes the scale from the shape's own file.</li></ol>
+
+<ol start="2"><li>Type <code>2</code> and press <kbd>Return</kbd>.</li></ol>
+
+<img src="images/op-rescale-done.png" alt="After Rescale: the panel reads Object scale 2.000000 and the status line says every point of the shape is 2.000000 times what it was" width="1008">
+
+After <kbd>Return</kbd>.
+<ol><li value="1">The panel: <b>Object scale 2.000000</b>.</li><li value="2">The status line: <b>Rescaled: every point of the shape is 2.000000 times what it was (kept in the editor's bytes until Mode &gt; Save or Mode &gt; Exit)</b>.</li></ol>
+<p>The hull is drawn at the same size on screen: the panel and the status words are what show the change.</p>
+
+<ol start="3"><li>Rescale again: it asks the <b>new</b> scale, so the shape that is now at 2 asks again for a number, and <code>1</code> brings it back to its first size.</li></ol>
+
+<img src="images/op-rescale-again.png" alt="Rescale Shape asked again, the panel reading Object scale 2.000000" width="1008">
+
+Asked again, on the shape that is now at 2.
+
+<img src="images/op-rescale-back.png" alt="After typing 1: the panel reads Object scale 1.000000 and the status line says every point of the shape is 0.500000 times what it was" width="1008">
+
+Back to its size. The status line: <b>every point of the shape is 0.500000 times what it was</b> (half of what it had become).
+
 <ul><li>If other objects use the same shape, Rescale changes nothing and says so: <i>"other objects use this shape too (inteng would rescale it once for each: not copied), so nothing was changed"</i>.</li></ul>
 
 #### Alternate locations: group number and shown location
@@ -1224,10 +1252,21 @@ After <kbd>Return</kbd>. The status line: <b>Alt Locations: 1 objects show their
 #### Tracks: edit, copy, paste
 
 <p>For: an object that moves along a track (here <code>bunky0</code>, a track object), and giving another object the same track.</p>
-<ol><li><b>Object, Edit Track</b>: Track Editing opens on the picked object's track. The status line: <b>Edit Track: section 1 of 5</b>. <b>Mode, Stop Track Edit</b> goes back to placing.</li>
-<li><b>Object, Copy Track</b>: the picked object's track is copied. The status line says <b>Track copied</b>.</li></ol>
+<ol><li><b>Object, Edit Track</b>: Track Editing opens on the picked object's track. The status line: <b>Edit Track: section 1 of 5</b>. <b>Mode, Stop Track Edit</b> goes back to placing.</li></ol>
 
-<ol start="3"><li>Pick another object (here the minigun). <b>Object, Paste Track Relative</b>: it gets the copied track, turned and moved onto the object. <b>Paste Track Absolute</b> is the other row.</li></ol>
+<img src="images/op-edittrack-menu.png" alt="The Object menu with Edit Track lit" width="1008">
+
+<ol start="2"><li>With Track Editing open, right-click: <b>Play Track</b>. It moves <code>bunky0</code> along its 5 sections; the status line ends on <b>The track has reached its end (Stop track play goes back to editing it)</b>.</li></ol>
+
+<ol start="3"><li><b>Object, Copy Track</b>: the picked object's track is copied. The status line says <b>Track copied</b>.</li></ol>
+
+<img src="images/op-copytrack-menu.png" alt="The Object menu with Copy Track lit" width="1008">
+
+<img src="images/op-copytrack-done.png" alt="After Copy Track: the status line says Track copied" width="1008">
+
+After Copy Track.
+
+<ol start="4"><li>Pick another object (here the minigun). <b>Object, Paste Track Relative</b>: it gets the copied track, turned and moved onto the object. <b>Paste Track Absolute</b> is the other row.</li></ol>
 
 <img src="images/op-pastetrack-menu.png" alt="The Object menu with Paste Track Relative lit" width="1008">
 
