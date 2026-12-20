@@ -1956,6 +1956,63 @@ Edge, Soft.
 
 ---
 
+#### A level that holds hierarchies
+
+<p>For: a level file that holds model objects with hierarchies (the weapons of a HUD file, <code>MelPyth_MarHUD.RIF</code> here). <b>Mode, Light Sourcing</b> shows the screen with a <b>Hierarchy</b> menu in place of the Doors menu: the editor picks it by what the level holds, as the old editor does, so you do not choose it. Everything else on the screen works as on the pages above (the Lights, Select, Edge and Help menus, the keys, saving the intensities); only <b>Doors, Close</b> and <b>Open</b> are not there.</p>
+<p>This part was written from a test run of this build on the HUD file, on its light <code>light_1</code>. Each menu row is shown lit in its menu, then what it does. The file has eight weapons laid out in a row, two hands and their shells, and one room with no walls: nothing here is a level to play.</p>
+
+<ol><li>On the first screen, <b>Mode, Light Sourcing</b>.</li></ol>
+
+<img src="images/lsh-mode-menu.png" alt="The Mode menu on the first screen with Light Sourcing lit; the HUD file's weapons are drawn as lines" width="1008">
+
+<img src="images/lsh-entered.png" alt="The Light Sourcing screen: the view is black but for the two lights' markers" width="1008">
+
+The Light Sourcing screen for this file. The status line says <b>Light Sourcing (with Hierarchy)</b>.
+<ol><li value="1">The markers of the file's two lights.</li><li value="2">Top left: the view distance and the ambience.</li></ol>
+
+<p>The view is lit by the file's own lights, and only what a light reaches shows. These two lights reach little, so the weapons are black: the short row of dots near the top marker is the end of the row of weapons, seen edge on. The camera here is 4200 mm from the first light, 45 degrees up.</p>
+
+<ol start="2"><li>Press <kbd>B</kbd>: the headlight lights what the camera looks at.</li></ol>
+
+<img src="images/lsh-headlight.png" alt="The headlight on: the eight weapons in a row, a sniper rifle below them, two hands and shells, with the two light markers" width="1008">
+
+The headlight on. The status line says <b>Headlight: on</b>.
+<ol><li value="1">The weapons, in a row.</li><li value="2">The sniper rifle, with one light's marker at its rear; the other light's marker is at the top of the row.</li><li value="3">The two hands, and the shells beside them.</li></ol>
+
+#### Choosing a model and a sequence
+
+<p>For: telling the editor which hierarchy and which sequence of it the work is for.</p>
+<ol><li><b>Hierarchy, Hierarchy</b>.</li></ol>
+
+<img src="images/lsh-hierarchy-menu.png" alt="The Hierarchy menu with Hierarchy lit" width="1008">
+
+<img src="images/lsh-hierarchy-list.png" alt="The Select Hierarchy window listing the file's eight weapons" width="1008">
+
+<b>Select Hierarchy</b> lists the hierarchies the file holds: AutoShotgun, GSS50, M79, RailGun, ScopeRifle, Shotgun, Sniper and Taurus. The status line says that the vertex normals were made again from the polygons: the old editor does this after every Hierarchy and Sequence choice.
+
+<ol start="2"><li>Press <kbd>Enter</kbd> to take the first one. A second window, <b>Select Sequence</b>, opens by itself.</li></ol>
+
+<img src="images/lsh-sequence-list.png" alt="The Select Sequence window listing the first model's two sequences" width="1008">
+
+The sequences of the first model: MarineHUD_Standard_Fire and MarineHUD_secondary_fire.
+
+<ol start="3"><li>Press <kbd>Enter</kbd> again to take the first sequence.</li></ol>
+
+<img src="images/lsh-chosen.png" alt="Back on the view; the status line says Sequence 1 is selected" width="1008">
+
+The status line says <b>Sequence 1 selected</b>. The view does not change: the choice is what the following work is for, not a picture.
+
+#### Choosing another sequence
+
+<p>For: changing the sequence without changing the model.</p>
+<ol><li><b>Hierarchy, Sequence</b>.</li></ol>
+
+<img src="images/lsh-sequence-menu.png" alt="The Hierarchy menu with Sequence lit" width="1008">
+
+<img src="images/lsh-sequence-again.png" alt="The Select Sequence window again, over the same view" width="1008">
+
+<b>Select Sequence</b> opens at once, for the model chosen before; <kbd>Enter</kbd> takes the first row.
+
 ## Hierarchy (animation)
 
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
