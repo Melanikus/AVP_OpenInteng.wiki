@@ -1,6 +1,6 @@
 # AVP_OpenInteng manual
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classic 2000) that recreates Rebellion's inteng, running on Direct3D 9. Its behaviour is traced from inteng's own code, screen by screen.
 
@@ -29,7 +29,7 @@ AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classi
 
 ## Start here
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>AVP_OpenInteng is a level editor for <b>Aliens versus Predator</b> (2000). It does what Rebellion's own editor, <i>inteng</i>,
 did: link the level's modules, place objects and enemies, give them their behaviour, light the level, lay out the AI's paths and
@@ -81,7 +81,7 @@ runs anything from a level, never uses a name from inside a level as a path, and
 
 ## The screen
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <img src="images/hub.png" alt="Construction, the hub: a selected object in orange, inteng's own lines top left" width="1008">
 
@@ -133,7 +133,7 @@ or picked (modules, objects, a light, a strategy, a hierarchy and sequence), the
 
 ## Moving around and drawing
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>inteng's own keys. <b>Help, Keys</b> lists them on every screen.</p>
 <div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>A / Z</kbd></td><td>Forward / back, a step at a time</td></tr><tr><td><kbd>Shift+A</kbd></td><td>Speed up the longer you hold it; let go and you keep gliding</td></tr><tr><td><kbd>Shift+Z</kbd></td><td>Slow down</td></tr><tr><td><kbd>Space</kbd></td><td>Stop gliding</td></tr><tr><td><kbd>C (held)</kbd></td><td>Freeze the camera</td></tr><tr><td><kbd>Arrows</kbd></td><td>Move sideways and up / down</td></tr><tr><td><kbd>Numpad</kbd></td><td>Turn and look</td></tr><tr><td><kbd>] / [</kbd></td><td>Speed up / slow down (kept between sessions)</td></tr><tr><td><kbd>F1 - F10</kbd></td><td>Jump to a saved camera</td></tr><tr><td><kbd>Shift+F1 - F10</kbd></td><td>Save the camera there ("Camera position saved")</td></tr></tbody></table></div>
@@ -155,7 +155,7 @@ The starting value, 2 on the counter, is 10 metres.</p>
 
 ## Construction (the hub)
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>The first screen: from here <b>Mode</b> goes to every other screen, and each screen's <b>Exit</b> comes back here.</p>
 <ul><li>A click selects a module or object: it turns <b>orange</b>, with its name and data in inteng's lines.</li>
@@ -333,7 +333,7 @@ has any).</p>
 
 ## Adjacent Modules
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>The AI's map of the level: for each module, the modules next to it and the <b>entry points</b> where you cross from one to the other.
 The game builds its AI module graph from these, so aliens and NPCs find their way room to room when you can't see them.</p>
@@ -364,7 +364,7 @@ Entry points calculated.
 
 ## Path
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p><b>Patrol routes.</b> A path is a named route through modules; an enemy or a generator follows it once its strategy is given that
 path (<b>Select Path</b> in Strategy) with a patrolling mission.</p>
@@ -400,7 +400,7 @@ The path so far.
 
 ## Waypoint
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <img src="images/waypoint.png" alt="Waypoint mode: the three views with boxes and links (an earlier build's picture)" width="1008">
 
@@ -431,7 +431,7 @@ A waypoint box in its module.
 
 ## Strategy
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>Giving things their behaviour: doors, lifts, switches, enemies, generators, messages, objectives. Go in with
 <b>Mode, Strategy Data, Normal</b> (or <b>No Textures</b>: the level as white lines, easier to click through).</p>
@@ -682,7 +682,7 @@ with RAD's Video Tools. Video screen objects are an object type in Object Placem
 
 ## Object Placement
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>Placing and editing objects: weapons and pickups, switches, NPCs, generators, sounds, particles, the player's start, placed models.</p>
 
@@ -1029,7 +1029,7 @@ Track Editing; <b>Copy / Paste Track</b>.</p>
 
 ## Light Sourcing
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>Lighting the level: the editor works out every vertex's light with <b>inteng's own calculation</b>, shadows included; on the stock levels
 it gives back the light values the levels store.</p>
@@ -1126,7 +1126,7 @@ Edge, Soft.
 
 ## Hierarchy (animation)
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>Watching and editing a model's skeleton and animations: HUD weapons, aliens, marines, predators.</p>
 
@@ -1239,7 +1239,7 @@ bones</i> and <kbd>Shift+V</kbd> (written as zeros today), the platform floor, a
 
 ## Texture Map
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <p>Putting pictures on polygons. Each visit starts selecting <b>by polygon</b>, and <b>Exit</b> lets the selection go, as inteng.</p>
 
@@ -1384,7 +1384,7 @@ Split Object.
 
 ## Track Editing
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build 25e25a0c. Behaviour is traced from inteng's own code.
+> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
 <img src="images/track.png" alt="Track Editing: a platform lift's track playing (an earlier build's picture)" width="1008">
 

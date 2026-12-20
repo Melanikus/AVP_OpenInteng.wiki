@@ -14,4 +14,5 @@
 12. [Hierarchy (animation)](Home#hierarchy-animation)
 13. [Texture Map](Home#texture-map)
 14. [Track Editing](Home#track-editing)
-15. [Differences from inteng](Home#differences-from-inteng)
+15. [Shape Mode](Home#shape-mode)
+16. [Differences from inteng](Home#differences-from-inteng)
