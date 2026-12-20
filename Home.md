@@ -1408,6 +1408,209 @@ Track Editing; <b>Copy / Paste Track</b>.</p>
 <p>Lighting the level: the editor works out every vertex's light with <b>inteng's own calculation</b>, shadows included; on the stock levels
 it gives back the light values the levels store.</p>
 
+> Written from a test run of this build (Windows, Direct3D 9) on Stranded, on its light <code>light_5</code>. Each menu row is shown lit in its menu, then what it does. Everything here is what the editor shows; none of it was played in the game.
+
+<p>Light Sourcing: where a level's lights are, what each one does, and the light the level keeps. You can pick a light, read and change what it does, fly it to another place, switch lights off and on, close and open the doors the lights are saved with, and save the level's light for the game.</p>
+
+#### Picking a light
+
+<p>For: any change to a light starts with picking it.</p>
+<ol><li>Put the camera where the light can be seen (here it is the small marker in the middle of the picture).</li></ol>
+
+<img src="images/ls-scene.png" alt="Light Sourcing: a light's marker, a small olive and blue shape, in the middle of a room" width="1008">
+
+A light, before it is picked.
+<ol><li value="1">The light's marker.</li><li value="2">Top left: the view distance and the ambience.</li></ol>
+
+<ol start="2"><li><b>Select, Light</b>.</li></ol>
+
+<img src="images/ls-select-light-menu.png" alt="The Select menu with Light lit" width="1008">
+
+<img src="images/ls-select-light.png" alt="After Select, Light: the status line says a click on the view picks a light" width="1008">
+
+The status line: <b>A click on the view picks a light</b>.
+
+<ol start="3"><li>Click the light. Its marker turns red, a gizmo shows on it, and its numbers are written top left.</li></ol>
+
+<img src="images/ls-picked.png" alt="A light picked: the marker red with the gizmo, and its Brightness, Range, Spread and the rest written top left" width="1008">
+
+The light picked.
+<ol><li value="1">The marker, red, with the gizmo.</li><li value="2">What the light does, in two columns: Brightness, Range, Atten, Omni, Red, Blue, Specular, Light saved; Spread, Shadows, Spread Atten, Runtime, Green, No PreLight.</li><li value="3">The status line: <b>Picked: light 5, its marker under the pointer</b>.</li></ol>
+
+#### Moving a light
+
+<p>For: putting a picked light somewhere else.</p>
+<ol><li>With the light picked, press <kbd>L</kbd>: the light flies with the camera. Move the camera; press <kbd>L</kbd> again to put the light down where the camera is.</li></ol>
+
+The status line says <b>Fly light off: light 5 stays where the camera put it</b>. The gizmo and the numbers are on the picked light as in the picture above. There is no picture of the light at its new place: in the run the marker is not seen there, so the words are the proof.
+
+#### Changing what a light does
+
+<p>For: its spread, brightness and the other numbers.</p>
+<ol><li>With the light picked, <kbd>&lt;</kbd> and <kbd>&gt;</kbd> choose the number to change (the status line names it and its value); <kbd>+</kbd> and <kbd>-</kbd> change it. Here <kbd>&gt;</kbd> chose the Spread and <kbd>-</kbd> was pressed 20 times.</li></ol>
+
+<img src="images/ls-spread.png" alt="Spread changed: the Spread value now reads 151.35 deg" width="1008">
+
+Spread changed.
+<ol><li value="1">The number changed: <b>Spread: 59.24 deg</b>.</li></ol>
+
+<ol start="2"><li>Press <kbd>U</kbd> when the light is right: it clears the light's "changed" mark so the editor stops recalculating it every frame (the keys page below says so).</li></ol>
+
+<img src="images/ls-updated.png" alt="After U: the status line says the light was updated" width="1008">
+
+The status line: <b>Light 5 updated</b>.
+
+#### Saving the level's light
+
+<p>For: the light the game uses. The Save rows do not save the lights' places: they save the brightness of each shape's corners for the lights that were updated (<kbd>U</kbd>). Do it last, before the level goes into the game.</p>
+<ol><li>The view before the save, on the same view as the first picture.</li></ol>
+
+<img src="images/ls-save-before.png" alt="The view before Save Intensities, the same view as the first picture" width="1008">
+
+The view before saving.
+
+<ol start="2"><li><b>Mode, Save Intensities for Game</b>.</li></ol>
+
+<img src="images/ls-save-game-menu.png" alt="The Mode menu with Save Intensities for Game lit" width="1008">
+
+<img src="images/ls-save-game.png" alt="After Save Intensities for Game: the status line counts the modules and vertices saved" width="1008">
+
+The status line: <b>Intensities saved for the game (doors open): 63 modules, 2867 vertices, 0 lights off, 1 placed lights that follow a parent (AvPx) left out; Mode &gt; Exit writes it to a file</b>.
+<ol><li value="1">The count: modules, vertices, lights that were off, and placed lights that follow a parent (AvPx) that were left out.</li><li value="2">Nothing is written to a file until <b>Mode, Exit</b>.</li></ol>
+<p>On Stranded the view looks the same before and after the save: the view draws the light the level already holds, so the picture shows no change. The status words are the proof. A light that was switched off when the save ran is counted in them: <b>Light 5 is on</b> ends the step that switches it off, saves, and switches it on again; its save said <b>Intensities saved for the game (doors open): 63 modules, 2867 vertices, 1 lights off, 1 placed lights that follow a parent (AvPx) left out; Mode &gt; Exit writes it to a file</b>.</p>
+
+<ol start="3"><li><b>Mode, Save Intensities for Tools</b> is the other Save row; its status line has the same words, with "for the tools".</li></ol>
+
+<img src="images/ls-save-tools-menu.png" alt="The Mode menu with Save Intensities for Tools lit" width="1008">
+
+<img src="images/ls-save-tools.png" alt="After Save Intensities for Tools: the status line counts the modules and vertices saved" width="1008">
+
+The status line: <b>Intensities saved for the tools (doors open): 63 modules, 2867 vertices, 0 lights off, 1 placed lights that follow a parent (AvPx) left out; Mode &gt; Exit writes it to a file</b>.
+
+<p>These are the steps of a light's life: pick, move, change, save. The rest of the screen follows.</p>
+
+#### Switching lights off and on
+
+<p>For: seeing the level with a light off, or all of them on again.</p>
+<ol><li>With a light picked, <b>Lights, Toggle on/off</b>. The panel says <b>Light Turned Off</b>.</li></ol>
+
+<img src="images/ls-toggle-menu.png" alt="The Lights menu with Toggle on/off lit" width="1008">
+
+<img src="images/ls-toggle.png" alt="After Toggle on/off: the status line says light 1 is off" width="1008">
+
+The status line: <b>Light 5 is off</b>.
+
+<ol start="2"><li><b>Lights, Switch all on</b> puts every light back on.</li></ol>
+
+<img src="images/ls-switchall-menu.png" alt="The Lights menu with Switch all on lit" width="1008">
+
+<img src="images/ls-switchall.png" alt="After Switch all on: the status line says every light is on" width="1008">
+
+The status line: <b>Every light is on</b>.
+
+#### Hiding the lights' markers
+
+<p>For: a view without the markers.</p>
+<ol><li><b>Lights, Hide All</b>.</li></ol>
+
+<img src="images/ls-hideall-menu.png" alt="The Lights menu with Hide All lit" width="1008">
+
+<img src="images/ls-hideall.png" alt="After Hide All: the marker is gone from the view, the status line says all lights are hidden" width="1008">
+
+The marker is gone. The status line: <b>105 lights hidden</b>.
+
+<ol start="2"><li><b>Lights, Unhide All</b> brings them back.</li></ol>
+
+<img src="images/ls-unhideall-menu.png" alt="The Lights menu with Unhide All lit" width="1008">
+
+<img src="images/ls-unhideall.png" alt="After Unhide All: the marker is back, the status line says the lights are shown" width="1008">
+
+The status line: <b>105 lights shown</b>.
+
+#### Closing and opening the doors
+
+<p>For: lighting the level with its doors shut, or open. The saved light counts the doors as they are drawn.</p>
+<ol><li><b>Doors, Close</b>.</li></ol>
+
+<img src="images/ls-doors-close-menu.png" alt="The Doors menu with Close lit" width="1008">
+
+<img src="images/ls-doors-close.png" alt="After Close: the status line says the doors are drawn shut" width="1008">
+
+The status line: <b>Doors closed: the doors are drawn shut and Save Intensities lights them so</b>. No door is in this view: the words are the proof.
+
+<ol start="2"><li><b>Doors, Open</b>.</li></ol>
+
+<img src="images/ls-doors-open-menu.png" alt="The Doors menu with Open lit" width="1008">
+
+<img src="images/ls-doors-open.png" alt="After Open: the status line says the doors are drawn open" width="1008">
+
+The status line: <b>Doors open: the doors are drawn open and Save Intensities lights them so</b>.
+
+#### Picking an object and smoothing its edges
+
+<p>For: the shading of a module's corners. <b>Select, Object</b> picks a module or an object instead of a light; <b>Edge, Soft</b> then asks for the maximum angle for soft edges (flat is 0). This part has no picture of the scene: the module in the test run is looked at from outside, where its faces are not drawn, so the view shows the sky through it. The words of the status line are what the run shows.</p>
+<ol><li><b>Select, Object</b>, then click the module. The status line says <b>A click on the view picks an object</b>, and after the click <b>Picked: canyon 02</b>.</li>
+<li><b>Edge, Soft</b>: a window asks for the angle (<b>Type in the maximum angle for soft edges (flat is 0)</b>, with Ok and Cancel). Type it and press <kbd>Return</kbd>.</li></ol>
+
+<p>The status line then says how many points have a new normal. For the module in this example, at 120 degrees, it said <b>Soft edges at 120 degrees: 35 points have a new normal, the view is lit again</b>. The picture hardly changes: the status words are the proof. Edge, Soft works on a module; it is refused on a placed object (a weapon, a tree) with &quot;this shape is one inteng leaves alone (its header flag 0x1000)&quot;.</p>
+
+#### Help
+
+<ol><li><b>Help, General</b>: the old editor's key pages, one after the other; a click goes on to the next.</li></ol>
+
+<img src="images/ls-help-1.png" alt="Help for Light Sourcing: General keys" width="1008">
+
+The first page; a click goes on to the second. The keys are in the table below.
+
+<img src="images/ls-help-2.png" alt="Help for Light Sourcing: Light states, and what the Save rows save" width="1008">
+
+The second page.
+
+#### Screenshot and the sky
+
+<p><b>Screenshot, Screenshot</b> and <b>AvPx Sky Map, Play the sky...</b> are rows on the bar itself, not in a menu. They are in the table of every item below; this page has no picture of them: in the test run the bar showed no lit row for them, and nothing in a still shows what they did.</p>
+
+#### Leaving
+
+<ol><li><b>Mode, Exit</b> goes back to the first screen. The status line says <b>Camera position saved</b>.</li></ol>
+
+<img src="images/ls-exit-menu.png" alt="The Mode menu with Exit lit" width="1008">
+
+<img src="images/ls-exit.png" alt="The first screen: the level as lines" width="1008">
+
+The first screen.
+
+<table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody>
+<tr><td colspan="2">Help for Light Sourcing</td></tr>
+<tr><td colspan="2">General keys</td></tr>
+<tr><td><kbd>B</kbd></td><td>Turn headlight on and off</td></tr>
+<tr><td><kbd>S</kbd></td><td>Switch selected light on</td></tr>
+<tr><td><kbd>X</kbd></td><td>Switch selected light off</td></tr>
+<tr><td><kbd>D</kbd></td><td>Drop light at current position</td></tr>
+<tr><td><kbd>V</kbd></td><td>Paste copied light at current position</td></tr>
+<tr><td colspan="2">Use the mouse to select a light, then</td></tr>
+<tr><td><kbd>R</kbd></td><td>Remove light</td></tr>
+<tr><td><kbd>L</kbd></td><td>Fly light on / off</td></tr>
+<tr><td><kbd>&lt;,&gt;</kbd></td><td>Select light attribute to change</td></tr>
+<tr><td><kbd>+,-</kbd></td><td>Change light attribute</td></tr>
+<tr><td><kbd>C</kbd></td><td>Copy Light</td></tr>
+<tr><td><kbd>O</kbd></td><td>Copy clipboard light's data over selected light</td></tr>
+<tr><td><kbd>I</kbd></td><td>Toggle Selected lights visibility</td></tr>
+<tr><td><kbd>U</kbd></td><td>Update intensities in light - Stops the light rotating, see below</td></tr>
+<tr><td><kbd>T</kbd></td><td>Toggle between up/down colour  (Placed object lights)</td></tr>
+<tr><td><kbd>P</kbd></td><td>Edit light properties (Placed object lights).</td></tr>
+<tr><td colspan="2">Help for Light Sourcing</td></tr>
+<tr><td colspan="2">Light states</td></tr>
+<tr><td><kbd>Flashing</kbd></td><td>This light is currently selected</td></tr>
+<tr><td><kbd>Rotating</kbd></td><td>The light effect of this light is calculated per frame (slower).  A light</td></tr>
+<tr><td colspan="2">will revert to this state when it is changed in any way. Key U should be pressed</td></tr>
+<tr><td colspan="2">after changes have been made to a light.</td></tr>
+<tr><td colspan="2">The Save option in the menu does not save the light positions, it saves the vertex</td></tr>
+<tr><td colspan="2">intensities for each shape.  This will only save the lighting for the lights that</td></tr>
+<tr><td colspan="2">have had their intensities updated (press U).  It only needs to be done at the end</td></tr>
+<tr><td colspan="2">before the RIF is put in the game.</td></tr>
+</tbody></table>
+
 #### Configuring a light
 
 <p>For: a light's brightness, range, spread and colour, then the level lit with it.</p>
