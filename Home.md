@@ -182,9 +182,9 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ① AutoLink > Environment
 
-![AutoLink at work: its pictures run live in the corner](images/ml-autolink-environment-v2.png)
+![AutoLink at work: its pictures run live in the corner](images/ml-autolink-environment-v3.gif)
 
-① the picture counter ② right-click cancels ③ AutoLink's pictures, live: each colour is one room it can see ④ AutoLink: running. **Wait until the pictures stop.**
+① the picture counter ② right-click cancels ③ AutoLink's pictures, live: each colour is one room it can see. **Wait until the pictures stop.**
 
 ### A new module on an already linked map
 
