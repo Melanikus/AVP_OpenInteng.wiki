@@ -1408,15 +1408,11 @@ The same piece, turned 45 degrees with its yellow ring.
 <ol><li><kbd>P</kbd>, or <b>Shape, Play the break (P)</b>.</li>
 <li>The object breaks the way the game breaks it, in its room, with its explosion and the game's own physics. If you have sliced the
 shape, the new pieces play as a trial.</li>
-<li>Afterwards everything is as it was, and a window says what the game would also do in the level.</li></ol>
+<li>Afterwards everything is as it was. A window says what the game would also do in the level; click <b>OK</b>.</li></ol>
 
 <img src="images/shapemode-break.gif" alt="Shape Mode: bunky0 with the cut lines of its 50 closed pieces, then Play breaking it in its room" width="640">
 
 The break, played: the shape with the cut lines of its 50 pieces, cuts closed, then the pieces flying in the object's room.
-
-<img src="images/shapemode-gamewould.png" alt="Shape Mode: what the game would also do" width="1008">
-
-What the game would also do. Here, the object dies at the first hit, its track waits for a request, and in AvPx two objects follow it.
 
 #### Putting the new pieces into the level
 
