@@ -188,7 +188,7 @@ AutoLink > Environment, lit in the AutoLink menu.
 
 ### A new module on an already linked map
 
-Pick the new module, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
+Pick the new module, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it. While AutoLink runs you can keep moving the view, and **right-click** cancels it. When it ends, every module it saw is linked, doors and their branches included.
 
 <img src="images/ml-autolink-module-menu.png" alt="Module Linking: the new room picked, AutoLink > Module lit" width="1008">
 
@@ -291,15 +291,6 @@ The door is red: its branch is closed and its rooms are hidden.
 **Colours:** base **blue**, linked **yellow**, a door holding a branch **green** (open) or **red** (closed), picked **purple**, not linked **white**.
 
 ### AutoLink, every item
-
-**A single module:** Pick the room and choose **AutoLink > Module**. The editor takes inteng's pictures from inside the room (each colour is one module it can see) and shows them live in the corner while you keep moving the view. The counter counts the pictures; **right-click** cancels. When it ends, every module it saw is linked, doors and their branches included. **AutoLink > Environment** does the whole level.
-
-![AutoLink running on one module, its pictures live in the corner](images/ml-autolink-running-v2.png)
-
-① the picture counter ② right-click to cancel ③ the room being linked (picked) ④ the pictures, live: one colour per module seen ⑤ AutoLink: running
-
-
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe), build fdd56224. Behaviour is traced from inteng's own code.
 
 <p>Telling the game which rooms it may draw from where. Checked line by line against inteng, tested on your levels.</p>
 
