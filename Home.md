@@ -764,6 +764,90 @@ Green is under 1,200 polygons, blue 1,200 and up, orange 1,500 and up, red 2,000
 
 Three more views of the level, each 5 m from the selected object, back along one axis. The main view is the bottom right one. Pick the row again to go back to one view.
 
+#### Snapping to a corner, and gravity
+
+<ol><li><b>Misc, Snap To Vertex</b>: the selected object follows the pointer from corner to corner of the level; a left click puts it down on the corner shown.</li></ol>
+
+<img src="images/op-snap.gif" alt="Object Placement: Snap To Vertex picked in the Misc menu, then the minigun following the pointer along the floor's corners until a click puts it down" width="1008">
+
+While it follows the pointer the screen says: left button to snap to the vertex, <kbd>Shift</kbd> held to line it up with the polygon, <kbd>Esc</kbd> to cancel and put it back where it was.
+
+<ol start="2"><li><b>Misc, Toggle Gravity</b>: an object that is off the ground falls and lands.</li></ol>
+
+<img src="images/op-gravity.gif" alt="Object Placement: the minigun lifted with the gizmo's up arrow, Toggle Gravity picked in the Misc menu, and the minigun falling back to the floor" width="1008">
+
+The minigun lifted 1 m with the gizmo, then <b>Toggle Gravity</b>: it falls back to the floor. Pick the row again to turn gravity off: while it is on, <kbd>F</kbd>, <kbd>E</kbd>, Edit and Delete do nothing.
+
+#### Making an object from a shape
+
+<ol><li><b>Create, With shape, Choose</b>: the shapes you can place.</li></ol>
+
+<img src="images/op-choose-menu.png" alt="The Create menu with With shape open and Choose lit" width="1008">
+
+<img src="images/op-choose.png" alt="The shape chooser: a grid of the game's shapes with their names" width="1008">
+
+The chooser shows the shapes of the game's own shape files (20 here). A click selects one, a second click or <kbd>Return</kbd> places it, <kbd>Esc</kbd> leaves without placing anything.
+
+#### Alternate locations
+
+<p>An object can have more than one location. The <b>Alt Locations</b> menu adds one, steps through them and deletes the one shown; the status line counts them after each step.</p>
+
+<ol><li><b>Alt Locations, Add new</b>.</li></ol>
+
+<img src="images/op-altadd-menu.png" alt="The Alt Locations menu with Add new lit" width="1008">
+
+<img src="images/op-altadd.png" alt="After Add new: the status line says 2 locations, the shown one is 2" width="1008">
+
+The status line: <b>Location added: 2 locations, the shown one is 2</b>.
+
+<ol start="2"><li><b>Alt Locations, Next</b> and <b>Prev</b> show the next and the one before.</li></ol>
+
+<img src="images/op-altnext-menu.png" alt="The Alt Locations menu with Next lit" width="1008">
+
+<img src="images/op-altnext.png" alt="After Next: 2 locations, the shown one is 1" width="1008">
+
+<img src="images/op-altprev-menu.png" alt="The Alt Locations menu with Prev lit" width="1008">
+
+<img src="images/op-altprev.png" alt="After Prev: 2 locations, the shown one is 2" width="1008">
+
+After <b>Next</b> the shown one is 1; after <b>Prev</b> it is 2 again.
+
+<ol start="3"><li><b>Alt Locations, Delete Current</b> takes the shown location away.</li></ol>
+
+<img src="images/op-altdelete-menu.png" alt="The Alt Locations menu with Delete Current lit" width="1008">
+
+<img src="images/op-altdelete.png" alt="After Delete Current: the status line says the location was deleted" width="1008">
+
+#### Making an object follow a moving one: Set Parent (AvPx)
+
+<ol><li>Select the object, right-click, <b>Set Parent (AvPx)...</b></li></ol>
+
+<img src="images/op-setparent-menu.png" alt="The right-click menu with Set Parent (AvPx) lit" width="1008">
+
+<img src="images/op-setparent.png" alt="Set Parent: the list of the level's track objects, with bunky0 marked as carrying riders" width="1008">
+
+The list holds the level's track objects, the ones that move. Pick one in the list, or take the first row and pick it in the 3D view. Here <code>bunky0</code> is marked as already carrying riders.
+
+#### Lighting, the keys page, and saving
+
+<ol><li><b>Misc, Lighting</b>: shades the level in its own light. Pick it again to go back to plain textures.</li></ol>
+
+<img src="images/op-lighting-menu.png" alt="The Misc menu with Lighting lit" width="1008">
+
+<img src="images/op-lighting.png" alt="The same view shaded in the level's own light" width="1008">
+
+<ol start="2"><li><b>Misc, Keys</b>: the placement keys on a page of their own. A click closes it.</li></ol>
+
+<img src="images/op-keys-menu.png" alt="The Misc menu with Keys lit" width="1008">
+
+<img src="images/op-keys.png" alt="The keys page: each placement key and what it does" width="1008">
+
+<ol start="3"><li><b>Mode, Save</b>: writes the level. The status line names the file it wrote.</li></ol>
+
+<img src="images/op-save-menu.png" alt="The Mode menu with Save lit" width="1008">
+
+<img src="images/op-save.png" alt="After Save: the status line names the saved file" width="1008">
+
 #### Placing a generator
 
 <p>For: a place where aliens, marines or civilians keep coming from.</p>
