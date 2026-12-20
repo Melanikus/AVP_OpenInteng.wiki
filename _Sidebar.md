@@ -15,5 +15,6 @@
 13. [Texture Map](Home#texture-map)
 14. [Track Editing](Home#track-editing)
 15. [Shape Mode](Home#shape-mode)
-16. [Sky Map (AvPx)](Home#sky-map)
-17. [Differences from inteng](Home#differences-from-inteng)
+16. [Video](Home#video)
+17. [Sky Map (AvPx)](Home#sky-map)
+18. [Differences from inteng](Home#differences-from-inteng)

@@ -23,8 +23,9 @@ AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classi
 13. [Texture Map](#texture-map)
 14. [Track Editing](#track-editing)
 15. [Shape Mode](#shape-mode)
-16. [Sky Map (AvPx)](#sky-map)
-17. [Differences from inteng](#differences-from-inteng)
+16. [Video](#video)
+17. [Sky Map (AvPx)](#sky-map)
+18. [Differences from inteng](#differences-from-inteng)
 
 ---
 
@@ -3161,6 +3162,198 @@ Help: every row, what it does, and whether it changes the level.
 </tbody></table></div></details>
 
 [Back to the contents](#contents)
+
+---
+
+## Video
+
+> Written from a test run of this build (Windows, Direct3D 9; the editor of main at 5ba9aab17e). The videos in the pictures are short test clips made by a test tool (a plain colour that changes, with a 440 Hz tone), so the pictures show the controls and the words, not a film. The test run is silent, so no sound was heard. Load &gt; Browse... opens a window of Windows' own and was not pressed (said below).
+
+<p>Video: makes one of the game's message films from a video of your own. You bring in a video, choose how it fits the game's small picture (128 wide, 96 high), cut its start and its end, set its sound, preview what the game will play, and save it under a message number. The film is written to <code>FMVs\message&lt;number&gt;.smk</code> in the game's folder, and the level is not touched.</p>
+
+#### Opening Video mode
+
+<p>For: making a message film.</p>
+<ol><li>In <b>Construction</b>, <b>Mode</b>, <b>Video</b>.</li></ol>
+
+<img src="images/vid-mode-menu.png" alt="Construction: the Mode menu open with Video lit, between Hierarchy and Sky Map" width="1008">
+
+The <b>Mode</b> menu with <b>Video</b> lit.
+
+<img src="images/vid-empty.png" alt="Video: a black screen with the words Drag and drop a video (.mp4, .mkv, .mov, ...) or use Load -> Browse, and Video on the status line" width="1008">
+
+Video, with no video yet.
+<ol><li value="1">The view is black, with the words <b>Drag and drop a video (.mp4, .mkv, .mov, ...) or use Load -&gt; Browse</b>.</li><li value="2">The status line says <b>Video</b>.</li></ol>
+
+#### The bar
+
+<p>The bar has two titles only, <b>Load</b> and <b>Mode</b>, and each holds one row: <b>Load</b> &gt; <b>Browse...</b> and <b>Mode</b> &gt; <b>Exit</b>. Everything else is a button on the screen under the video (below). A one-row title does not open a list: its row is the title.</p>
+
+<img src="images/vid-bar.png" alt="Video: the bar reads Load and Mode, with the black screen and its words under it" width="1008">
+
+The bar of Video. <b>Browse...</b> opens Windows' own Open dialog for one video, and it takes the same videos a drop does. That dialog is a window of Windows, not of the editor, and a test run cannot answer it, so it was not pressed here: this page brings the video in by dropping it.
+
+#### Bringing a video in
+
+<p>For: any video you have, one at a time.</p>
+<ol><li>Drag one video file onto the editor's window.</li></ol>
+
+<p>What is not taken is said on the status line, and nothing is read.</p>
+
+<img src="images/vid-refuse-level.png" alt="Video: still empty; the status line says Not taken: Genshd1.RIF is not a video the editor takes, and lists the types it takes" width="1008">
+
+A level file dropped. The status line: <b>Not taken: Genshd1.RIF is not a video the editor takes (.mp4, .m4v, .mov, .mkv, .webm, .avi, .wmv, .mpg, .mpeg, .vob, .ts, .m2ts, .3gp)</b>.
+
+<img src="images/vid-refuse-two.png" alt="Video: still empty; the status line says Not taken: one video at a time (2 files were dropped)" width="1008">
+
+Two files at once: <b>Not taken: one video at a time (2 files were dropped)</b>.
+
+<p>A video that takes a while to read shows a big <b>Loading N%</b> with a <b>Cancel</b> button under it. <b>Cancel</b> lets it go and the screen is empty again.</p>
+
+<img src="images/vid-loading.png" alt="Video: a big Loading 11% in the middle, a Cancel button at the foot, and Loading slow.mp4 on the status line" width="1008">
+
+Reading a 2 minute video: <b>Loading 11%</b>, <b>Cancel</b>, and the status line <b>Loading slow.mp4</b>. (The code also refuses a second drop while one is being read, with the words <b>Not taken: the video before it is still being read or made</b>: from its own test, not run for this page.)
+
+<img src="images/vid-loaded.png" alt="Video: the red picture of the clip in a white frame with black bars above and below, four lines of words at the top, and a row of eleven buttons at the foot" width="1008">
+
+A video read.
+<ol><li value="1">The words at the top, four lines: the file, its size, its length and whether it has sound (<b>clip.mp4: 320 x 180, 6 s, with sound</b>); how it fits (<b>fit: all of 320 x 180 into 128 x 72, black bars above and below</b>); the part used (<b>from 0 s to 6 s: 6 s, 90 frames</b>); the volume (<b>Volume: AvP's level</b>).</li><li value="2">The video's picture inside a white frame: the frame is what becomes the game's 128 x 96.</li><li value="3">The buttons at the foot: <b>Fit</b>, <b>Crop</b>, <b>Expand</b>, <b>Start-</b>, <b>Start+</b>, <b>End-</b>, <b>End+</b>, <b>Volume-</b>, <b>Volume+</b>, <b>Preview</b>, <b>Save</b>.</li></ol>
+
+#### Fit, Crop, Expand
+
+<p>For: choosing how the video's picture goes into the game's 128 x 96. A video that is not 4 to 3 opens on <b>Fit</b>.</p>
+<ol><li>Click <b>Crop</b>: the middle of the picture fills the frame, and the rest is cut off.</li></ol>
+
+<img src="images/vid-crop.png" alt="Video: crop; the red picture is wider than the white frame, and the frame holds its middle" width="1008">
+
+After <b>Crop</b>. The words: <b>crop: the middle 240 x 180 of 320 x 180 becomes 128 x 96</b>. The frame is drawn over the middle, and the picture goes on outside it to show what is lost.
+<ol><li>Click <b>Expand</b>: all of the picture is stretched to fill the frame.</li></ol>
+
+<img src="images/vid-expand.png" alt="Video: expand; the red picture fills the white frame" width="1008">
+
+After <b>Expand</b>: <b>expand: all of 320 x 180 stretched to 128 x 96</b>.
+<ol><li>Click <b>Fit</b>: all of the picture, in proportion, with black bars where it does not reach.</li></ol>
+
+<img src="images/vid-fit.png" alt="Video: fit; the red picture with black bars above and below inside the white frame" width="1008">
+
+After <b>Fit</b>: <b>fit: all of 320 x 180 into 128 x 72, black bars above and below</b>.
+
+<p>The same <b>Fit</b> for other shapes: a 4 to 3 video fills the frame; a tall one has bars at the sides.</p>
+
+<img src="images/vid-43.png" alt="Video: a 320 by 240 clip fills the white frame; the words say fit: all of 320 x 240 fills 128 x 96" width="1008">
+
+<b>a43.mp4: 320 x 240</b>: <b>fit: all of 320 x 240 fills 128 x 96</b>.
+
+<img src="images/vid-tall.png" alt="Video: a 180 by 320 clip as a narrow red band in the middle of the white frame, black bars at the sides" width="1008">
+
+<b>tall.mp4: 180 x 320</b>: <b>fit: all of 180 x 320 into 54 x 96, black bars at the sides</b>.
+
+<img src="images/vid-quiet.png" alt="Video: a clip with no sound; the first line says quiet.mp4: 320 x 180, 6 s, no sound" width="1008">
+
+A video with no sound says so: <b>quiet.mp4: 320 x 180, 6 s, no sound</b>. The volume line and buttons are still there.
+
+#### Cutting the start and the end
+
+<p>For: keeping only the part you want. Each click moves a cut by half a second.</p>
+<ol><li>Click <b>Start+</b> (twice): the start moves to 1 s.</li></ol>
+
+<img src="images/vid-cut-start.png" alt="Video: the third line of words reads from 1 s to 6 s: 5 s, 75 frames; the status line says Cut: from 1 s to 6 s: 5 s, 75 frames" width="1008">
+
+After two clicks on <b>Start+</b>: <b>from 1 s to 6 s: 5 s, 75 frames</b>. The status line says the same: <b>Cut: from 1 s to 6 s: 5 s, 75 frames</b>.
+<ol><li>Click <b>End-</b> (four times): the end moves back to 4 s.</li></ol>
+
+<img src="images/vid-cut.png" alt="Video: from 1 s to 4 s: 3 s, 45 frames" width="1008">
+
+<b>from 1 s to 4 s: 3 s, 45 frames</b>. <b>Start-</b> and <b>End+</b> move the cuts the other way (to 0.5 s and 4.5 s in the run); the game's films play at 15 frames a second, which is why 3 s is 45 frames.
+
+#### The volume
+
+<p>For: a film that is too quiet or too loud. The volume starts at <b>AvP's level</b>, and each click on <b>Volume+</b> or <b>Volume-</b> is 3 dB.</p>
+
+<img src="images/vid-volume-6.png" alt="Video: the fourth line reads Volume: AvP's level +6 dB; the status line says the same" width="1008">
+
+After two clicks on <b>Volume+</b>: <b>Volume: AvP's level +6 dB</b>.
+
+<img src="images/vid-volume-3.png" alt="Video: Volume: AvP's level +3 dB" width="1008">
+
+After one on <b>Volume-</b>: <b>Volume: AvP's level +3 dB</b>.
+
+#### Preview
+
+<p>For: seeing, before you save, what the game will play. The film is made as it would be saved, in a scratch place, and played by the game's own decoder.</p>
+<ol><li>Click <b>Preview</b>.</li></ol>
+
+<img src="images/vid-preview.png" alt="Video: the film playing in the middle of the screen; the Preview button now reads Stop; the status line says Previewing what the game will play: SMK2 128 x 96, 45 frames at 15 fps (3 s), 22050 Hz 8-bit mono" width="1008">
+
+Preview running. The film plays in the picture's place; <b>Preview</b> reads <b>Stop</b> while it plays. The status line: <b>Previewing what the game will play: SMK2 128 x 96, 45 frames at 15 fps (3 s), 22050 Hz 8-bit mono</b>. That line is the film the game would get: its size, its frames, its rate and its sound.
+
+#### Saving
+
+<p>For: making the film the game plays for a message.</p>
+<ol><li>Click <b>Save</b>. A form asks for the message number.</li></ol>
+
+<img src="images/vid-save-form.png" alt="Video: the Save video form: Message number (its film is FMVs\message<number>.smk), a list showing 2: free, and Ok and Cancel" width="1008">
+
+The <b>Save video</b> form: <b>Message number (its film is FMVs\message&lt;number&gt;.smk)</b>, a list of the numbers (<b>2: free</b>, the first free one, in this run) and <b>Ok</b>, <b>Cancel</b>. The film's number is the message's number: a message that plays film N plays this one.
+<ol><li>Choose a number from the list, then <b>Ok</b>.</li></ol>
+
+<img src="images/vid-saved.png" alt="Video: after Save; the status line says Saved FMVs\message417.smk, checked: 45 frames and 3 s of sound read back whole" width="1008">
+
+Saved. The status line: <b>Saved FMVs\message417.smk, checked: 45 frames and 3 s of sound read back whole: SMK2 128 x 96, 45 frames at 15 fps (3 s), 22050 Hz 8-bit mono</b>. The editor reads the film back before it says so.
+
+<p>A number that already has a film asks first, and never writes over it without a Yes.</p>
+
+<img src="images/vid-replace.png" alt="Video: a box reading FMVs\message417.smk is there already: replace it with this video? with Yes and No" width="1008">
+
+<b>FMVs\message417.smk is there already: replace it with this video?</b> (For a number a stock level plays, the question says so too: from the code's own test, not run for this page.)
+
+<img src="images/vid-kept.png" alt="Video: after No; the status line says Not saved: FMVs\message417.smk kept as it was" width="1008">
+
+After <b>No</b>: <b>Not saved: FMVs\message417.smk kept as it was</b>. A number the game does not play is refused:
+
+<img src="images/vid-bad-number.png" alt="Video: the status line says Not saved: 451: not a number the game plays (1 to 450)" width="1008">
+
+<b>Not saved: 451: not a number the game plays (1 to 450)</b>.
+
+#### Leaving Video mode
+
+<p>For: going back to the level.</p>
+<ol><li><b>Mode</b>, <b>Exit</b>. The video is let go and the hub is shown again. Video never touched the level, so nothing is asked about saving it.</li></ol>
+
+<img src="images/vid-exit.png" alt="Construction again: the level seen from outside, with the frame rate and polygon count at the top" width="1008">
+
+Construction again: the level, with the hub's lines at the top left.
+
+#### Every row and button once, by its words
+
+<p>Each from the run, in order. The words are the status line unless it says "second line" (the lines at the top of the video's picture).</p>
+
+<table>
+<tr><td><b>Mode &gt; Video</b> (from Construction)</td><td>Video</td></tr>
+<tr><td><b>Load &gt; Browse...</b></td><td>not pressed in the run (Windows' own dialog); its words are the same as a drop's</td></tr>
+<tr><td>a level file dropped</td><td>Not taken: Genshd1.RIF is not a video the editor takes (.mp4, .m4v, .mov, .mkv, .webm, .avi, .wmv, .mpg, .mpeg, .vob, .ts, .m2ts, .3gp)</td></tr>
+<tr><td>two files dropped</td><td>Not taken: one video at a time (2 files were dropped)</td></tr>
+<tr><td>a video being read</td><td>Loading slow.mp4 (the screen: Loading N%, Cancel)</td></tr>
+<tr><td><b>Cancel</b></td><td>the empty screen again</td></tr>
+<tr><td>a video read</td><td>clip.mp4: 320 x 180, 6 s, with sound</td></tr>
+<tr><td><b>Fit</b></td><td>fit: all of 320 x 180 into 128 x 72, black bars above and below</td></tr>
+<tr><td><b>Crop</b></td><td>crop: the middle 240 x 180 of 320 x 180 becomes 128 x 96</td></tr>
+<tr><td><b>Expand</b></td><td>expand: all of 320 x 180 stretched to 128 x 96</td></tr>
+<tr><td><b>Start+</b>, twice</td><td>Cut: from 1 s to 6 s: 5 s, 75 frames</td></tr>
+<tr><td><b>End-</b>, four times</td><td>Cut: from 1 s to 4 s: 3 s, 45 frames</td></tr>
+<tr><td><b>Start-</b>, then <b>End+</b></td><td>second line: from 0.5 s to 4 s, then from 0.5 s to 4.5 s</td></tr>
+<tr><td><b>Volume+</b>, twice</td><td>Volume: AvP's level +6 dB</td></tr>
+<tr><td><b>Volume-</b></td><td>Volume: AvP's level +3 dB</td></tr>
+<tr><td><b>Preview</b></td><td>Previewing what the game will play: SMK2 128 x 96, 45 frames at 15 fps (3 s), 22050 Hz 8-bit mono (the button reads <b>Stop</b>)</td></tr>
+<tr><td><b>Save</b>, a free number, <b>Ok</b></td><td>Saved FMVs\message417.smk, checked: 45 frames and 3 s of sound read back whole: SMK2 128 x 96, 45 frames at 15 fps (3 s), 22050 Hz 8-bit mono</td></tr>
+<tr><td><b>Save</b>, a number that is there, <b>No</b></td><td>Not saved: FMVs\message417.smk kept as it was</td></tr>
+<tr><td><b>Save</b>, 451</td><td>Not saved: 451: not a number the game plays (1 to 450)</td></tr>
+<tr><td><b>Mode &gt; Exit</b></td><td>back in Construction, the level shown again</td></tr>
+</table>
+
+#### What this page does not show
+
+<ul><li>Windows' own Open dialog (Load &gt; Browse...) and a real person's video: the test clips are plain colours. The same limits and the same words apply to a real video; this run read only the five test clips.</li><li>The sound: the run is silent by design, so only the words about it are shown.</li><li>The film in the game: Strategy's Message window lists and plays a saved film, and is Strategy Data's page.</li></ul>
 
 ---
 
