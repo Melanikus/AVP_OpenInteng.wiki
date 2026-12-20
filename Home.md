@@ -23,7 +23,8 @@ AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classi
 13. [Texture Map](#texture-map)
 14. [Track Editing](#track-editing)
 15. [Shape Mode](#shape-mode)
-16. [Differences from inteng](#differences-from-inteng)
+16. [Sky Map (AvPx)](#sky-map)
+17. [Differences from inteng](#differences-from-inteng)
 
 ---
 
@@ -3015,6 +3016,295 @@ Help: every row, what it does, and whether it changes the level.
 [Back to the contents](#contents)
 
 ---
+
+## Sky Map
+
+> Written from a test run of this build (main, Windows, a copy of Stranded, hidden), entered the way a map maker does: from the hub, **Mode > Sky Map**. Every picture is from that run. Each menu row is shown lit in its menu, then what it does. Everything here is what the editor shows; none of it was played in the game.
+
+<p>Sky Map: the level's own star system. Its star or two, its planets and moons, which planet the map stands on (the home) and where on it, the clock that runs the sky, and the level's own sun. You edit them on a picture of their orbits, and see the sky from the ground in a small screen inside the mode.</p>
+
+#### Opening Sky Map on a level with no star system
+
+<p>For: a level that has none yet. Stranded has no star system of its own, so Sky Map opens on a draft.</p>
+<ol><li>From the hub, the bar's <b>Mode</b> menu: <b>Sky Map</b>.</li></ol>
+
+<img src="images/sm-hub-menu.png" alt="The hub's Mode menu with Sky Map lit" width="800">
+
+The row, lit.
+
+<ol start="2"><li>Sky Map opens on the orbits, looking down on the middle of the system, where one star stands. The small screen at the bottom right is the view from the ground.</li></ol>
+
+<img src="images/sm-draft.png" alt="Sky Map on a draft: one star in the middle of the picture; the words top left say it is a draft" width="1008">
+
+The draft.
+<ol><li value="1">The words top left: <b>A DRAFT, NOT IN THE LEVEL YET: the game reads a system only with a planet for the map to stand on.</b> and <b>Right-click on the orbits: Add a planet (it goes round the star, or the binary, and is the home), Add a star, Edit, Remove.</b> <b>W: the level.</b></li><li value="2">The small screen: <b>FROM THE GROUND, hour 0.0</b>, <b>aimed at nothing yet</b>.</li></ol>
+
+#### Adding a planet: the home
+
+<p>For: the first planet. A star alone is a draft; the first planet makes it a system, and the map stands on it.</p>
+<ol><li>Right-click the star. The pop-up has <b>Add a star</b>, <b>Add a planet</b>, <b>Add a moon</b>, <b>Edit STAR 1</b>, <b>Remove STAR 1</b>, <b>Set home</b>, <b>Add a shape...</b> and <b>Edit a ship...</b>. Rows that do nothing here are dim (no planet is picked, so no moon; no home to set on a star). Pick <b>Add a planet</b>.</li></ol>
+
+<img src="images/sm-star-popup.png" alt="The pop-up on the star with Add a planet lit" width="800">
+
+The row, lit.
+
+<ol start="2"><li>The planet goes round the star, and the map stands on it.</li></ol>
+
+<img src="images/sm-planet-added.png" alt="Sky Map with the first planet on its orbit, its label HOME: PLANET 2" width="1008">
+
+The first planet.
+<ol><li value="1">The status line: <b>Sky Map: PLANET 2 added round STAR 1, 149598 thousand km out; the map stands on it (home); save with Mode &gt; Exit, Yes</b>.</li><li value="2">The planet is labelled <b>HOME: PLANET 2</b>.</li></ol>
+
+#### Adding another planet, and moving it
+
+<p>For: a second planet. Right-click anywhere on the orbits.</p>
+<ol><li>Right-click the first planet to pick it: <b>Sky Map: PLANET 2 selected: the camera goes round it (a single click turns the ground view to a body)</b>. Its pop-up has <b>Remove PLANET 2</b> dim: the map stands on it, so it cannot go.</li></ol>
+
+<img src="images/sm-home-popup.png" alt="The pop-up on the home planet with Remove PLANET 2 dim" width="800">
+
+The pop-up on the home.
+
+<ol start="2"><li>Right-click again, <b>Add a planet</b>: a second planet, farther out.</li></ol>
+
+<img src="images/sm-planet2-added.png" alt="Sky Map with two planets on two orbits" width="1008">
+
+The second planet.
+<ol><li value="1">The status line: <b>Sky Map: PLANET 3 added round STAR 1, 239357 thousand km out; save with Mode &gt; Exit, Yes</b>. It is not the home.</li></ol>
+
+<ol start="3"><li>Drag a planet (not the home) along its orbit with the left button. The status line says where it is on the orbit.</li></ol>
+
+<img src="images/sm-drag.png" alt="After the drag: the second planet at another place on its orbit, its grips shown" width="1008">
+
+The planet dragged.
+<ol><li value="1">The status line: <b>Sky Map: body dragged: mean anomaly 282.84</b>.</li><li value="2">The grips of the picked planet: periapsis and apoapsis (amber), the nodes AN and DN and the tilt (cyan), as the words top left say. <kbd>Esc</kbd> gives a drag up.</li></ol>
+
+#### Changing a planet's size and orbit
+
+<p>For: a planet's numbers.</p>
+<ol><li>Right-click the planet, <b>Edit PLANET 3</b>. Its settings open: type, width, periapsis and apoapsis (the closest and farthest, in thousands of km), inclination, node, periapsis angle, axis tilt, air, the air's tint, wind, picture, tidal lock, magnetic field and cloud strength.</li></ol>
+
+<img src="images/sm-edit-open.png" alt="The planet's settings window with its fields" width="1008">
+
+The settings window.
+
+<ol start="2"><li>Click a number, clear it, type the new one: width 20000, periapsis 100000, apoapsis 200000, inclination 20.</li></ol>
+
+<img src="images/sm-edit-typed.png" alt="The settings window with the four new numbers typed" width="1008">
+
+The numbers typed.
+
+<ol start="3"><li>Click <b>Ok</b>. The orbit on the picture changes at once.</li></ol>
+
+<img src="images/sm-edit-ok.png" alt="The second planet's orbit is now smaller and leans" width="1008">
+
+The orbit changed.
+<ol><li value="1">The status line: <b>Sky Map: PLANET 3: width 12742 to 20000 km; periapsis 239357 to 100000 thousand km; and 2 more; save with Mode &gt; Exit, Yes</b>.</li></ol>
+
+#### The view from the ground, the small screen
+
+<p>For: what the sky looks like from the planet the map stands on.</p>
+<ol><li>Click a body on the orbits: the small screen looks at it from where the map stands, and follows it.</li></ol>
+
+<img src="images/sm-ground-click.png" alt="The small screen: a blue sky with a sun, and the words PLANET 3, bearing and height" width="1008">
+
+A click on a planet.
+<ol><li value="1">The status line: <b>PLANET 3: the ground view, from where the map stands, looks at it and follows it</b>.</li><li value="2">The small screen's words: the body, its <b>bearing</b> and <b>height</b>.</li></ol>
+
+<ol start="2"><li><kbd>F6</kbd> aims it at the next body above the horizon.</li></ol>
+
+<img src="images/sm-ground-f6.png" alt="The small screen aimed at the next body" width="1008">
+
+<kbd>F6</kbd>.
+<ol><li value="1">The status line: <b>The ground inset: aimed at the next body above the horizon, and following it</b>.</li></ol>
+
+<ol start="3"><li><kbd>Shift</kbd>+<kbd>F6</kbd> hides the small screen, and shows it again.</li></ol>
+
+<img src="images/sm-ground-hidden.png" alt="Sky Map with no small screen" width="1008">
+
+The small screen hidden.
+<ol><li value="1">The status line: <b>The ground inset: hidden (Shift+F6 shows it again)</b>; the next press says <b>The ground inset: shown</b>.</li></ol>
+
+#### A moon
+
+<p>For: a moon goes round a planet. Pick the planet first.</p>
+<ol><li>Right-click the planet, <b>Add a moon</b>.</li></ol>
+
+<img src="images/sm-moon.png" alt="A small moon orbit round the second planet" width="1008">
+
+The moon.
+<ol><li value="1">The status line: <b>Sky Map: MOON 4 added round PLANET 3, 384 thousand km out; save with Mode &gt; Exit, Yes</b>.</li><li value="2">With no planet picked, <b>Add a moon</b> says <b>Sky Map: a moon goes round a planet: select a planet first (click it)</b>.</li></ol>
+
+#### Saving, and what the level then holds
+
+<p>For: the star system is kept in the level when you leave Sky Map. Nothing is written before.</p>
+<ol><li><b>Mode &gt; Exit</b>. A level with changes asks.</li></ol>
+
+<img src="images/sm-save-ask.png" alt="The window Save changes? with Yes, No and Cancel" width="1008">
+
+Save changes?
+<ol><li value="1">The window's words: <b>The level has changes not saved. Yes saves them now. No leaves Sky Map without saving: the changes stay in the editor, and closing it asks again. Cancel stays in Sky Map.</b></li></ol>
+
+<ol start="2"><li>Click <b>Yes</b>. The status line says <b>Saved a copy: Stranded-edited.rif; Camera position saved</b>, and the editor is back on the hub. Open Sky Map again: the same planets and the moon are there.</li></ol>
+
+<img src="images/sm-reopened.png" alt="Sky Map opened again: the two planets and the moon as they were left" width="1008">
+
+Sky Map again, after the save.
+<ol><li value="1">The level now holds the star system in its AvPx data (the star system record, <code>AVPXSYST</code>): its stars, planets and moons with their orbits, the home and where on it the map stands, and the clock's start. This run shows that it was written (the same system on the next open); the record's name is from the editor's code.</li><li value="2">From the user guide, not tried here: Steam's AvP and an older AvPx play such a level with its own sky.</li></ol>
+
+#### The level's own sun: Sky > Sun, air and day (AvPx)...
+
+<p>For: the level's own sun, its air and its day.</p>
+<ol><li>The bar's <b>Sky</b> menu: <b>Sun, air and day (AvPx)...</b>.</li></ol>
+
+<img src="images/sm-sky-menu.png" alt="The Sky menu with Sun, air and day lit" width="800">
+
+The Sky menu.
+
+<ol start="2"><li>The window has three tabs, <b>STAR</b>, <b>AIR</b> and <b>DAY</b>. On <b>STAR</b> the star's kind is a drop-down: <b>NO SUN</b>, <b>O, THE HOTTEST, BLUE</b> down to <b>A WHITE DWARF</b>, <b>PULSAR</b> and <b>BLACK HOLE</b>, and more below.</li></ol>
+
+<img src="images/sm-sun-dropdown.png" alt="The Sun, air and day window with the star list open" width="1008">
+
+The star list.
+
+<ol start="3"><li>Pick one (here <b>A, WHITE</b>). Its choices appear: the strength of its light, the share of its light left, and whether the sun's label shows on the screen. A preset at the top fills every choice from a look known to be good.</li></ol>
+
+<img src="images/sm-sun-star.png" alt="The STAR tab with A, WHITE chosen and its rows shown" width="1008">
+
+The STAR tab.
+
+<ol start="4"><li><b>AIR</b>: the air or lattice, its thickness, a white overcast, and the banks of cloud. <b>DAY</b>: how the sun moves, the orbit, the seconds a day lasts, the hour it starts at and the latitude.</li></ol>
+
+<img src="images/sm-sun-air.png" alt="The AIR tab" width="1008">
+
+The AIR tab.
+
+<img src="images/sm-sun-day.png" alt="The DAY tab" width="1008">
+
+The DAY tab.
+
+<ol start="5"><li>Click <b>OK</b>.</li></ol>
+
+<img src="images/sm-sun-ok.png" alt="Sky Map after OK, the status line saying the sun was written" width="1008">
+
+After <b>OK</b>.
+<ol><li value="1">The status line: <b>Sun, air and day (AvPx): the sun written: A, WHITE</b>.</li><li value="2">With <b>NO SUN</b> picked, the AIR and DAY tabs are empty: their rows show only once a sun is picked.</li></ol>
+
+#### Seeing the level itself: W, and the three Lighting looks
+
+<p>For: how the level looks under the system's sun. <kbd>W</kbd> swaps the orbits for the level, and back.</p>
+<ol><li><b>Sky &gt; Lighting: as before (level unlit)</b>, then <kbd>W</kbd>: the level, unlit.</li></ol>
+
+<img src="images/sm-level-unlit.png" alt="Stranded seen from above, with its pictures but no lighting" width="1008">
+
+Unlit.
+<ol><li value="1">The words top left: <b>THE LEVEL, unlit. W: back to the orbits.</b></li></ol>
+
+<ol start="2"><li><b>Sky &gt; Lighting: AvPx, all lit</b>, then <kbd>W</kbd>: the level as the game lights it.</li></ol>
+
+<img src="images/sm-level-alllit.png" alt="Stranded, dark, lit by its own lights" width="1008">
+
+All lit.
+<ol><li value="1">The words top left: <b>THE LEVEL, as the game lights it.  W: back to the orbits.</b></li></ol>
+
+<ol start="3"><li><b>Sky &gt; Lighting: AvPx, marks unlit</b>, then <kbd>W</kbd>.</li></ol>
+
+<img src="images/sm-level-marksunlit.png" alt="Stranded under the marks unlit look: the same picture as all lit on this level" width="1008">
+
+Marks unlit.
+<ol><li value="1">On Stranded this picture and the one before it are the same (0.00% of the pixels differ): the level has no marked blocks to draw differently. The status words say what each row does: <b>Lighting: AvPx, all lit: lit as AvPx lights it, its sun and shadows too, the marks over the lit blocks</b>; <b>Lighting: AvPx, marks unlit: lit as AvPx lights it, every marked block drawn as before</b>.</li></ol>
+
+#### The home, and the clock
+
+<p>For: where the map stands, and the time the system starts at.</p>
+<ol><li>Pick a planet, <b>Sky &gt; Set home here</b>: the map moves to it.</li></ol>
+
+<img src="images/sm-sethome.png" alt="The second planet is now the home; the small screen is black, aimed at nothing" width="1008">
+
+Home moved.
+<ol><li value="1">The status line: <b>Sky Map: home set: PLANET 3, latitude 0, longitude 0 (it was PLANET 2, 0, 0); save with Mode &gt; Exit, Yes; the ground view looks from there, at its sun</b>.</li><li value="2">The small screen reads <b>aimed at nothing yet</b>: at hour 0.0 the sun is under that planet's horizon, so there is nothing to look at.</li></ol>
+
+<ol start="2"><li><b>Sky &gt; Where on home...</b> asks the latitude (-90 south pole to 90 north pole) and the longitude (0 to 359.99).</li></ol>
+
+
+<img src="images/sm-where-ok.png" alt="The home with its ring tilted after latitude 45" width="1008">
+
+Latitude 45.
+<ol><li value="1">The status line: <b>Sky Map: home set: PLANET 3, latitude 45, longitude 0 (it was PLANET 3, 0, 0); save with Mode &gt; Exit, Yes</b>.</li></ol>
+
+<ol start="3"><li><b>Sky &gt; Pace of the system...</b> asks how many times real time the system runs.</li></ol>
+
+<ol><li value="1">After 60 and <b>Ok</b>: <b>Sky Map: the system's pace is 60 times real time (it was real time, 1 second a second); save with Mode &gt; Exit, Yes</b>.</li></ol>
+
+<ol start="4"><li><kbd>P</kbd> plays the clock forward, again for faster; <kbd>O</kbd> stops a clock that plays forward; <kbd>Home</kbd> goes back to the start. <b>Sky &gt; Start the level's clock here</b> makes the hour on show the level's start: <b>Sky Map: the level's clock starts at system hour 0.00 (it started at 0.00); Home goes there; save with Mode &gt; Exit, Yes</b>.</li></ol>
+
+<img src="images/sm-clock-play.png" alt="The clock playing: the words top left say playing forward" width="1008">
+
+<kbd>P</kbd>.
+<ol><li value="1">The words top left: <b>System hour 0.00, playing forward at 1 second a second (real time).</b> The status line: <b>Sky Map: P: playing forward at 1 second a second (real time) (P again faster, O stops)</b>.</li></ol>
+
+#### Two stars, taking a body away, and taking a change back
+
+<p>For: a binary, removing, and undo.</p>
+<ol><li>Right-click the star, <b>Add a star</b>: a second star, and the two go round the middle together.</li></ol>
+
+<img src="images/sm-binary.png" alt="Two stars close together in the middle; the small screen shows two suns" width="1008">
+
+A binary.
+<ol><li value="1">The status line: <b>Sky Map: STAR 3 added: STAR 1 and STAR 3 are a binary, 13914 thousand km apart, round the middle, their orbits leaned 45 degrees; save with Mode &gt; Exit, Yes</b>.</li><li value="2">A third star is refused: <b>Sky Map: a system holds one star or a binary pair, no more</b>.</li></ol>
+
+<ol start="2"><li>Right-click a planet that has a moon, <b>Remove PLANET 3</b>: its moons go with it, and it asks first.</li></ol>
+
+<img src="images/sm-remove-ask.png" alt="The question: Remove PLANET 3? Its moons go with it: MOON 4. Yes, No" width="1008">
+
+The question.
+<ol><li value="1">After <b>Yes</b>: <b>Sky Map: PLANET 3 and its 1 moon removed, PLANET 2 selected; save with Mode &gt; Exit, Yes</b>.</li><li value="2">The home cannot be removed: <b>Sky Map: the map stands on PLANET 3: set home on another planet or moon first (Sky &gt; Set home here)</b>.</li></ol>
+
+<img src="images/sm-remove-home.png" alt="The pop-up on the home planet with Remove dim" width="800">
+
+The home's pop-up.
+
+<ol start="3"><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> takes the last change back.</li></ol>
+
+<img src="images/sm-ctrlz.png" alt="The moon is gone again after Ctrl+Z" width="1008">
+
+<kbd>Ctrl</kbd>+<kbd>Z</kbd>.
+<ol><li value="1">The status line: <b>Sky Map: the last change taken back; save with Mode &gt; Exit, Yes</b>.</li></ol>
+
+#### Moving the home planet, and where the map stands on it
+
+<p>For: the home planet has three things to drag, so a mapmaker can move its place or its tilt without leaving the planet. Zoom out with <kbd>Z</kbd> until the planet is small, in with <kbd>A</kbd>.</p>
+<ol><li>The home planet, with the map standing on it.</li></ol>
+
+<img src="images/sm-home-before.png" alt="The home planet's ball with its rings and grips, before any drag" width="1008">
+
+The home planet.
+
+<ol start="2"><li>Drag the planet itself (its small square): it goes along its orbit, as any planet does.</li></ol>
+
+<img src="images/sm-home-orbit.png" alt="The home planet at another place on its orbit; the small screen's sun is lower" width="1008">
+
+Along the orbit.
+<ol><li value="1">The status line: <b>Sky Map: body dragged: mean anomaly 110.2</b>.</li></ol>
+
+<ol start="3"><li>Drag the pink ring below the ball: the map's place on the planet moves north and south.</li></ol>
+
+<img src="images/sm-home-ring.png" alt="The ring dragged; the small screen shows the sun lower with another bearing" width="1008">
+
+The place on the planet.
+<ol><li value="1">The status line: <b>Sky Map: meridian dragged: latitude only: latitude 60.91, longitude 0, local time 16:33</b>.</li></ol>
+
+<ol start="4"><li>Drag the grip above the ball: the planet's axis tilts.</li></ol>
+
+<img src="images/sm-home-axis.png" alt="The axis tilted; the small screen shows a sunset sky" width="1008">
+
+The axis.
+<ol><li value="1">The status line: <b>Sky Map: axis dragged: axis tilt 5.97</b>.</li></ol>
+
+#### The rest of the rows, by their status words
+
+<p>The run took every other row of the Sky menu and of the pop-up. Their pictures show little beyond what is above, so for these the editor's own words are given: the status line each row leaves.</p>
+
+<details><summary><span>Every other row and what it said (21)</span></summary><table><tr><th>Row</th><th>The status line it left</th></tr><tr><td>Sky &gt; Show the orbits</td><td>Sky Map: the orbits (W: the level)</td></tr><tr><td>Sky &gt; Set home here</td><td>Sky Map: home set: PLANET 3, latitude 0, longitude 0 (it was PLANET 2, 0, 0); save with Mode &gt; Exit, Yes; the ground view looks from there, at its sun</td></tr><tr><td>Sky &gt; Where on home... (Ok at latitude 45)</td><td>Sky Map: home set: PLANET 3, latitude 45, longitude 0 (it was PLANET 3, 0, 0); save with Mode &gt; Exit, Yes</td></tr><tr><td>Sky &gt; Start the level's clock here</td><td>Sky Map: the level's clock starts at system hour 0.00 (it started at 0.00); Home goes there; save with Mode &gt; Exit, Yes</td></tr><tr><td>Sky &gt; Pace of the system... (Ok at 60)</td><td>Sky Map: the system's pace is 60 times real time (it was real time, 1 second a second); save with Mode &gt; Exit, Yes</td></tr><tr><td>Sky &gt; Lighting: as before (level unlit)</td><td>Lighting: as before (unlit), Strategy Data &gt; Normal is drawn as before; the ground view stays lit</td></tr><tr><td>Sky &gt; Lighting: AvPx, all lit</td><td>Lighting: AvPx, all lit: lit as AvPx lights it, its sun and shadows too, the marks over the lit blocks</td></tr><tr><td>Sky &gt; Lighting: AvPx, marks unlit</td><td>Lighting: AvPx, marks unlit: lit as AvPx lights it, every marked block drawn as before</td></tr><tr><td>Pop-up &gt; Remove, the home planet</td><td>Sky Map: the map stands on PLANET 3: set home on another planet or moon first (Sky &gt; Set home here)</td></tr><tr><td>Pop-up &gt; Add a moon, with a planet picked</td><td>Sky Map: MOON 4 added round PLANET 3, 384 thousand km out; save with Mode &gt; Exit, Yes</td></tr><tr><td>Ctrl+Z</td><td>Sky Map: the last change taken back; save with Mode &gt; Exit, Yes</td></tr><tr><td>Pop-up &gt; Remove, a planet with a moon: Yes</td><td>Sky Map: PLANET 3 and its 1 moon removed, PLANET 2 selected; save with Mode &gt; Exit, Yes</td></tr><tr><td>Pop-up &gt; Add a star</td><td>Sky Map: STAR 3 added: STAR 1 and STAR 3 are a binary, 13914 thousand km apart, round the middle, their orbits leaned 45 degrees; save with Mode &gt; Exit, Yes</td></tr><tr><td>Pop-up &gt; Set home, on a star</td><td>Sky Map: the home isn't set: the game would refuse it: the map stands on a star</td></tr><tr><td>Pop-up &gt; Add a shape..., on a star (the shape folders held no shape file)</td><td>Sky Map: no shape file in the shape folders (the game's shape_rifs)</td></tr><tr><td>Pop-up &gt; Edit a ship..., none in the level</td><td>Sky Map: no ship in this level's sky yet: select a body, then Add a shape</td></tr><tr><td>P</td><td>Sky Map: P: playing forward at 1 second a second (real time) (P again faster, O stops)</td></tr><tr><td>P again</td><td>Sky Map: P again: playing forward at 1 minute a second (P again faster, O stops)</td></tr><tr><td>O</td><td>Sky Map: stopped, after 0.1 system hours (P plays, O plays back)</td></tr><tr><td>Home</td><td>Sky Map: the clock is back at the system's start, held (P plays it)</td></tr><tr><td>Pop-up &gt; Remove, a star</td><td>Sky Map: STAR 3 removed, PLANET 2 selected; save with Mode &gt; Exit, Yes</td></tr></table></details>
 
 ## Differences from inteng
 
