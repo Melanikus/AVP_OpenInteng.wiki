@@ -186,10 +186,6 @@ Non-Planar Quads). <b>Options</b>: Select by polygons, Prefer .BMP, Use Polygon 
 
 ① the picture counter ② right-click cancels ③ AutoLink's pictures, live: each colour is one room it can see ④ AutoLink: running. **Wait until the pictures stop.**
 
-![AutoLink > Environment chosen from the menu, then running: the pictures change in the corner and the counter climbs, then it stops](images/ml-autolink-environment.gif)
-
-AutoLink > Environment, chosen and running: the pictures change in the corner and the counter climbs. When they stop, the level is linked.
-
 ### A new module on an already linked map
 
 Pick the new module, **AutoLink > Module**, then **AutoLink > Add Reverse Links > Module**. The first links the new room to every room it can see; the second links those rooms back to it.
