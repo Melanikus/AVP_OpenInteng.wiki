@@ -672,6 +672,84 @@ with RAD's Video Tools. Video screen objects are an object type in Object Placem
 
 <p>Placing and editing objects: weapons and pickups, switches, NPCs, generators, sounds, particles, the player's start, placed models.</p>
 
+#### The basics: pick an object, move it, turn it
+
+> This part is written from test runs of this build (Windows, Direct3D 9) on the object <code>minigun0</code> in Stranded.
+> Each menu row is shown lit in its menu, then what it does. The recipes after it are from the manual; they get the same pictures as their test runs are made.
+
+<ol><li><b>Mode, Object Placement</b>, and fly to the object (here the minigun in Stranded).</li></ol>
+
+<img src="images/op-before-pick.png" alt="Object Placement: the minigun on the floor, before the click" width="1008">
+
+Before the click: nothing is selected.
+
+<ol start="2"><li>Click the object. It is drawn red, the gizmo appears on it, and the panels name it.</li></ol>
+
+<img src="images/op-picked.png" alt="Object Placement: the minigun after a click on it, drawn red, with the gizmo on it and its settings in the right panel" width="1008">
+
+After a click on <code>minigun0</code>.
+<ol><li value="1">The selected object is drawn red, with the gizmo on it: three arrows, three rings and a square at the centre.</li><li value="2">The left panel: its name, its scale and the module it is in.</li><li value="3">The right panel: what it is (a placed object, a weapon) and its settings.</li><li value="4">The status line says an object was picked, and how far away it is.</li></ol>
+
+<ol start="3"><li>Drag an <b>arrow</b> to move it along that axis. Drag a <b>ring</b> to turn it about that axis, in steps of 15 degrees. Let go to keep the change; <kbd>Esc</kbd> while dragging puts it back.</li></ol>
+
+<img src="images/op-gizmo.gif" alt="Object Placement: the minigun lifted 30 cm by the up arrow, slid 30 cm to the side, turned 30 degrees on two rings, then turned and moved back" width="1008">
+
+The minigun lifted 30 cm with the up arrow, slid 30 cm to the side, turned 30 degrees on two rings, then put back. The status line says each move and turn as it is made.
+
+<p><kbd>Ctrl</kbd>+<kbd>Z</kbd> takes the last move or turn back. Drag the square at the gizmo's centre and the object follows the surface under the pointer; let go to put it down there.</p>
+
+#### Finding, editing and deleting an object
+
+<ol><li><b>Object, Find</b>: every object of the level, by name.</li></ol>
+
+<img src="images/op-find-menu.png" alt="The Object menu with Find lit" width="1008">
+
+<img src="images/op-find.png" alt="Select Object: the level's objects listed by name" width="1008">
+
+The <b>Select Object</b> list: pick a name to select that object. <kbd>Esc</kbd> closes the list.
+
+<ol start="2"><li><b>Object, Edit</b>: the selected object's settings.</li></ol>
+
+<img src="images/op-edit-menu.png" alt="The Object menu with Edit lit" width="1008">
+
+<img src="images/op-edit.png" alt="The settings window of the minigun: its type, and its explosion setting" width="1008">
+
+The settings of a weapon: what kind of object it is, which weapon, and its explosion setting. Other kinds of object show their own settings here. <b>OK</b> keeps the changes, <b>Cancel</b> drops them.
+
+<ol start="3"><li><b>Object, Replace shape</b>: gives the selected object another shape.</li></ol>
+
+<img src="images/op-replace-menu.png" alt="The Object menu with Replace shape lit" width="1008">
+
+<img src="images/op-replace.png" alt="The Shape Chooser showing the minigun's shape, with its polygon and point counts" width="1008">
+
+The Shape Chooser on the object's shape. <kbd>S</kbd> lists every shape the level holds, <kbd>Return</kbd> leaves with the shape shown, <kbd>Esc</kbd> leaves without changing anything.
+
+<ol start="4"><li><b>Object, Delete</b>: takes the selected object out of the level.</li></ol>
+
+<img src="images/op-delete-menu.png" alt="The Object menu with Delete lit" width="1008">
+
+<img src="images/op-delete.png" alt="The same floor with the minigun gone, and Object deleted in the status line" width="1008">
+
+The minigun is gone, and the status line says <b>Object deleted</b>.
+
+#### Seeing the level better while you place
+
+<ol><li><b>Misc, Show Polygon Counts</b>: paints each module by how many polygons it has.</li></ol>
+
+<img src="images/op-polys-menu.png" alt="The Misc menu with Show Polygon Counts lit" width="1008">
+
+<img src="images/op-polys.png" alt="The level painted green: every module here is under 1,200 polygons" width="1008">
+
+Green is under 1,200 polygons, blue 1,200 and up, orange 1,500 and up, red 2,000 and up; white means no count. The status line gives the number of modules of each colour. Pick the row again to turn it off.
+
+<ol start="2"><li><b>Misc, Toggle Split Screen</b>: the selected object from three more sides.</li></ol>
+
+<img src="images/op-split-menu.png" alt="The Misc menu with Toggle Split Screen lit" width="1008">
+
+<img src="images/op-split.png" alt="Four views: three looking at the minigun from 5 metres along each axis, and the main view at the bottom right" width="1008">
+
+Three more views of the level, each 5 m from the selected object, back along one axis. The main view is the bottom right one. Pick the row again to go back to one view.
+
 #### Placing a generator
 
 <p>For: a place where aliens, marines or civilians keep coming from.</p>
