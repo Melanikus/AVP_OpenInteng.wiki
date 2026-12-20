@@ -1306,7 +1306,7 @@ Shift+T.
 ## Shape Mode
 
 > Written from test runs of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary; the gizmo animation is from a test run on Linux (OpenGL). Still missing: a picture of each menu with its row lit.
+> Each menu row is shown lit in its menu, then what it does. The gizmo animation is from a test run on Linux (OpenGL).
 
 <p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
 the break as the game does, and put the new pieces into the level.</p>
@@ -1342,11 +1342,49 @@ The right-click menu, with the pointer on <b>Shape Mode</b>.
 Shape Mode on <code>bunky0</code>.
 <ol><li value="1">The object alone, without the level around it.</li><li value="2">The status line: its polygons, its strategy, and the pieces it already has (52).</li></ol>
 
+#### Looking at the shape and the pieces it has
+
+<p>For: seeing what the object already breaks into, before you change anything. None of these rows changes the level.</p>
+
+<p><b>Shape, Reset the view</b> puts the camera back to the starting view of the shape.</p>
+
+<img src="images/shapemode-menu-reset.png" alt="Shape Mode: the Reset the view row lit in its menu" width="640">
+
+<p><b>Shape, Show the pieces in place</b> switches between the whole shape and the pieces it already has, each at its own place. On
+this object the 52 pieces sit exactly where the shape is, so the picture does not change; the status line says they are shown.</p>
+
+<img src="images/shapemode-menu-inplace.png" alt="Shape Mode: the Show the pieces in place row lit in its menu" width="640">
+
+<p><b>Shape, Textures</b> swaps the textures for flat tints, so each piece can be told apart. The same row brings the textures back.</p>
+
+<img src="images/shapemode-menu-textures.png" alt="Shape Mode: the Textures row lit in its menu" width="640">
+
+<img src="images/shapemode-tints.png" alt="Shape Mode: textures off, each piece in its own flat tint" width="1008">
+
+Textures off: each piece in its own tint.
+
+<p><b>Shape, Pieces...</b> opens the list of the shape's own pieces: how many, at how many places, and how many differ. Pick one in
+the list to light it on the shape.</p>
+
+<img src="images/shapemode-menu-pieces.png" alt="Shape Mode: the Pieces... row lit in its menu" width="640">
+
+<img src="images/shapemode-pieces-window.png" alt="Shape Mode: the window of the shape's own pieces" width="1008">
+
+The shape's own pieces: 52 pieces, 52 places, one at each.
+
+<p><b>Shape, Display overlapping shapes</b> draws pieces that share one place side by side instead of on top of each other. Nothing
+moves on this object, because each of its pieces has a place of its own.</p>
+
+<img src="images/shapemode-menu-overlap.png" alt="Shape Mode: the Display overlapping shapes row lit in its menu" width="640">
+
 #### Cutting the shape into pieces
 
 <p>For: new pieces for a shape, cut with straight planes (auto-frag).</p>
-<ol><li><b>Shape, Slice the shape...</b></li>
-<li>Change the number of <b>Pieces</b> (highlighted in the picture). It is 8 by default; for a larger shape like this one, the example raises it to 50.</li>
+<ol><li><b>Shape, Slice the shape...</b></li></ol>
+
+<img src="images/shapemode-menu-slice.png" alt="Shape Mode: the Slice the shape... row lit in its menu" width="640">
+
+<ol start="2"><li>Change the number of <b>Pieces</b> (highlighted in the picture). It is 8 by default; for a larger shape like this one, the example raises it to 50.</li>
 <li>Tick <b>Close an open shape's cuts too</b> (see why below).</li>
 <li>Press <b>Slice</b>. The window says what the slice made and gives its warnings. Then <b>Close</b>.</li></ol>
 
@@ -1370,10 +1408,9 @@ left open and why.</p>
 
 #### Seeing the new pieces
 
-<ul><li><b>Shape, Show the new pieces</b>: the new pieces, pulled apart a little so you can see them. The same item again goes back to
-the whole shape.</li>
-<li><b>Shape, Show the pieces in place</b> does the same for the pieces the shape already has; <b>Shape, Textures</b> swaps
-the textures for flat tints, so each piece can be told apart.</li></ul>
+<p><b>Shape, Show the new pieces</b> pulls the new pieces apart a little so you can see them. The same row again goes back to the whole shape.</p>
+
+<img src="images/shapemode-menu-shownew.png" alt="Shape Mode: the Show the new pieces row lit in its menu" width="640">
 
 <img src="images/shapemode-pieces.png" alt="Shape Mode: the 50 new pieces, pulled apart a little" width="1008">
 
@@ -1381,11 +1418,13 @@ The new pieces, pulled apart a little.
 
 #### Moving and turning a piece (the gizmo)
 
-<ol><li><b>Shape, Edit the pieces (gizmo)</b>.</li>
-<li>Click a piece to pick it. The gizmo appears on it.</li>
+<ol><li><b>Shape, Edit the pieces (gizmo)</b>.</li></ol>
+
+<img src="images/shapemode-menu-gizmo.png" alt="Shape Mode: the Edit the pieces (gizmo) row lit in its menu" width="640">
+
+<ol start="2"><li>Click a piece to pick it. The gizmo appears on it.</li>
 <li>Drag an arrow to move the piece, or a ring to turn it. Hold <kbd>Shift</kbd> while dragging to snap the turn to 15 degrees;
-<kbd>Esc</kbd> gives up a drag.</li>
-<li><kbd>Delete</kbd> deletes the picked piece.</li></ol>
+<kbd>Esc</kbd> gives up a drag.</li></ol>
 <p>Nothing is written before Apply. If you leave Shape Mode with new pieces not applied, it asks first: Apply, Leave out (they are
 thrown away) or Go back.</p>
 
@@ -1398,10 +1437,21 @@ place, measured from the object's centre; the rings turn the piece itself. When 
 place, turned as you left it, then pushes it outward and a little up, spins it, and gravity does the rest. A piece with no place set
 starts at a random spot inside the object.</p>
 
+<p><b>Shape, Delete the picked piece</b> takes the picked piece out of the new pieces; the <kbd>Delete</kbd> key does the same.</p>
+
+<img src="images/shapemode-menu-delete.png" alt="Shape Mode: the Delete the picked piece row lit in its menu" width="640">
+
+<img src="images/shapemode-deleted.png" alt="Shape Mode: the shape with a hole where the deleted piece was" width="1008">
+
+The piece is gone: 49 pieces left. Leaving Shape Mode without applying brings it back.
+
 #### Playing the break
 
-<ol><li><kbd>P</kbd>, or <b>Shape, Play the break (P)</b>.</li>
-<li>The object breaks the way the game breaks it, in its room, with its explosion and the game's own physics. If you have sliced the
+<ol><li><kbd>P</kbd>, or <b>Shape, Play the break (P)</b>.</li></ol>
+
+<img src="images/shapemode-menu-play.png" alt="Shape Mode: the Play the break (P) row lit in its menu" width="640">
+
+<ol start="2"><li>The object breaks the way the game breaks it, in its room, with its explosion and the game's own physics. If you have sliced the
 shape, the new pieces play as a trial.</li>
 <li>Afterwards everything is as it was. A window says what the game would also do in the level; click <b>OK</b>.</li></ol>
 
@@ -1411,20 +1461,54 @@ The break, played: the shape with the cut lines of its 50 pieces, cuts closed, t
 
 #### Putting the new pieces into the level
 
-<ol><li><b>Shape, Apply the new pieces...</b> It asks first.</li>
-<li><b>Apply</b>. The new pieces replace the pieces the shape had (here 52), for every object that uses that shape.</li>
-<li><b>Shape, Put the applied pieces back</b> undoes it, as long as nothing else has changed since.</li>
-<li><b>Mode, Exit</b> leaves Shape Mode. Then save the level (see <a href="#saving">Saving</a>).</li></ol>
-<p>An outside shape is one whose file is not in the shape folder. For an outside shape, the level remembers the new pieces in its
-AvPx block, which the stock game ignores, and no shape file is written.</p>
+<ol><li><b>Shape, Apply the new pieces...</b> It asks first.</li></ol>
+
+<img src="images/shapemode-menu-apply.png" alt="Shape Mode: the Apply the new pieces... row lit in its menu" width="640">
 
 <img src="images/shapemode-apply.png" alt="Shape Mode: the Apply question" width="1008">
 
 The Apply question.
 
+<ol start="2"><li><b>Apply</b>. The new pieces replace the pieces the shape had (here 52), for every object that uses that shape.</li></ol>
+
 <img src="images/shapemode-applied.png" alt="Shape Mode: after Apply, the status line says 50 pieces were written in place of its 52" width="1008">
 
 After Apply: the status line says the 50 pieces were written in place of the 52.
+
+<p>An outside shape is one whose file is not in the shape folder. For an outside shape, the level remembers the new pieces in its
+AvPx block, which the stock game ignores, and no shape file is written.</p>
+
+#### Taking pieces out, and undoing
+
+<p><b>Shape, Remove the pieces...</b> asks first, then takes the shape's own pieces out of the level, so the object breaks with no
+pieces. It affects every object that uses that shape. <b>Cancel</b> leaves the level as it was.</p>
+
+<img src="images/shapemode-menu-remove.png" alt="Shape Mode: the Remove the pieces... row lit in its menu" width="640">
+
+<img src="images/shapemode-remove.png" alt="Shape Mode: the Remove question" width="1008">
+
+The Remove question.
+
+<p><b>Shape, Put the applied pieces back</b> undoes the last Apply or Remove, as long as nothing else has changed since. The status
+line says the level is as it was before them.</p>
+
+<img src="images/shapemode-menu-putback.png" alt="Shape Mode: the Put the applied pieces back row lit in its menu" width="640">
+
+#### Leaving, saving and help
+
+<p><b>Mode, Exit</b> goes back to Object Placement. Then save there with <b>Mode, Save</b> (see <a href="#saving">Saving</a>).</p>
+
+<img src="images/shapemode-menu-exit.png" alt="Shape Mode: the Exit row lit in its menu" width="640">
+
+<img src="images/shapemode-menu-save.png" alt="Shape Mode: the Save row lit in its menu" width="640">
+
+<p><b>Mode, Help</b> lists every row of the Shape menu, what it does, and whether it changes the level.</p>
+
+<img src="images/shapemode-menu-help.png" alt="Shape Mode: the Help row lit in its menu" width="640">
+
+<img src="images/shapemode-help.png" alt="Shape Mode: the help window, the first of its three pages" width="1008">
+
+Help: every row, what it does, and whether it changes the level.
 
 <table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody>
 <tr><td>Right mouse, drag</td><td>Turns the camera round the shape</td></tr>
