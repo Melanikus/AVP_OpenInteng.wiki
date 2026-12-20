@@ -1306,7 +1306,7 @@ Shift+T.
 ## Shape Mode
 
 > Written from test runs of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary. Still missing: the <b>Shape Mode</b> row lit under the pointer, and a turned piece from the 50-piece run.
+> The pictures are temporary; the three Object Placement pictures are from a test run on Linux (OpenGL). Still missing: a turned piece from the 50-piece run.
 
 <p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
 the break as the game does, and put the new pieces into the level.</p>
@@ -1329,11 +1329,11 @@ After a click on <code>bunky0</code>.
 
 <ol start="3"><li>Right-click, then <b>Shape Mode</b>, the last row of the menu.</li></ol>
 
-<img src="images/shapemode-rightclick.png" alt="Object Placement: the right-click menu, with Shape Mode as its last row" width="1008">
+<img src="images/shapemode-rightclick.png" alt="Object Placement: the right-click menu on bunky0, with Shape Mode lit under the pointer" width="1008">
 
-The right-click menu.
+The right-click menu, with the pointer on <b>Shape Mode</b>.
 <ol><li value="1">The Create rows, as for any right click in Object Placement.</li><li value="2"><b>Shape Mode</b>, the last row, is there when a placed object is selected.</li></ol>
-<p>In this build, right-click a little away from the object: a right click on its centre opens another list, without Shape Mode. The next build opens this menu wherever you right-click.</p>
+<p>The menu opens wherever you right-click, on the object or away from it.</p>
 
 <ol start="4"><li>The object is shown alone. Drag with the right mouse button to turn the camera round it; <kbd>A</kbd> moves nearer, <kbd>Z</kbd> farther.</li></ol>
 
@@ -1399,10 +1399,6 @@ shape, the new pieces play as a trial.</li>
 <img src="images/shapemode-break.gif" alt="Shape Mode: bunky0 with its 50 cut lines, then Play breaking it into the 50 pieces in its room" width="640">
 
 The break, played: the shape with its 50 cut lines, then the pieces flying in the object's room.
-
-<img src="images/shapemode-play.png" alt="Shape Mode: Play, the object is gone and its pieces are in the air" width="1008">
-
-Play, seven frames in: the object is gone and its 50 pieces are in the air.
 
 <img src="images/shapemode-gamewould.png" alt="Shape Mode: what the game would also do" width="1008">
 
