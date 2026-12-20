@@ -1306,7 +1306,7 @@ Shift+T.
 ## Shape Mode
 
 > Written from test runs of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
-> The pictures are temporary. Still missing: a turned piece from the 50-piece run, and the break played with the cuts closed (the animation below is from a run with the box not ticked).
+> The pictures are temporary; the two gizmo pictures are from a test run on Linux (OpenGL). Still missing: a picture of each menu with its row lit.
 
 <p>Shape Mode: how a placed object breaks. You can see the pieces it has, cut its shape into new pieces, move and turn them, play
 the break as the game does, and put the new pieces into the level.</p>
@@ -1399,9 +1399,9 @@ thrown away) or Go back.</p>
 
 A picked piece and its gizmo: the arrows move it, the rings turn it.
 
-<img src="images/shapemode-turn.png" alt="Shape Mode: a piece of an earlier 8-piece run, turned with its yellow ring" width="1008">
+<img src="images/shapemode-turn.png" alt="Shape Mode: the same piece turned 45 degrees with its yellow ring" width="1008">
 
-The same kind of turn, on a piece of an earlier 8-piece run: turned with its yellow ring.
+The same piece, turned 45 degrees with its yellow ring.
 
 #### Playing the break
 
@@ -1410,9 +1410,9 @@ The same kind of turn, on a piece of an earlier 8-piece run: turned with its yel
 shape, the new pieces play as a trial.</li>
 <li>Afterwards everything is as it was, and a window says what the game would also do in the level.</li></ol>
 
-<img src="images/shapemode-break.gif" alt="Shape Mode: bunky0 with its 50 cut lines, then Play breaking it into the 50 pieces in its room" width="640">
+<img src="images/shapemode-break.gif" alt="Shape Mode: bunky0 with the cut lines of its 50 closed pieces, then Play breaking it in its room" width="640">
 
-The break, played: the shape with its 50 cut lines, then the pieces flying in the object's room.
+The break, played: the shape with the cut lines of its 50 pieces, cuts closed, then the pieces flying in the object's room.
 
 <img src="images/shapemode-gamewould.png" alt="Shape Mode: what the game would also do" width="1008">
 
