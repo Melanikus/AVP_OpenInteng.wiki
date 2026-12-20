@@ -1305,9 +1305,8 @@ Shift+T.
 
 ## Shape Mode
 
-> Written from a test run of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded. The pictures are
-> temporary: they show the default 8 pieces, and pictures of the 50-piece example will replace them. The Apply question is from an
-> earlier test run on Linux.
+> Written from a test run of this build (Windows, Direct3D 9) on the object <code>bunky0</code> in Stranded, cut into 50 pieces.
+> The pictures are temporary. Still missing: a picture of the right-click menu, and a turned piece from the 50-piece run.
 
 <img src="images/shapemode-open.png" alt="Shape Mode: bunky0 alone, with its polygons and pieces in the status line" width="1008">
 
@@ -1324,11 +1323,17 @@ the break as the game does, and put the new pieces into the level.</p>
 <li>Right-click, <b>Shape Mode</b>. The object is shown alone.</li>
 <li>Drag with the right mouse button to turn the camera round it; <kbd>A</kbd> moves nearer, <kbd>Z</kbd> farther.</li></ol>
 
+<img src="images/shapemode-world.png" alt="Object Placement: bunky0 selected in the level, drawn red, with its name in the panel" width="1008">
+
+Object Placement, with <code>bunky0</code> selected.
+<ol><li value="1">The selected object is drawn red, with the gizmo on it.</li><li value="2">The panel names it and says what it is: a track object that can be destroyed.</li></ol>
+<p>No picture yet of the right-click menu with <b>Shape Mode</b> on it.</p>
+
 #### Cutting the shape into pieces
 
 <p>For: new pieces for a shape, cut with straight planes (auto-frag).</p>
 <ol><li><b>Shape, Slice the shape...</b></li>
-<li><b>Pieces</b> is 8 by default. For a larger shape like this one, the example raises it from 8 to 50.</li>
+<li><b>Pieces</b> is 8 by default. For a larger shape like this one, the example raises it from 8 to 50: click the box and type <code>50</code>.</li>
 <li><b>Seed</b> chooses the planes. The same numbers and seed always give the same pieces; <b>Another seed</b> tries other planes.</li>
 <li><b>Slice</b>. The window says how many pieces and cut lines it made, and warns when a piece has more polygons than the stock
 game's pieces (60 at the most). <b>Close</b>.</li></ol>
@@ -1349,7 +1354,7 @@ the whole shape.</li>
 <li><b>Shape, Show the pieces in place</b> does the same for the pieces the shape already has; <b>Shape, Textures</b> swaps
 the textures for flat tints, so each piece can be told apart.</li></ul>
 
-<img src="images/shapemode-pieces.png" alt="Shape Mode: the 8 new pieces, pulled apart a little" width="1008">
+<img src="images/shapemode-pieces.png" alt="Shape Mode: the 50 new pieces, pulled apart a little" width="1008">
 
 The new pieces, pulled apart a little.
 
@@ -1367,9 +1372,9 @@ thrown away) or Go back.</p>
 
 A picked piece and its gizmo: the arrows move it, the rings turn it.
 
-<img src="images/shapemode-turn.png" alt="Shape Mode: the same piece turned with its yellow ring" width="1008">
+<img src="images/shapemode-turn.png" alt="Shape Mode: a piece of an earlier 8-piece run, turned with its yellow ring" width="1008">
 
-The same piece, turned with its yellow ring.
+The same kind of turn, on a piece of an earlier 8-piece run: turned with its yellow ring.
 
 #### Playing the break
 
@@ -1380,7 +1385,7 @@ shape, the new pieces play as a trial.</li>
 
 <img src="images/shapemode-play.png" alt="Shape Mode: Play, the object is gone and its pieces are in the air" width="1008">
 
-Play: the object is gone and its pieces are in the air.
+Play, seven frames in: the object is gone and its 50 pieces are in the air.
 
 <img src="images/shapemode-gamewould.png" alt="Shape Mode: what the game would also do" width="1008">
 
@@ -1397,7 +1402,11 @@ AvPx block, which the stock game ignores, and no shape file is written.</p>
 
 <img src="images/shapemode-apply.png" alt="Shape Mode: the Apply question" width="1008">
 
-The Apply question (from the earlier Linux test run).
+The Apply question.
+
+<img src="images/shapemode-applied.png" alt="Shape Mode: after Apply, the status line says 50 pieces were written in place of its 52" width="1008">
+
+After Apply: the status line says the 50 pieces were written in place of the 52.
 
 <table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody>
 <tr><td>Right mouse, drag</td><td>Turns the camera round the shape</td></tr>
