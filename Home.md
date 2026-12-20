@@ -1282,11 +1282,17 @@ After Paste Track Relative.
 
 #### Lighting, the keys page, and saving
 
-<ol><li><b>Misc, Lighting</b>: shades the level in its own light. Pick it again to go back to plain textures.</li></ol>
+<ol><li><b>Misc, Lighting</b>: the placed objects are lit. Its status line says <b>Lighting: on (the placed objects are lit: by their baked colours, else by the level's lights)</b>. The level around them is shaded a little too. Pick it again to go back.</li></ol>
 
 <img src="images/op-lighting-menu.png" alt="The Misc menu with Lighting lit" width="1008">
 
-<img src="images/op-lighting.png" alt="The same view shaded in the level's own light" width="1008">
+<img src="images/op-lighting-before.png" alt="Object Placement before Lighting: the minigun in its bay, the level at full brightness" width="1008">
+
+Before.
+
+<img src="images/op-lighting.png" alt="The same view after Misc, Lighting: the minigun lit, its metal darker; the level dimmer, most on the shadowed left" width="1008">
+
+After <b>Misc, Lighting</b>: the minigun is lit by its baked colours or the level's lights, and the level is dimmer than before, most on the shadowed left (mean brightness 69.8 to 63.4). The whole level is shaded in its own light only on Light Sourcing and Strategy Data, not here.
 
 <ol start="2"><li><b>Misc, Keys</b>: the placement keys on a page of their own. A click closes it.</li></ol>
 
