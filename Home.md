@@ -2499,111 +2499,148 @@ The status line says <b>Sequence 1 selected</b>. The view does not change: the c
 
 ## Hierarchy (animation)
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
+> Written from a test run of this build (Windows, hidden, on the HUD weapons file `MelPyth_MarHUD.RIF`). The view on this screen is the model's own camera, not one placed 45 degrees up and 135 round: for a HUD weapon it is the weapon as the player holds it (**C** switches that camera off and on). Every row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.
 
-<p>Watching and editing a model's skeleton and animations: HUD weapons, aliens, marines, predators.</p>
+<p>Hierarchy: watching a model's animations and editing how they are marked. HUD weapons, aliens, marines, predators.</p>
 
 #### Playing a model's animation
 
 <p>For: watching a weapon, alien or marine move, before changing it.</p>
-<ol><li>Open the model's own file. <b>Mode, Hierarchy</b>, <kbd>H</kbd>: pick the hierarchy.</li>
-<li>Pick a sequence in <b>Select Sequence</b> (<kbd>S</kbd> brings it back).</li>
-<li><kbd>P</kbd> plays it, <kbd>O</kbd> stops it; <kbd>N</kbd> / <kbd>M</kbd> key frames; <kbd>,</kbd> / <kbd>.</kbd> held scrub it.</li></ol>
-<p>Pictures and every key: sections 1 to 3 below.</p>
+<ol><li>Open the model's own file (here the HUD weapons file). <b>Mode &gt; Hierarchy</b>.</li>
+<li>Right-click: <b>Select Hierarchy</b> (<kbd>H</kbd>): the models inside the file. Pick one; the <b>Select Sequence</b> window opens by itself (<kbd>S</kbd> brings it back). Pick a sequence: the model stands at the start of it.</li>
+<li><kbd>P</kbd> plays it, <kbd>O</kbd> stops it; <kbd>N</kbd> and <kbd>M</kbd> go to the previous and next key frame; <kbd>R</kbd> puts every sequence back to its start.</li></ol>
+
+<img src="images/hh-popup.png" alt="The right-click pop-up with Select Hierarchy lit" width="800">
+
+The pop-up: <b>Select Hierarchy</b>, <b>Select Sequence</b>, <b>Add delta</b>, <b>Remove delta</b>, <b>Flag delta</b>, <b>Add keyframe flag</b> and <b>Remove keyframe flag</b> (the last three open a list of rows).
+
+<img src="images/hh-hier-list.png" alt="The Select Hierarchy list over the file's models: AutoShotgun, GSS50, M79, RailGun, ScopeRifle, Shotgun, Sniper, Taurus" width="1008">
+
+<b>Select Hierarchy</b>: a file of HUD weapons holds eight models. Until one is picked, they all stand piled at the model's origin, which from this camera is the lower left corner of the view.
+
+<img src="images/hh-seq-list.png" alt="The Select Sequence list with two sequences and the first model standing in the view" width="1008">
+
+<b>Select Sequence</b>: the first model's two sequences, <b>MarineHUD_Standard_Fire</b> and <b>MarineHUD_secondary_fire</b>. Only the chosen model is drawn: the level's other objects are hidden while you are here.
+
+<img src="images/hh-pile.png" alt="Almost the whole view black; a piece of hand and weapon at the very lower left corner" width="1008">
+
+If you give up the sequence window with <kbd>Esc</kbd>, the parts stand piled at the model's origin, unturned: here only a corner of the pile is in the view, at its lower left.
+
+<ol start="4"><li><kbd>P</kbd> plays the sequence: the status words stay (<b>Sequence 1 selected (no platform speed in it yet)</b>); the text lines at the top left show the key frame and the timer moving.</li></ol>
+
+<img src="images/hh-playing.png" alt="The weapon in the middle of its sequence; the text lines show key frame 4 and the timer" width="1008">
+
+The weapon while the sequence plays (key frame 4 in the text lines).
+
+<ol start="5"><li><kbd>D</kbd> and <kbd>F</kbd> go to the previous and next sequence. Every sequence starts from the same pose, so the picture hardly changes; the sequence's name in the text lines at the top left is what changes.</li></ol>
+
+<img src="images/hh-next-seq.png" alt="The same weapon pose; the text lines name MarineHUD_secondary_fire" width="1008">
+
+After <kbd>F</kbd>: <b>MarineHUD_secondary_fire</b>.
+
+<ol start="6"><li>A left click on a part of the model selects that section: <b>Hierarchy: section SPASHandle selected</b>. A click on nothing says <b>Hierarchy: no section under the click</b>.</li></ol>
 
 #### The words
 
-<div><table><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody><tr><td>Hierarchy</td><td>One animated model inside a file: a tree of <b>sections</b> (barrel, hand, magazine...). A HUD file holds several (MelPyth_MarHUD has 8 weapons).</td></tr><tr><td>Section</td><td>One part of the model, with its own shape and its place in the tree. Click one to select it.</td></tr><tr><td>Sequence</td><td>One animation (MarineHUD_Standard_Reload, ..._Fire, ..._Stationary), with key frames and a time.</td></tr><tr><td>Main sequence</td><td>The one being shown and played. P / O play and stop it.</td></tr><tr><td>Delta</td><td>A sequence played ON TOP of the main one, relative to a reference frame (first, middle or current): recoil on top of standing still.</td></tr><tr><td>Key frame flag</td><td>A <b>message from the animation to the game's code</b>: a mark 0-9 on a key frame, read when playback crosses it. The game uses them for the frame a melee hit lands (alien claws, the predator's wristblade), the alien tail, and reload frames. A new flag and one line of game code give a sound, flash or effect at exactly that frame.</td></tr><tr><td>Frame sound</td><td>A sound played when a sequence reaches a key frame.</td></tr><tr><td>Shape set / collection</td><td>Alternate shapes for some sections (another helmet, armour...); a collection groups shape sets.</td></tr><tr><td>Detail level</td><td>Lower-polygon versions of the sections, picked by distance in the game.</td></tr></tbody></table></div>
+<div><table><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Hierarchy</td><td>One animated model inside a file: a tree of sections (barrel, hand, magazine). A HUD file holds several: this one has eight weapons.</td></tr>
+<tr><td>Section</td><td>One part of the model, with its own shape and its place in the tree. Click one to select it.</td></tr>
+<tr><td>Sequence</td><td>One animation of the model (MarineHUD_Standard_Fire), with key frames and a length in seconds.</td></tr>
+<tr><td>Key frame</td><td>One pose of a sequence; the sequence moves from one to the next.</td></tr>
+<tr><td>Delta</td><td>A sequence played on top of another one, as a change from a reference frame (the first, the middle or the current one): recoil on top of standing still.</td></tr>
+<tr><td>Key frame flag</td><td>A mark 0 to 9 on a key frame that the game's code reads when the animation reaches it: a footstep, a hit that lands, a blocked blow. Each flag has a name, which the status line says when you set it (0 Blocking, 1 Cause Damage, 2 Can Be Blocked, 3 Invincible, 4 Left Step, 5 Right Step, 6 Hit Floor Thud, 7 Hit Floor Sound, 8 Metal Chink, 9 Jump Now).</td></tr>
+<tr><td>Frame sound</td><td>A sound played when a sequence reaches a key frame.</td></tr>
+<tr><td>Shape set, collection</td><td>Alternate shapes for some sections (another helmet), and a named group of such sets. A file that has none (this HUD file) does nothing on these rows.</td></tr>
+</tbody></table></div>
 
-#### 1. Opening a model
+<ol><li><b>Help</b> (the bar) shows the keys of this screen on a black page; a click closes it.</li></ol>
 
-<ol><li>Open the HUD or model file itself (<code>MelPyth_MarHUD.RIF</code>, <code>marwep.rif</code>, <code>pred_hud.RIF</code>...).</li>
-<li><b>Mode, Hierarchy</b>, then <b>Select Hierarchy</b> (<kbd>H</kbd>): the hierarchies inside the file. Click one: the view switches to that
-model alone.</li>
-<li><b>Select Sequence</b> opens by itself (<kbd>S</kbd> brings it back). The sequence stands at its start until you press <kbd>P</kbd>.
-Closed with Escape, the parts stand piled at the centre, unturned.</li></ol>
+<img src="images/hh-help.png" alt="The keys page: H, S, P, O, N, M, 0-9, Q, C, D, F, U and I, Shift+D, Return, T, W" width="1008">
 
-<img src="images/hierpile.png" alt="A hierarchy chosen, no sequence yet" width="1008">
+The keys page, among them <kbd>C</kbd> (use of the camera root, for HUD weapons), <kbd>D</kbd> / <kbd>F</kbd> (previous and next sequence), <kbd>Return</kbd> (save changes) and <kbd>T</kbd> and <kbd>W</kbd> (text and wireframe).
 
-The Shotgun chosen, Select Sequence closed with Escape: the parts piled at the centre.
-<ol><li value="1">Until a sequence is chosen, the parts stand piled at the centre, unturned, exactly as inteng shows them.</li></ol>
+#### Deltas
 
-#### 2. The screen
+<p>For: a move played on top of another. The delta rows were tried on this file, which has no sequence marked as a delta.</p>
+<ol><li>Right-click, <b>Flag delta</b>: <b>Not a delta sequence</b>, <b>Deltas relative to first frame</b>, <b>Deltas relative to middle frame</b>, <b>Deltas relative to current frame</b>. Each says what it set, with the number of sections (45 here): for example <b>Deltas relative to first frame (45 sections)</b>.</li>
+<li><b>Add delta</b> on this file says why it cannot: <b>None of the sequences have been flagged as delta sequences</b>.</li></ol>
 
-<img src="images/hierarchy.png" alt="Hierarchy mode: MelPyth_MarHUD's shotgun, chosen and playing alone" width="1008">
+<img src="images/hh-delta-none.png" alt="A message: None of the sequences have been flagged as delta sequences, with Ok" width="1008">
 
-The Shotgun with MarineHUD_Standard_Reload chosen.
-<ol><li value="1">inteng's own lines, top left: poly count, detail level, the camera's distance, the sequence, its sound, key frame, timer and time.</li><li value="2">Only the chosen hierarchy is drawn: the level's other objects are hidden while you are in Hierarchy, as inteng does.</li></ol>
+<b>Add delta</b> before any sequence is flagged.
 
-<p>inteng's lines top left, each when it applies: the selected section, poly count, camera root, detail level and distances, the shape set,
-the sequence and its flags and sounds, key frame, timer and time, the turret and each delta. A <b>left click on a part selects that
-section</b>, by its polygons under the pointer.</p>
+<ol start="3"><li><b>Remove delta</b>: <b>Remove delta: the deltas playing over the main sequence are taken away</b>.</li></ol>
 
-#### 3. Playing
+#### Key frame flags
 
-<div><table><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>P / O</kbd></td><td>Play / stop the main sequence (all of them with Y on)</td></tr><tr><td><kbd>Y</kbd></td><td>Play commands affect all sequences (the turret and deltas too)</td></tr><tr><td><kbd>D / F</kbd></td><td>Previous / next sequence</td></tr><tr><td><kbd>N / M</kbd></td><td>Previous / next key frame</td></tr><tr><td><kbd>, / . (held)</kbd></td><td>Scrub a stopped sequence (a whole one in about 4 s)</td></tr><tr><td><kbd>- / +</kbd></td><td>The sequence's time down / up by 0.1 s</td></tr><tr><td><kbd>R</kbd></td><td>Every sequence back to its start</td></tr></tbody></table></div>
+<ol><li>Right-click, <b>Add keyframe flag</b> and a number 0 to 9 (or the key itself, <kbd>0</kbd> to <kbd>9</kbd>) puts the flag on the key frame shown: <b>Add keyframe flag 6 Hit Floor Thud (frame 1)</b>. The text lines at the top left then carry a line naming it.</li></ol>
 
-#### 4. Deltas and the turret
+<img src="images/hh-flag.png" alt="The text lines at the top left with a line: Flag 0 'Blocking' at 0" width="1008">
 
-<p>For: a move played on top of another (recoil while standing, a turret turning), as the game layers them.</p>
-<div>
+Flag 0 on key frame 0: the line <b>Flag 0 'Blocking' at 0</b> appears in the text lines.
 
-<img src="images/hdstand.png" alt="MarineHUD_Stationary standing" width="1008">
+<ol start="2"><li><b>Remove keyframe flag</b> and a number takes it off: <b>Remove keyframe flag 6 Hit Floor Thud (frame 1)</b>.</li></ol>
 
-Standing.
+#### Looking at a model: the View mode menu
 
-<img src="images/hdplay.png" alt="A delta playing on top" width="1008">
+<ol><li><b>View mode &gt; Dummy Objects</b>: <b>Dummy Objects: on (a cube of 400 mm and three axes are shown at the model's place)</b>. The model is drawn with its boxes and axes.</li></ol>
 
-The Fire delta on top.
-<ol><li value="1">The delta's own timer and time.</li><li value="2">The delta moves the parts on top of the standing pose.</li></ol>
+<img src="images/hh-dummy.png" alt="The weapon with white cubes and coloured axes drawn at its sections" width="1008">
 
-</div>
-<ol><li>Choose the delta's sequence, right click, <b>Flag delta</b> (relative to the first, middle or current frame).</li>
-<li>Back on the main sequence, <b>Add delta</b> (<kbd>Shift+S</kbd>) and pick it: it plays on top of the main pose.</li>
-<li><kbd>Shift+P</kbd> / <kbd>Shift+O</kbd> play / stop the delta; <kbd>Shift+-</kbd> / <kbd>Shift++</kbd> its time; <kbd>Shift+,</kbd> /
-<kbd>Shift+.</kbd> scrub it. <b>Remove delta</b> takes it off.</li>
-<li>The turret (models with a turret section): <kbd>Shift+T</kbd> adds a turret delta, <kbd>K</kbd> / <kbd>L</kbd> turn it 10 degrees.</li></ol>
+Dummy objects on.
 
-#### 5. Key frame flags and sounds
+<ol start="2"><li><b>View mode &gt; Alien</b>: <b>Alien: the view's projection scale is 160 (the alien's wider view)</b>; <b>Marine</b> says <b>Marine: the view's projection scale is 320 (the marine's view)</b>. The alien view is the smaller picture.</li></ol>
 
-<p>For: a footstep, a thud or a hit at the right frame: a sound plays there, and a flag tells the game's code.</p>
+<img src="images/hh-alien.png" alt="The same model drawn smaller" width="1008">
 
-<img src="images/hflag.png" alt="A key frame with a flag and a new sound" width="1008">
+The alien's view.
 
-Key frame 6 with a flag and a sound.
-<ol><li value="1">Key frame 6: flag 6 (Hit Floor Thud), and the new sound 100.</li></ol>
+<ol start="3"><li><b>Adaptive Degradation</b>: <b>Adaptive Degradation: on (the view picks the model's detail level by the distance of the camera)</b>. <b>Hierarchy &gt; Calculate Bounding Box</b>: <b>Calculated bounding box (2 sequences; x -481 to 835, y -38 to 1189, z -825 to 2162)</b>. <b>Save changes to sequence times</b>: <b>Save changes to sequence times: on</b>; the text lines then say <b>(Saving Seq. Times)</b>.</li></ol>
 
-<ul><li><kbd>0</kbd>-<kbd>9</kbd> put / take a flag on the key frame now; <kbd>Shift+0</kbd>-<kbd>9</kbd> on the delta.</li>
-<li><b>Sound, New sound</b>, <b>Edit sound</b>, <b>Delete sound</b>, <b>Apply frame sound</b> (<kbd>Q</kbd>), <b>Clear frame sound</b>
-(<kbd>Shift+Q</kbd>); a right click on a sound in the list plays it.</li></ul>
+#### Windows the other rows open
 
-#### 6. Shape sets and collections
+<ol><li><b>Hierarchy &gt; Copy Hierarchy</b> asks for the new model's name.</li></ol>
 
-<p><b>Shape Sets, Select Single Set</b>: the model wears the set you pick. <b>Create / Rename / Select / Delete Collection</b>, <b>Add to /
-Remove from Collection</b>, <b>Set Properties</b> (with its Female box), <b>Collection Voice Index</b>.</p>
+<img src="images/hh-copy-window.png" alt="A window: Type name of new hierarchy, with a text box, Ok and Cancel" width="1008">
 
-#### 7. Changing the model
+<b>Copy Hierarchy</b>.
 
-<ul><li><b>Copy Hierarchy</b>, <b>Change object for section</b>, <b>Attach shape to bones</b>, <b>Calculate Bounding Box</b>.</li>
-<li><kbd>V</kbd> vertex selection, <kbd>Shift+V</kbd> adds the selected vertices to the selected bone.</li>
-<li><kbd>Ctrl+R</kbd>: turn the root half round. <kbd>Ctrl+F</kbd>: put each sequence's lowest point on the floor. <span>next build</span></li>
-<li><b>Platform</b>: Toggle, Set speed, Set angle.</li></ul>
+<ol start="2"><li><b>Hierarchy &gt; Change object for section</b> and <b>Attach shape to bones</b> say <b>Please select an object first</b> when nothing is picked.</li><li><b>Sound &gt; New sound</b> asks for a sound number; <b>Clear frame sound</b> says <b>Frame sound cleared (frame 1)</b>.</li></ol>
 
-#### 8. The view
+<img src="images/hh-sound-window.png" alt="A window: Select sound index, with 13 typed in, Ok and Cancel" width="1008">
 
-<p><b>View mode, Alien / Marine</b>; <kbd>U</kbd> / <kbd>I</kbd> detail level, <kbd>Shift+D</kbd> its distance; <b>Adaptive Degradation</b>;
-<b>Dummy Objects</b> and their size; <kbd>T</kbd> text, <kbd>W</kbd> wireframe, <kbd>B</kbd> bones; <kbd>C</kbd> camera root (HUD
-weapons from the player's eye); <b>Help</b>.</p>
+<b>New sound</b>.
 
-#### 9. Saving
+<ol start="4"><li><b>Shape Sets &gt; Select Single Set</b> works when the file has alternate shape sets and does nothing, and says nothing, on this file, which has none. <b>Set Properties</b> then says <b>Please select a single shape set</b>; the collection rows say <b>Please select a shape set collection first</b> or <b>You must select a shape collection first</b>.</li></ol>
 
-<p><kbd>Return</kbd> saves a changed model, and <b>Mode, Exit</b> saves it without asking, as inteng. With <b>Save changes to sequence times</b>
-ticked, time changes are written too. The collections text file is written beside it, named after the model (inteng named it ".txt").</p>
+<img src="images/hh-single-set.png" alt="A message: Please select a single shape set, over the white floor strip" width="1008">
 
-#### Still to come
+<b>Set Properties</b> with no set selected. (The white strip is the platform floor, left on from the step before.)
 
-<p>Picking vertices exactly as inteng (the nearest point and any points on top of it), the bone point offsets after <i>Attach shape to
-bones</i> and <kbd>Shift+V</kbd> (written as zeros today), the platform floor, and the "Variant N of" line.</p>
+#### Platform
+
+<ol><li><b>Platform &gt; Toggle on/off</b> draws a white floor strip, 2 m wide and 20 m long, at height 0, as inteng does when it finds no <code>Platform.rim</code> file: <b>Platform: on</b>. The strip is a plain white shape; a textured, scrolling floor is not built yet.</li><li><b>Platform &gt; Set speed</b> asks for the speed in mm/s.</li></ol>
+
+<img src="images/hh-platform.png" alt="A white floor strip crossing the view from top left to the lower right; a platform speed in m/s at the top" width="1008">
+
+The platform floor.
+
+<img src="images/hh-platform-speed.png" alt="A window: Platform speed in mm/s, with 3000 typed in" width="1008">
+
+<b>Set speed</b>.
+
+#### Saving
+
+<ol><li><kbd>Return</kbd> saves a changed model. <b>Mode &gt; Exit</b> saves it without asking and goes back to the first screen: <b>Camera position saved</b>. In the test run this page was made from, a changed model's line reads <b>Saved a copy: MelPyth_MarHUD-edited.rif; Camera position saved</b>, because a hidden test run writes a copy in its own folder and never the file it opened; the editor you run writes over the file you opened and keeps the one before as <code>.bak</code> (see Start here, Saving).</li></ol>
+
+<img src="images/hh-exit.png" alt="The first screen: the level's lines, the four text lines at the top left" width="1008">
+
+After <b>Mode &gt; Exit</b>.
+
+#### Not tried in this run
+
+<p>The list of the models' Select Hierarchy (a click on a row; the run took the first row with <kbd>Return</kbd>); the delta play keys (<kbd>Shift+P</kbd>, <kbd>Shift+O</kbd> and the others) and <b>Add delta</b> on a file that has a delta sequence; the keys <kbd>0</kbd> to <kbd>9</kbd> on a key frame (the pop-up rows were tried); <kbd>Ctrl+R</kbd> and <kbd>Ctrl+F</kbd>; what Copy Hierarchy, Change object for section, Attach shape to bones and the Sound and Shape Sets rows do to a model (the run shows the window each opens, or the words it says when nothing is picked); and that a flag edited before Exit is in the saved copy.</p>
+
 <details><summary><span>Every menu item and its state</span> <span><b>58</b> work · of 58</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Adaptive Degradation</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Dummy Objects</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Dummy Object Size</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Marine</td><td><span>Works</span></td></tr><tr><td>View mode</td><td>Alien</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Calculate Bounding Box</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Save changes to sequence times</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Copy Hierarchy</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Change object for section</td><td><span>Works</span></td></tr><tr><td>Hierarchy</td><td>Attach shape to bones</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>New sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Edit sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Delete sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Apply frame sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Clear frame sound</td><td><span>Works</span></td></tr><tr><td>Sound</td><td>Copy between hierarchies</td><td><span>Works</span></td></tr><tr><td>Platform</td><td>Toggle on/off</td><td><span>Works</span></td></tr><tr><td>Platform</td><td>Set speed</td><td><span>Works</span></td></tr><tr><td>Platform</td><td>Set angle</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Select Single Set</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Set Properties</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Select Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Collection Voice Index</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Create Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Delete Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Add to Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Remove from Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Rename Collection</td><td><span>Works</span></td></tr><tr><td>Shape Sets</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Select Hierarchy</td><td><span>Works</span></td></tr><tr><td></td><td>Select Sequence</td><td><span>Works</span></td></tr><tr><td></td><td>Add delta</td><td><span>Works</span></td></tr><tr><td></td><td>Remove delta</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Not a delta sequence</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Deltas relative to first frame</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Deltas relative to middle frame</td><td><span>Works</span></td></tr><tr><td>Flag delta</td><td>Deltas relative to current frame</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>0</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>1</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>2</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>3</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>4</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>5</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>6</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>7</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>8</td><td><span>Works</span></td></tr><tr><td>Add keyframe flag</td><td>9</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>0</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>1</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>2</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>3</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>4</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>5</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>6</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>7</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>8</td><td><span>Works</span></td></tr><tr><td>Remove keyframe flag</td><td>9</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
 [Back to the contents](#contents)
