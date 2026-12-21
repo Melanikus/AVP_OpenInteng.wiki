@@ -83,20 +83,19 @@ The same links decide which creatures are in the player's sight, which changes h
 <tr><td><b>NPC pathfinding</b></td>
 <td><a href="#module-linking">Module Linking</a> (leave it with <b>Mode</b>, <b>Exit + New Adjacencies</b>), then
 <a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a>, <a href="#path">Path</a></td>
-<td><b>Near and far:</b> a creature in a module the game is drawing is <b>near</b>: it really walks, runs or crawls, steered every frame.
-A creature anywhere else is <b>far</b>: the game does not walk it, and from time to time moves it on by one module.<br>
-<b>Neighbours (touching modules) and entry points:</b> a far creature is moved from a module to one of its <b>adjacent</b> modules, and comes in at
-the pair's <b>entry point</b>. The player's scent spreads the same way, from neighbour to neighbour, and aliens out of sight follow it.
-Leaving Module Linking with Exit + New Adjacencies works the neighbours and entry points out from the links; Adjacent Modules is where
-you look at them and correct them.<br>
-<b>Waypoints:</b> the game groups modules into <b>AI modules</b>, the rooms as creatures see them. An AI module's waypoints are
-boxes joined by links: routes through the room, over its walls and ceilings as well as its floor. Only a near creature uses them, and
-every kind does: in a room that has waypoints a marine or a predator asks them for its direction first, just as an alien does. Links made
-as <b>alien links</b> are for aliens alone: they are how an alien crawls a wall, and how it finds a way round where heading straight for
-its prey would leave it stuck. The entry points are shown and moved on the Waypoint screen, as small orange cubes.<br>
-<b>Paths, for marines and predators:</b> a path is a patrol route, a list of modules in order. A marine walks it once its strategy names
-the path, and so does a predator the computer plays; a generator gives its path to the marines it makes. Aliens and xenoborgs never
-follow a path.</td></tr>
+<td><b>Near</b> is a creature in a module the game is drawing from where you stand (Module Linking decides that). It really walks,
+steered every frame. What steers it:
+<ul><li><b>Aliens:</b> the room's <b>waypoints</b> (<a href="#waypoint">Waypoint</a>): boxes joined by links, over walls and ceilings as
+well as the floor. Alien links are theirs alone. In a room with no waypoints an alien heads straight for its prey.</li>
+<li><b>Marines and predators:</b> the same waypoints, plain links only. On patrol they make for the next module of their <b>path</b>
+(<a href="#path">Path</a>), which their strategy names.</li></ul>
+<b>Far</b> is a creature anywhere else: across the map, or in a room that is not drawn from where you stand. The game does not walk it.
+On a timer it moves the creature on by one module. What decides where:
+<ul><li><b>Every creature:</b> it can only go into a module on its module's <b>adjacent</b> list, and is set down at that pair's
+<b>entry point</b> (<a href="#adjacent-modules">Adjacent Modules</a>; the lists are made by Module Linking's Exit + New Adjacencies, and
+the entry points show as orange cubes on the Waypoint screen).</li>
+<li><b>Aliens:</b> they take the neighbour where the player's scent is stronger.</li>
+<li><b>Marines and predators on patrol:</b> they take the next module of their path.</li></ul></td></tr>
 <tr><td><b>Object placement and behaviour</b></td>
 <td><a href="#object-placement">Object Placement</a>, <a href="#strategy">Strategy</a>, <a href="#track-editing">Track Editing</a>,
 <a href="#path">Path</a>, <a href="#video">Video</a></td>
