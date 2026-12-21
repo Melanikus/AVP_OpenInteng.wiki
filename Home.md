@@ -108,9 +108,11 @@ along the track made in Track Editing, a marine on patrol follows the path its s
 <td>Texture Map puts pictures on polygons. Light Sourcing works out the light kept at every corner of every polygon: save it again after
 rooms or lights change. Sky Map is the level's sky in AvPx. Hierarchy shows a model's skeleton and animations. Shape Mode is how an object
 breaks into pieces.</td></tr>
+<tr><td><b>Start and switch</b></td>
+<td><a href="#construction-the-hub">Construction</a></td>
+<td>The mode you start in and switch back to between all the other modes. It holds the selection of modules and of placeable objects,
+and the functions only Open Inteng has, such as <b>Save</b> and <b>Export map</b>.</td></tr>
 </table>
-
-<p><a href="#construction-the-hub">Construction</a> is the screen every other one is opened from.</p>
 
 > ### Open Inteng works for both games: the Steam game and AvPx
 >
