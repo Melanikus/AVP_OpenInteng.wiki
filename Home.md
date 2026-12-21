@@ -41,6 +41,45 @@ Geometry and textures are made in Blender with the BlendRIF plugin; everything e
 <div><b>Status: alpha.</b> New builds arrive often. Each screen below says what works; each menu's table lists every
 item with its state in this build. </div>
 
+#### How the screens work together
+
+<p>A level is cut into <b>modules</b>: box-shaped rooms, and pieces of rooms, that never overlap. Almost every screen answers one of
+four questions about the level. Screens that answer the same question are used together, usually in the order given.</p>
+
+<table>
+<tr><th>The question</th><th>The screens, in the order you use them</th><th>What the game does with it</th></tr>
+<tr><td><b>What does the player see?</b></td>
+<td><a href="#module-linking">Module Linking</a></td>
+<td>Standing in a module, the game draws only the modules <b>linked</b> to it; the rooms behind a door are drawn while the door is open.
+The same links decide which creatures are in the player's sight. A creature in sight is steered step by step; one out of sight moves in
+a simpler way, from room to room (the next row).</td></tr>
+<tr><td><b>Where can creatures go?</b></td>
+<td><a href="#module-linking">Module Linking</a> (leave it with <b>Mode</b>, <b>Exit + New Adjacencies</b>), then
+<a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a>, <a href="#path">Path</a></td>
+<td><b>Neighbours and entry points:</b> a creature out of sight goes from a module to one of its <b>adjacent</b> modules, and comes in at
+the pair's <b>entry point</b>. The player's scent spreads the same way, from neighbour to neighbour, and aliens out of sight follow it.
+Leaving Module Linking with Exit + New Adjacencies works the neighbours and entry points out from the links; Adjacent Modules is where
+you look at them and correct them.<br>
+<b>Waypoints:</b> the game groups modules into <b>AI modules</b>, the rooms as creatures see them. Each has waypoints: boxes joined by
+links, the routes a creature takes through it. The entry points are shown and moved on the Waypoint screen, as small orange cubes.<br>
+<b>Paths:</b> a path is a patrol route, a list of modules in order. An enemy or a generator follows it once its strategy names it.</td></tr>
+<tr><td><b>What do things do?</b></td>
+<td><a href="#object-placement">Object Placement</a>, <a href="#strategy">Strategy</a>, <a href="#track-editing">Track Editing</a>,
+<a href="#path">Path</a>, <a href="#video">Video</a></td>
+<td>Object Placement puts a thing in the level: a switch, a weapon, an enemy, a generator, a sound, the player's start. Strategy gives it
+its behaviour and names what it acts on (a switch opens a door, a generator makes enemies, a message plays). A lift or a platform moves
+along the track made in Track Editing, an enemy on patrol follows a path, and a message can play a film made in Video.</td></tr>
+<tr><td><b>How does it look?</b></td>
+<td><a href="#texture-map">Texture Map</a>, <a href="#light-sourcing">Light Sourcing</a>, <a href="#sky-map">Sky Map</a>,
+<a href="#hierarchy-animation">Hierarchy</a>, <a href="#shape-mode">Shape Mode</a></td>
+<td>Texture Map puts pictures on polygons. Light Sourcing works out the light kept at every corner of every polygon: save it again after
+rooms or lights change. Sky Map is the level's sky. Hierarchy shows a model's skeleton and animations. Shape Mode is how an object
+breaks into pieces.</td></tr>
+</table>
+
+<p>The rooms themselves, their shapes and their first textures, are made in Blender with the BlendRIF plugin.
+<a href="#construction-the-hub">Construction</a> is the screen every other one is opened from.</p>
+
 #### What you need
 
 <ul><li>Aliens versus Predator Classic installed. The editor reads the game's own data: shapes, textures, sounds.</li>
