@@ -89,13 +89,14 @@ A creature anywhere else is <b>far</b>: the game does not walk it, and from time
 the pair's <b>entry point</b>. The player's scent spreads the same way, from neighbour to neighbour, and aliens out of sight follow it.
 Leaving Module Linking with Exit + New Adjacencies works the neighbours and entry points out from the links; Adjacent Modules is where
 you look at them and correct them.<br>
-<b>Waypoints, for aliens:</b> the game groups modules into <b>AI modules</b>, the rooms as creatures see them. An AI module's waypoints are
-boxes joined by links: routes through the room, over its walls and ceilings as well as its floor. Only a near creature uses them. They are how an alien crawls a wall, and
-how it finds a way round where heading straight for its prey would leave it stuck. (A marine or a predator takes a room's plain links
-too when the room has waypoints; the links marked alien only are for aliens alone.) The entry points are shown and moved on the Waypoint
-screen, as small orange cubes.<br>
-<b>Paths, for marines:</b> a path is a patrol route, a list of modules in order. A marine walks it once its strategy names the path, and
-so does a predator the computer plays; a generator gives its path to the marines it makes. Aliens never follow a path.</td></tr>
+<b>Waypoints:</b> the game groups modules into <b>AI modules</b>, the rooms as creatures see them. An AI module's waypoints are
+boxes joined by links: routes through the room, over its walls and ceilings as well as its floor. Only a near creature uses them, and
+every kind does: in a room that has waypoints a marine or a predator asks them for its direction first, just as an alien does. Links made
+as <b>alien links</b> are for aliens alone: they are how an alien crawls a wall, and how it finds a way round where heading straight for
+its prey would leave it stuck. The entry points are shown and moved on the Waypoint screen, as small orange cubes.<br>
+<b>Paths, for marines and predators:</b> a path is a patrol route, a list of modules in order. A marine walks it once its strategy names
+the path, and so does a predator the computer plays; a generator gives its path to the marines it makes. Aliens and xenoborgs never
+follow a path.</td></tr>
 <tr><td><b>Object placement and behaviour</b></td>
 <td><a href="#object-placement">Object Placement</a>, <a href="#strategy">Strategy</a>, <a href="#track-editing">Track Editing</a>,
 <a href="#path">Path</a>, <a href="#video">Video</a></td>
@@ -592,12 +593,12 @@ path (<b>Select Path</b> in Strategy) with a patrolling mission.</p>
 on a timer the marine is moved on by one module. Either way it passes from module to module through the neighbours and entry points of
 <a href="#adjacent-modules">Adjacent Modules</a>, which is why the editor puts the rooms between two modules onto the path for you.</p>
 
-<p>Aliens never follow a path. Out of sight they follow the player's scent from room to room; in sight they use their room's waypoints
+<p>A predator the computer plays walks a path the same way. Aliens and xenoborgs never follow a path. Out of sight aliens follow the player's scent from room to room; in sight they use their room's waypoints
 (<a href="#waypoint">Waypoint</a>).</p>
 
 #### Making a patrol route
 
-<p>For: the rooms a marine patrols (aliens never follow a path). A path is a list of <b>modules</b> (rooms), not of points: you pick a room, add it, pick the next one, add it. This part was written from a test run of this build on Stranded, from its start room. Each menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.</p>
+<p>For: the rooms a marine, or a predator the computer plays, patrols (aliens never follow a path). A path is a list of <b>modules</b> (rooms), not of points: you pick a room, add it, pick the next one, add it. This part was written from a test run of this build on Stranded, from its start room. Each menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.</p>
 <ol><li>Put the camera inside a room: Path picks the room the camera is in (a camera outside every room picks nothing: the status line says <b>Nothing there to pick</b>). Then <b>Mode, Path</b> on the first screen.</li></ol>
 
 <img src="images/lsp-mode-menu.png" alt="The Mode menu on the first screen with Path lit; the room is drawn as lines" width="1008">
@@ -718,7 +719,7 @@ The first screen. In Strategy, give the marine, the predator or the generator of
 
 > Written from a test run of this build (Windows, hidden, a copy of Stranded). The camera stands outside the room for the pictures, 135 round and 45 up, so the room's walls are not between you and what is shown; the rows whose proof is the editor's words give the words. Every row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.
 
-<p>Waypoint: the points the aliens move between. Each AI module (a group of the level's modules) has a list of alien waypoints, a list of ground waypoints and entry points. The bar across the top has <b>Mode</b>, <b>Entry points</b>, <b>Help</b> and <b>Alien auto waypoint</b>. The rest is in the pop-up of a right click, and it changes with the page you are on: the AI modules, the waypoints, the links.</p>
+<p>Waypoint: the routes creatures take through a room. Aliens use them most, over walls and ceilings; marines and predators use them too. Each AI module (a group of the level's modules) has a list of alien waypoints, a list of ground waypoints and entry points. The bar across the top has <b>Mode</b>, <b>Entry points</b>, <b>Help</b> and <b>Alien auto waypoint</b>. The rest is in the pop-up of a right click, and it changes with the page you are on: the AI modules, the waypoints, the links.</p>
 
 #### Near and far: when the game uses waypoints
 
