@@ -88,15 +88,19 @@ a simpler way, from room to room (the next row).</td></tr>
 the pair's <b>entry point</b>. The player's scent spreads the same way, from neighbour to neighbour, and aliens out of sight follow it.
 Leaving Module Linking with Exit + New Adjacencies works the neighbours and entry points out from the links; Adjacent Modules is where
 you look at them and correct them.<br>
-<b>Waypoints:</b> the game groups modules into <b>AI modules</b>, the rooms as creatures see them. Each has waypoints: boxes joined by
-links, the routes a creature takes through it. The entry points are shown and moved on the Waypoint screen, as small orange cubes.<br>
-<b>Paths:</b> a path is a patrol route, a list of modules in order. An enemy or a generator follows it once its strategy names it.</td></tr>
+<b>Waypoints, for aliens:</b> the game groups modules into <b>AI modules</b>, the rooms as creatures see them. An AI module's waypoints are
+boxes joined by links: routes through the room, over its walls and ceilings as well as its floor. They are how an alien crawls a wall, and
+how it finds a way round where heading straight for its prey would leave it stuck. (A marine or a predator takes a room's plain links
+too when the room has waypoints; the links marked alien only are for aliens alone.) The entry points are shown and moved on the Waypoint
+screen, as small orange cubes.<br>
+<b>Paths, for marines:</b> a path is a patrol route, a list of modules in order. A marine walks it once its strategy names the path, and
+so does a predator the computer plays; a generator gives its path to the marines it makes. Aliens never follow a path.</td></tr>
 <tr><td><b>What do things do?</b></td>
 <td><a href="#object-placement">Object Placement</a>, <a href="#strategy">Strategy</a>, <a href="#track-editing">Track Editing</a>,
 <a href="#path">Path</a>, <a href="#video">Video</a></td>
 <td>Object Placement puts a thing in the level: a switch, a weapon, an enemy, a generator, a sound, the player's start. Strategy gives it
 its behaviour and names what it acts on (a switch opens a door, a generator makes enemies, a message plays). A lift or a platform moves
-along the track made in Track Editing, an enemy on patrol follows a path, and a message can play a film made in Video.</td></tr>
+along the track made in Track Editing, a marine on patrol follows the path its strategy names, and a message can play a film made in Video.</td></tr>
 <tr><td><b>How does it look?</b></td>
 <td><a href="#texture-map">Texture Map</a>, <a href="#light-sourcing">Light Sourcing</a>, <a href="#sky-map">Sky Map</a>,
 <a href="#hierarchy-animation">Hierarchy</a>, <a href="#shape-mode">Shape Mode</a></td>
@@ -516,12 +520,12 @@ Back in Construction.
 
 > This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
 
-<p><b>Patrol routes.</b> A path is a named route through modules; an enemy or a generator follows it once its strategy is given that
+<p><b>Patrol routes.</b> A path is a named route through modules; a marine, or a predator the computer plays, follows it once its strategy is given that
 path (<b>Select Path</b> in Strategy) with a patrolling mission.</p>
 
 #### Making a patrol route
 
-<p>For: the rooms an enemy or a generator's creatures patrol. A path is a list of <b>modules</b> (rooms), not of points: you pick a room, add it, pick the next one, add it. This part was written from a test run of this build on Stranded, from its start room. Each menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.</p>
+<p>For: the rooms a marine patrols (aliens never follow a path). A path is a list of <b>modules</b> (rooms), not of points: you pick a room, add it, pick the next one, add it. This part was written from a test run of this build on Stranded, from its start room. Each menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.</p>
 <ol><li>Put the camera inside a room: Path picks the room the camera is in (a camera outside every room picks nothing: the status line says <b>Nothing there to pick</b>). Then <b>Mode, Path</b> on the first screen.</li></ol>
 
 <img src="images/lsp-mode-menu.png" alt="The Mode menu on the first screen with Path lit; the room is drawn as lines" width="1008">
@@ -569,7 +573,7 @@ The path with two modules: <b>Path :0  Patrol (2 module(s))</b>. Adding the modu
 
 #### How the route runs
 
-<p>For: an enemy that follows the path, once its strategy is given it with a patrolling mission.</p>
+<p>For: a marine that follows the path, once its strategy is given it with a patrolling mission.</p>
 <ol><li>Right-click, <b>Properties</b>.</li></ol>
 
 <img src="images/lsp-popup-properties.png" alt="The pop-up with Properties lit" width="1008">
@@ -630,7 +634,7 @@ The status line says <b>Path :0 is deleted from the level</b>: it stays in the e
 
 <img src="images/lsp-exit.png" alt="The first screen" width="1008">
 
-The first screen. In Strategy, give the enemy or generator this path (<b>Select Path</b>) and a patrolling mission.
+The first screen. In Strategy, give the marine, the predator or the generator of marines this path (<b>Select Path</b>) and a patrolling mission.
 
 <details><summary><span>Every menu item and its state</span> <span><b>8</b> work · of 8</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Keys</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Select Path</td><td><span>Works</span></td></tr><tr><td></td><td>Properties</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Module</td><td><span>Works</span></td></tr><tr><td></td><td>Create Path</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Path</td><td><span>Works</span></td></tr></tbody></table></div></details>
 
