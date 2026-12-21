@@ -76,7 +76,7 @@ are used together, usually in the order given.</p>
 
 <table>
 <tr><th>The question</th><th>The screens, in the order you use them</th><th>What the game does with it</th></tr>
-<tr><td><b>What does the player see?</b></td>
+<tr><td><b>What does the player see when standing in a particular room?</b></td>
 <td><a href="#module-linking">Module Linking</a></td>
 <td>Standing in a module, the game draws only the modules <b>linked</b> to it; the rooms behind a door are drawn while the door is open.
 The same links decide which creatures are in the player's sight. A creature in sight is steered step by step; one out of sight moves in
