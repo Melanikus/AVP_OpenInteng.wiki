@@ -1,50 +1,75 @@
 # AVP_OpenInteng manual
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
-
-AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classic 2000) that recreates Rebellion's inteng, running on Direct3D 9. Its behaviour is traced from inteng's own code, screen by screen.
+AVP_OpenInteng is an open-source level editor for Aliens versus Predator (Classic 2000) that recreates Rebellion's inteng, screen by screen. Maps made with it play in the Steam game and in AvPx.
 
 **New:** see [What's new](Whats-new) for the newest builds.
 
+
 ## Contents
 
-1. [Start here](#start-here)
-2. [The screen](#the-screen)
-3. [Moving around and drawing](#moving-around-and-drawing)
-4. [Construction (the hub)](#construction-the-hub)
-5. [Module Linking (Reviewed)](#module-linking)
-6. [Adjacent Modules](#adjacent-modules)
-7. [Path](#path)
-8. [Waypoint](#waypoint)
-9. [Strategy](#strategy)
-10. [Object Placement](#object-placement)
-11. [Light Sourcing](#light-sourcing)
-12. [Hierarchy (animation)](#hierarchy-animation)
-13. [Texture Map](#texture-map)
-14. [Track Editing](#track-editing)
-15. [Shape Mode (Reviewed)](#shape-mode)
-16. [Video](#video)
-17. [Sky Map (AvPx)](#sky-map)
-18. [Differences from inteng](#differences-from-inteng)
+1. [Install & Basics](#install--basics)
+2. [Quick start](#quick-start)
+3. [The screen](#the-screen)
+4. [Moving around and drawing](#moving-around-and-drawing)
+5. [Construction (the hub)](#construction-the-hub)
+6. [Module Linking (Reviewed)](#module-linking)
+7. [Adjacent Modules](#adjacent-modules)
+8. [Path](#path)
+9. [Waypoint](#waypoint)
+10. [Strategy](#strategy)
+11. [Object Placement](#object-placement)
+12. [Light Sourcing](#light-sourcing)
+13. [Hierarchy (animation)](#hierarchy-animation)
+14. [Texture Map](#texture-map)
+15. [Track Editing](#track-editing)
+16. [Shape Mode (Reviewed)](#shape-mode)
+17. [Video](#video)
+18. [Sky Map (AvPx)](#sky-map)
+19. [Differences from inteng](#differences-from-inteng)
 
 ---
 
-## Start here
+## Install & Basics
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
+<p>AVP_OpenInteng is a level editor for <b>Aliens versus Predator</b> (Classic 2000). It does what Rebellion's own editor,
+<i>inteng</i>, did, screen by screen. The rooms themselves are made in Blender with the BlendRIF plugin; everything else is done here.</p>
 
-<p>AVP_OpenInteng is a level editor for <b>Aliens versus Predator</b> (2000). It does what Rebellion's own editor, <i>inteng</i>,
-did: link the level's modules, place objects and enemies, give them their behaviour, light the level, lay out the AI's paths and
-waypoints, animate the models. Every screen, menu, key, colour and word was traced from inteng's own code, so it behaves as inteng did.
-Where inteng had a bug, ours does what inteng meant to do, and says so (see <a href="Differences-from-inteng">Differences from inteng</a>).
-Geometry and textures are made in Blender with the BlendRIF plugin; everything else is done here.</p>
-<div><b>Status: alpha.</b> New builds arrive often. Each screen below says what works; each menu's table lists every
-item with its state in this build. </div>
+<ul><li><b>Install.</b> With Aliens versus Predator Classic installed, put <code>AVP_OpenInteng.exe</code>, its DLLs and
+<code>AVP_OpenInteng.ini</code> in the game's <code>Tools</code> folder, beside inteng (<code>inteng.exe</code>, <code>font16.fnt</code>,
+<code>font8.fnt</code>). The editor reads inteng's icons, names and fonts from those files; without them it still works, with plain boxes,
+and says so.</li>
+<li><b>Open a level.</b> Double-click a <code>.rif</code>, drag it onto the exe, or right-click it and <b>Open with</b>. Started with no
+file, the editor says <i>"Please load a rif file by double clicking on it"</i> and quits, as inteng did.</li>
+<li><b>Save.</b> Saving writes the level you opened, in its own place, so the game sees your changes at once. The level as it was when you
+opened it is kept beside it as <code>.rif.bak</code>. The hub's <b>File</b> menu holds <b>Save</b>; like inteng, the editor also saves
+by itself when you leave a screen after a change. Sky Map, and closing the window, ask <b>Save changes?</b> first.</li>
+<li><b>Window size.</b> It opens at the size in inteng's <code>IntengOptions.ini</code>, kept within your monitor.
+<code>-r1280x720</code> and <code>-w</code> (a normal window) work as inteng's did.</li></ul>
 
-#### How the screens work together
+[Back to the contents](#contents)
 
-<p>A level is cut into <b>modules</b>: box-shaped rooms, and pieces of rooms, that never overlap. Almost every screen answers one of
-four questions about the level. Screens that answer the same question are used together, usually in the order given.</p>
+---
+
+## Quick start
+
+<p>For a brand new map, built in Blender and opened here:</p>
+
+<ol><li><b>Module Linking is your first stop.</b> It works out which rooms can be seen from which, so the game knows what to draw and
+what to leave out: <b>AutoLink</b>, <b>Environment</b>, then wait (<a href="#module-linking">Module Linking</a>). It goes along with the
+screens that say where creatures can go: <a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a> and
+<a href="#path">Path</a>. Leave Module Linking with <b>Mode</b>, <b>Exit + New Adjacencies</b> and every room's neighbours are worked out
+from its links.</li>
+<li><b>Textures and lighting are your next stop: how the map looks.</b> <a href="#texture-map">Texture Map</a> puts pictures on the
+polygons, and <a href="#light-sourcing">Light Sourcing</a> places the lights and saves their light into the level. The sky: in the stock
+game a room shows the sky when it has the <b>Sky Visible</b> flag, set in <a href="#strategy">Strategy</a>; in AvPx the level has a sky of
+its own, made in <a href="#sky-map">Sky Map</a>.</li>
+<li><b>Then what is in the map and what it does.</b> <a href="#object-placement">Object Placement</a> puts things in the level and
+<a href="#strategy">Strategy</a> gives them their behaviour; <a href="#track-editing">Track Editing</a> moves lifts and platforms.</li></ol>
+
+#### The screens, by what the game does with them
+
+<p>A level is cut into <b>modules</b>: box-shaped rooms, and pieces of rooms, that never overlap. Screens that answer the same question
+are used together, usually in the order given.</p>
 
 <table>
 <tr><th>The question</th><th>The screens, in the order you use them</th><th>What the game does with it</th></tr>
@@ -56,7 +81,7 @@ a simpler way, from room to room (the next row).</td></tr>
 <tr><td><b>Where can creatures go?</b></td>
 <td><a href="#module-linking">Module Linking</a> (leave it with <b>Mode</b>, <b>Exit + New Adjacencies</b>), then
 <a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a>, <a href="#path">Path</a></td>
-<td><b>Neighbours and entry points:</b> a creature out of sight goes from a module to one of its <b>adjacent</b> modules, and comes in at
+<td><b>Neighbours (touching modules) and entry points:</b> a creature out of sight goes from a module to one of its <b>adjacent</b> modules, and comes in at
 the pair's <b>entry point</b>. The player's scent spreads the same way, from neighbour to neighbour, and aliens out of sight follow it.
 Leaving Module Linking with Exit + New Adjacencies works the neighbours and entry points out from the links; Adjacent Modules is where
 you look at them and correct them.<br>
@@ -73,43 +98,21 @@ along the track made in Track Editing, an enemy on patrol follows a path, and a 
 <td><a href="#texture-map">Texture Map</a>, <a href="#light-sourcing">Light Sourcing</a>, <a href="#sky-map">Sky Map</a>,
 <a href="#hierarchy-animation">Hierarchy</a>, <a href="#shape-mode">Shape Mode</a></td>
 <td>Texture Map puts pictures on polygons. Light Sourcing works out the light kept at every corner of every polygon: save it again after
-rooms or lights change. Sky Map is the level's sky. Hierarchy shows a model's skeleton and animations. Shape Mode is how an object
+rooms or lights change. Sky Map is the level's sky in AvPx. Hierarchy shows a model's skeleton and animations. Shape Mode is how an object
 breaks into pieces.</td></tr>
 </table>
 
-<p>The rooms themselves, their shapes and their first textures, are made in Blender with the BlendRIF plugin.
-<a href="#construction-the-hub">Construction</a> is the screen every other one is opened from.</p>
+<p><a href="#construction-the-hub">Construction</a> is the screen every other one is opened from.</p>
 
-#### What you need
-
-<ul><li>Aliens versus Predator Classic installed. The editor reads the game's own data: shapes, textures, sounds.</li>
-<li>The editor in the game's <code>Tools</code> folder, beside inteng: <code>AVP_OpenInteng.exe</code>, its DLLs, <code>AVP_OpenInteng.ini</code>.</li>
-<li>inteng's own files in that folder: <code>inteng.exe</code>, <code>font16.fnt</code>, <code>font8.fnt</code>. The editor reads inteng's
-icons, shape names, light marker and fonts from them when it starts; none of inteng is copied into the editor. Without them it still
-works, with plain boxes and markers, and says so.</li></ul>
-
-#### Opening a level
-
-<ul><li>Double-click a <code>.rif</code>, drag it onto <code>AVP_OpenInteng.exe</code>, or right-click it, <b>Open with</b>, and pick the
-editor (tick "Always" once). Any level opens, from <code>avp_rifs</code>, <code>avp_huds</code> or your own folders.</li>
-<li>Started with no file it says <i>"Please load a rif file by double clicking on it"</i> and quits, as inteng did.</li>
-<li>It opens at the size in inteng's <code>IntengOptions.ini</code> (Screen Width / Height), kept within your monitor: a borderless window
-over the whole screen when it fills it, otherwise a normal window. <code>-r1280x720</code> and <code>-w</code> work as inteng's did
-(<code>-w</code>: always a normal window). The editor only reads that file; inteng keeps it.</li></ul>
-
-#### Saving
-
-<ul><li><b>Save</b> writes the level <b>you opened</b>, at its own place (for example <code>avp_rifs\Genshd1.rif</code>), so the game and
-inteng see your changes at once.</li>
-<li>The level <b>as you opened it this sitting</b> is kept beside it as <code>Genshd1.rif.bak</code>: however many saves you make, the
-<code>.bak</code> is the level from before you started.</li>
-<li>It writes safely: first to a temporary file in the same folder, which the game's own loader reads back, and only then is it swapped in.
-If anything fails, your file is untouched and the message says which file and why.</li>
-<li><b>Like inteng, it also saves by itself</b>, without asking: leaving Module Linking after changing links, Set Current, the end of
-AutoLink / Delete Links / Load from file / Add Reverse Links, leaving a mode, and leaving or quitting the hub after a change.
-Sky Map is the exception: leaving it with changes not saved asks <b>Save changes?</b> first (Yes saves, No leaves them in the editor, Cancel stays).
-Closing the window with changes not saved asks <b>Save changes?</b> first as well (seen on Sky Map's test level); it writes nothing until you answer.</li>
-<li>The hub's <b>File</b> menu holds <b>Save</b> (our addition: inteng's hub has none), with Quit, Export map..., Write C File and Write Asc File. A screen's own menus need not have a Save: Sky Map's and Waypoint's <b>Mode</b> menus hold only their own rows and <b>Exit</b>, and their changes are saved when you leave with <b>Mode, Exit</b> (Sky Map asks first).</li></ul>
+> ### Open Inteng works for both games: the Steam game and AvPx
+>
+> **Open Inteng was made to replace the original inteng, and it also supports the extras of AvPx ([Melanikus/AvP](https://github.com/Melanikus/AvP)).**
+> A map saved here works in both games, and it is **the same file**. The Steam game plays it as any map; AvPx plays it with the extras.
+>
+> Everything AvPx adds is written into one section of the level file, a chunk named **`AVPXDATA`**, which the Steam game does not read.
+> Inside it each extra has its own record: `AVPXSYST`, `AVPXSUNS` and `AVPXSHIP` (the sky made in Sky Map: its star system, the level's
+> sun, the ships), `AVPXWATR`, `AVPXFALL` and `AVPXRAIN` (water, waterfalls, rain), `AVPXPRNT` (an object that follows another: Set Parent)
+> and `AVPXRIDE` (a moving object that carries what stands on it).
 
 [Back to the contents](#contents)
 
@@ -496,7 +499,7 @@ The row, lit.
 The window.
 <ol><li value="1">The status line: <b>Entry points calculated: 192 worked out, 27 changed</b>.</li></ol>
 
-<ol start="3"><li>Click <b>Ok</b>. The level is saved. In the test run this page was made from, the status line reads <b>Entry points calculated: 192 worked out, 27 changed; Saved a copy: Stranded-edited.rif</b>, because a hidden test run writes a copy in its own folder and never the file it opened; the editor you run writes over the level you opened and keeps the one before as <code>.bak</code> (see Start here, Saving).</li><li><b>Mode &gt; Exit</b> goes back to Construction.</li></ol>
+<ol start="3"><li>Click <b>Ok</b>. The level is saved. In the test run this page was made from, the status line reads <b>Entry points calculated: 192 worked out, 27 changed; Saved a copy: Stranded-edited.rif</b>, because a hidden test run writes a copy in its own folder and never the file it opened; the editor you run writes over the level you opened and keeps the one before as <code>.bak</code> (see Install &amp; Basics, Save).</li><li><b>Mode &gt; Exit</b> goes back to Construction.</li></ol>
 
 <img src="images/am-exit.png" alt="Construction, with the frame rate and polygon count at the top left" width="1008">
 
