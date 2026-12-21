@@ -71,17 +71,17 @@ its own, made in <a href="#sky-map">Sky Map</a>.</li>
 
 #### The screens, by what the game does with them
 
-<p>A level is cut into <b>modules</b>: box-shaped rooms, and pieces of rooms, that never overlap. Screens that answer the same question
+<p>A level is cut into <b>modules</b>: box-shaped rooms, and pieces of rooms, that never overlap. Screens on the same row
 are used together, usually in the order given.</p>
 
 <table>
-<tr><th>The question</th><th>The screens, in the order you use them</th><th>What the game does with it</th></tr>
-<tr><td><b>What does the player see when standing in a particular room?</b></td>
+<tr><th>Purpose</th><th>Mode</th><th>Description</th></tr>
+<tr><td><b>Room visibility</b></td>
 <td><a href="#module-linking">Module Linking</a></td>
-<td>Standing in a module, the game draws only the modules <b>linked</b> to it; the rooms behind a door are drawn while the door is open.
+<td>Standing in a module (a room), the game draws only the modules <b>linked</b> to it; the rooms behind a door are drawn while the door is open.
 The same links decide which creatures are in the player's sight. A creature in sight is steered step by step; one out of sight moves in
 a simpler way, from room to room (the next row).</td></tr>
-<tr><td><b>Where can creatures go?</b></td>
+<tr><td><b>NPC pathfinding</b></td>
 <td><a href="#module-linking">Module Linking</a> (leave it with <b>Mode</b>, <b>Exit + New Adjacencies</b>), then
 <a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a>, <a href="#path">Path</a></td>
 <td><b>Neighbours (touching modules) and entry points:</b> a creature out of sight goes from a module to one of its <b>adjacent</b> modules, and comes in at
@@ -95,13 +95,13 @@ too when the room has waypoints; the links marked alien only are for aliens alon
 screen, as small orange cubes.<br>
 <b>Paths, for marines:</b> a path is a patrol route, a list of modules in order. A marine walks it once its strategy names the path, and
 so does a predator the computer plays; a generator gives its path to the marines it makes. Aliens never follow a path.</td></tr>
-<tr><td><b>What do things do?</b></td>
+<tr><td><b>Object placement and behaviour</b></td>
 <td><a href="#object-placement">Object Placement</a>, <a href="#strategy">Strategy</a>, <a href="#track-editing">Track Editing</a>,
 <a href="#path">Path</a>, <a href="#video">Video</a></td>
 <td>Object Placement puts a thing in the level: a switch, a weapon, an enemy, a generator, a sound, the player's start. Strategy gives it
 its behaviour and names what it acts on (a switch opens a door, a generator makes enemies, a message plays). A lift or a platform moves
 along the track made in Track Editing, a marine on patrol follows the path its strategy names, and a message can play a film made in Video.</td></tr>
-<tr><td><b>How does it look?</b></td>
+<tr><td><b>Textures, lighting and sky</b></td>
 <td><a href="#texture-map">Texture Map</a>, <a href="#light-sourcing">Light Sourcing</a>, <a href="#sky-map">Sky Map</a>,
 <a href="#hierarchy-animation">Hierarchy</a>, <a href="#shape-mode">Shape Mode</a></td>
 <td>Texture Map puts pictures on polygons. Light Sourcing works out the light kept at every corner of every polygon: save it again after
@@ -378,13 +378,52 @@ has any).</p>
 
 ## Adjacent Modules
 
-> Written from a test run of this build (Windows, hidden, a copy of Stranded), with the camera in the start room so a module can be picked by a click on it. Every menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.
+> Written from a test run of this build (Windows, hidden, a copy of Stranded). Every picture of the view is taken from the same kind of place: a camera 45 degrees up and 135 degrees round from the module, near for one module and farther back when a step takes in more of them (the three distances are named in the tour's header: 4 m, 9 m and 11 m). The click that picks a module is made from inside the room. Every menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.
 
 <p>Adjacent Modules: which modules each module touches, so the game knows where an alien or a marine can pass from one to the next. The bar across the top has <b>Mode</b>, <b>Link</b>, <b>Base</b>, <b>View Mode</b> and <b>Misc</b>. Colours in the view: the picked module is magenta, the neighbours of the current module are yellow, and <b>Show All</b> paints every module that has a list blue.</p>
 
+#### You do not build these lists by hand
+
+<p>The lists come from <b>Module Linking</b> (see its section): link the level there, leave it with <b>Mode &gt; Exit + New Adjacencies</b>, and every module gets its neighbours, and their entry points, from its links. This screen is for <b>looking</b> at the result and correcting it: <b>Show All</b> and <b>Find Not Done</b> find what is missing, <b>Add</b> and <b>Delete</b> fix a pair the editor got wrong, <b>Set Current</b> writes the change.</p>
+<p>An <b>entry point</b> is the place where an alien or a marine passes from a module into its neighbour. Every neighbour on a module's list has one. The editor works them out whenever a list is written (<b>Add</b>, <b>Set Current</b>, Module Linking's two exit rows) and for the whole level with <b>Misc &gt; Recalculate Entry Points</b>. This screen does not draw them: to see them, open the Waypoint screen on an AI module (see the end of this section and the Waypoint section).</p>
+
+#### How Module Linking makes them
+
+<p>For: a level with modules that have no list. <b>Mode &gt; Exit + New Adjacencies</b> in Module Linking.</p>
+<ol><li>In Module Linking, the <b>Mode</b> menu has two rows that leave the screen and make the lists: <b>Exit + New Adjacencies</b> and <b>Exit + All Adjacencies</b>.</li></ol>
+
+<img src="images/am-ml-menu.png" alt="Module Linking's Mode menu with Exit + New Adjacencies lit" width="800">
+
+The row, lit.
+
+<ol start="2"><li><b>Exit + New Adjacencies</b> makes a list for each module that has none yet. For every module, and every module it is linked to, whose boxes meet with an opening wide enough, each goes on the other's list. Then every entry point is worked out.</li></ol>
+
+<img src="images/am-ml-new.png" alt="The first screen after the exit: the level as lines, the four text lines top left" width="1008">
+
+After the exit.
+<ol><li value="1">The status line says: <b>Adjacent module data for the new modules: 0 modules made (0 entries), 38 had no module data; Entry points calculated: 192 worked out, 27 changed; Saved a copy: Stranded-edited.rif</b>. Stranded's modules that can have a list already had one, so none was made. (<b>Saved a copy</b> is the test run's stand-in for the real save: see <i>Start here, Saving</i>.)</li></ol>
+
+<ol start="3"><li>Open <b>Mode &gt; Adjacent Modules</b>, <b>Base &gt; Show All</b>: every module with a list is blue.</li></ol>
+
+<img src="images/am-showall-new.png" alt="The whole level in blue, a few white lines at the bottom left" width="1008">
+
+<b>Show All</b> after.
+<ol><li value="1">The status line: <b>Show All: 66 modules have adjacent modules (blue), 1 has none (white)</b>. The same 66 as before the exit: on this level the exit changed nothing but the entry points.</li></ol>
+
+<ol start="4"><li><b>Exit + All Adjacencies</b> makes every list again, so it asks first.</li></ol>
+
+<img src="images/am-ml-all-ask.png" alt="The question: Do you want to regenerate adjacent module data? Yes and No" width="1008">
+
+The question: <b>Do you want to regenerate adjacent module data? This will mess up any one-way adjacencies that have been set up.</b>
+<ol><li value="1">After <b>Yes</b> the status line says: <b>Adjacent module data for every module: 66 modules made (182 entries), 38 had no module data; Entry points calculated: 185 worked out, 185 changed; Saved a copy: Stranded-edited.rif</b>.</li><li value="2">A hand-made pair that the editor's meeting test does not find is lost by this row; the test is the editor's own port of inteng's, and finds between 94 and 99 of every 100 pairs of the stock levels (from the editor's code, not measured here).</li></ol>
+
+<img src="images/am-showall-all.png" alt="Show All after Exit + All Adjacencies: the same blue picture" width="1008">
+
+<b>Show All</b> after <b>Exit + All Adjacencies</b>: again 66 modules with a list, 1 without.
+
 #### Making a module current, and seeing its neighbours
 
-<p>For: the module whose neighbours you want to see or change. Click it to pick it, then make it the current one.</p>
+<p>For: the module whose neighbours you want to see or change. Click it to pick it, then make it the current one. The camera for the pictures is the one 9 m out, so the module and its neighbours are all in view.</p>
 <ol><li>Click the module (here the start room). The status line says which one: <b>Picked: module 59 (base1b), 2.9 m away</b>.</li><li>The bar's <b>Base</b> menu: <b>Set Current</b>.</li></ol>
 
 <img src="images/am-setcurrent-menu.png" alt="The Base menu with Set Current lit" width="800">
@@ -393,14 +432,10 @@ The row, lit.
 
 <ol start="3"><li>The picked module is now the current one, and its list is written. Its neighbours turn yellow.</li></ol>
 
-<img src="images/am-setcurrent.png" alt="The start room's neighbours drawn in yellow, some lines in blue; the status line names the current module" width="1008">
+<img src="images/am-setcurrent.png" alt="The current module's neighbours drawn in yellow, some lines in blue" width="1008">
 
 Set Current.
 <ol><li value="1">The status line: <b>Current module: base1b (4 adjacent modules)</b>.</li></ol>
-
-<img src="images/am-neighbours.png" alt="The same module and its neighbours seen from outside the room, yellow and blue" width="1008">
-
-The current module and its neighbours, seen from outside the room.
 
 #### Adding and taking away a neighbour
 
@@ -411,25 +446,25 @@ The current module and its neighbours, seen from outside the room.
 
 The row, lit.
 
-<img src="images/am-add-listed.png" alt="The picked module base1c in magenta, the status line saying it is on the list already" width="1008">
+<img src="images/am-add-listed.png" alt="The picked module in magenta among the yellow; the status line says it is on the list already" width="1008">
 
 <b>Add</b> on a listed module.
 <ol><li value="1">The status line: <b>Add: that module is on the list already</b>.</li></ol>
 
 <ol start="2"><li><b>Link &gt; Delete</b> takes it off the list.</li></ol>
 
-<img src="images/am-delete.png" alt="The same view after Delete: no yellow where base1c's lines were, apart from a thin sliver at the bottom right edge" width="1008">
+<img src="images/am-delete.png" alt="The same view after Delete: the neighbour's lines at the lower left are white, not yellow" width="1008">
 
-<b>Delete</b>.
+<b>Delete</b>: the lines at the lower left, which were yellow, are white.
 <ol><li value="1">The status line: <b>Delete: base1c is not adjacent any more (written into the level at Set Current, Find Not Done or Exit)</b>. The change is kept in the editor until then.</li><li value="2">With nothing picked, <b>Delete</b> says <b>Delete: pick a module that is on the list</b>.</li></ol>
 
-<img src="images/am-delete-none.png" alt="The status line: Delete: pick a module that is on the list" width="1008">
+<img src="images/am-delete-none.png" alt="The same view; the status line: Delete: pick a module that is on the list" width="1008">
 
 <b>Delete</b> with nothing picked.
 
 <ol start="3"><li>Pick base1c again and <b>Link &gt; Add</b>: it is a neighbour again, and its lines turn yellow.</li></ol>
 
-<img src="images/am-add.png" alt="After Add: the neighbour's lines drawn in yellow again" width="1008">
+<img src="images/am-add.png" alt="After Add: the neighbour's lines at the lower left are yellow again" width="1008">
 
 <b>Add</b>.
 <ol><li value="1">The status line: <b>Add: base1c is adjacent to base1b now (written into the level at Set Current, Find Not Done or Exit)</b>.</li></ol>
@@ -438,14 +473,14 @@ The row, lit.
 
 #### Showing every module's state, and the ones with no neighbours
 
-<p>For: finding what is left to do.</p>
+<p>For: finding what is left to do. <b>Show All</b> takes in the whole level, so its camera is the farthest of the three, 11 m out (farther, no place round the module is clear of the walls).</p>
 <ol><li><b>Base &gt; Show All</b> paints every module that has a list blue and leaves the others white.</li></ol>
 
 <img src="images/am-showall-menu.png" alt="The Base menu with Show All lit" width="800">
 
 The row, lit.
 
-<img src="images/am-showall.png" alt="Everything drawn in blue" width="1008">
+<img src="images/am-showall.png" alt="Everything drawn in blue, a few white lines at the bottom left" width="1008">
 
 Show All.
 <ol><li value="1">The status line: <b>Show All: 66 modules have adjacent modules (blue), 1 has none (white)</b>.</li></ol>
@@ -466,21 +501,21 @@ Find Not Done.
 
 <b>Toggle View Distance</b>.
 
-<ol start="2"><li><b>Misc &gt; Select by polygons</b>: <b>Select by polygons: off (a click takes the object whose centre is nearest the pointer)</b>.</li></ol>
+<ol start="2"><li><b>Misc &gt; Select by polygons</b>: <b>Select by polygons: off (a click takes the object whose centre is nearest the pointer)</b>. The picture changes little; the status words are the proof.</li></ol>
 
 <img src="images/am-bypolygons.png" alt="The same view; the status line says Select by polygons: off" width="1008">
 
 <b>Select by polygons</b>.
 
-<ol start="3"><li><b>View Mode &gt; Polyline</b>: <b>Draw mode: polyline, every polygon a white line</b>. <b>View Mode &gt; Filled Polyline</b>: <b>Draw mode: filled polyline, the polygons with white lines</b>.</li></ol>
+<ol start="3"><li><b>View Mode &gt; Polyline</b>: <b>Draw mode: polyline, every polygon a white line</b>. <b>View Mode &gt; Filled Polyline</b>: <b>Draw mode: filled polyline, the polygons with white lines</b>; a few lines of the view are different.</li></ol>
 
 <img src="images/am-polyline.png" alt="Polyline mode: every polygon a white line" width="1008">
 
 Polyline.
 
-<img src="images/am-filled.png" alt="Filled polyline mode: the same view, a few lines fewer" width="1008">
+<img src="images/am-filled.png" alt="Filled polyline mode: the same view with some lines moved" width="1008">
 
-Filled polyline. The two look alike on this level; the status words say which is on.
+Filled polyline.
 
 #### Copy from VModules
 
@@ -492,7 +527,7 @@ Filled polyline. The two look alike on this level; the status words say which is
 
 #### Recalculate Entry Points, and leaving
 
-<p>For: the entry points the aliens use between modules, worked out again for the whole level.</p>
+<p>For: the entry points worked out again for the whole level.</p>
 <ol><li><b>Misc &gt; Recalculate Entry Points</b>.</li></ol>
 
 <img src="images/am-recalc-menu.png" alt="The Misc menu with Recalculate Entry Points lit" width="800">
@@ -508,9 +543,21 @@ The window.
 
 <ol start="3"><li>Click <b>Ok</b>. The level is saved. In the test run this page was made from, the status line reads <b>Entry points calculated: 192 worked out, 27 changed; Saved a copy: Stranded-edited.rif</b>, because a hidden test run writes a copy in its own folder and never the file it opened; the editor you run writes over the level you opened and keeps the one before as <code>.bak</code> (see Install &amp; Basics, Save).</li><li><b>Mode &gt; Exit</b> goes back to Construction.</li></ol>
 
-<img src="images/am-exit.png" alt="Construction, with the frame rate and polygon count at the top left" width="1008">
+<img src="images/am-exit.png" alt="Construction, with the four text lines at the top left" width="1008">
 
 Back in Construction.
+
+#### Seeing the entry points: the Waypoint screen
+
+<p>This screen draws no entry point. They are drawn on the <b>Waypoint</b> screen, on its AI modules page: pick a module, right-click, <b>Edit Module</b>, and the entry points of that AI module are the small orange cubes. (See the Waypoint section: its <b>Entry points</b> menu has <b>Fly</b>, <b>Delete</b> and <b>Recalculate all</b>.)</p>
+
+<img src="images/am-entry-stop3.png" alt="Waypoint's AI modules page: the AI module in yellow, two orange cubes among its modules" width="1008">
+
+The AI module of the start room, from 11 m out. The orange cubes are two of its entry points.
+
+<img src="images/am-entry-stop2.png" alt="The same from 9 m: the same two orange cubes, nearer" width="1008">
+
+The same, from 9 m.
 
 [Back to the contents](#contents)
 
