@@ -39,7 +39,7 @@ waypoints, animate the models. Every screen, menu, key, colour and word was trac
 Where inteng had a bug, ours does what inteng meant to do, and says so (see <a href="Differences-from-inteng">Differences from inteng</a>).
 Geometry and textures are made in Blender with the BlendRIF plugin; everything else is done here.</p>
 <div><b>Status: alpha.</b> New builds arrive often. Each screen below says what works; each menu's table lists every
-item with its state in this build. Module Linking, AutoLink and Strategy are the most complete; Texture Map the least.</div>
+item with its state in this build. </div>
 
 #### What you need
 
@@ -67,9 +67,10 @@ inteng see your changes at once.</li>
 <li>It writes safely: first to a temporary file in the same folder, which the game's own loader reads back, and only then is it swapped in.
 If anything fails, your file is untouched and the message says which file and why.</li>
 <li><b>Like inteng, it also saves by itself</b>, without asking: leaving Module Linking after changing links, Set Current, the end of
-AutoLink / Delete Links / Load from file / Add Reverse Links, leaving any mode, and leaving or quitting the hub after a change.
-Closing the window writes nothing. <span>next build</span></li>
-<li>Save is in each screen's first menu (Mode or File), and on the hub's <b>File, Save</b> (our addition: inteng's hub has none).</li></ul>
+AutoLink / Delete Links / Load from file / Add Reverse Links, leaving a mode, and leaving or quitting the hub after a change.
+Sky Map is the exception: leaving it with changes not saved asks <b>Save changes?</b> first (Yes saves, No leaves them in the editor, Cancel stays).
+Closing the window with changes not saved asks <b>Save changes?</b> first as well (seen on Sky Map's test level); it writes nothing until you answer.</li>
+<li>The hub's <b>File</b> menu holds <b>Save</b> (our addition: inteng's hub has none), with Quit, Export map..., Write C File and Write Asc File. A screen's own menus need not have a Save: Sky Map's and Waypoint's <b>Mode</b> menus hold only their own rows and <b>Exit</b>, and their changes are saved when you leave with <b>Mode, Exit</b> (Sky Map asks first).</li></ul>
 
 #### Safety
 
@@ -88,7 +89,7 @@ runs anything from a level, never uses a name from inside a level as a path, and
 <img src="images/hub.png" alt="Construction, the hub: a selected object in orange, inteng's own lines top left" width="1008">
 
 The hub on a level: inteng's lines top left, a selected object orange, the bar hidden.
-<ol><li value="1">inteng's lines: Frame Rate, Speed and View Distance. The menu bar is hidden until the pointer touches the top edge or Ctrl is held.</li><li value="2">The selected object, drawn orange as inteng draws a selection on the hub.</li><li value="3">Only what lies within the view distance is drawn (H / N change it).</li></ol>
+<ol><li value="1">inteng's lines: Frame Rate, Speed, View Distance and Polygon count. The menu bar is hidden until the pointer touches the top edge or Ctrl is held.</li><li value="2">The selected object, drawn orange as inteng draws a selection on the hub.</li><li value="3">Only what lies within the view distance is drawn (H / N change it).</li></ol>
 
 <p>The editor looks like inteng: a black view, inteng's white lines of text top left, and inteng's menus. Everything is drawn in
 <b>inteng's own font</b> (<code>font16.fnt</code>), crisp, one pixel per dot.</p>
@@ -100,8 +101,7 @@ The hub on a level: inteng's lines top left, a selected object orange, the bar h
 A row with a triangle opens a <b>sub-menu</b> (for example <b>Mode, Strategy Data</b>: Normal / No Textures).</li>
 <li>Click a title to open it. Once one is open, moving onto another title opens that one.</li>
 <li>Menus and dialogs are drawn over everything; while a menu is up, inteng's lines aren't drawn.</li>
-<li>Screens inteng built in code (Strategy, Path, Waypoint, Hierarchy, Texture Map, Track Editing) have <b>two bars</b>, as inteng had;
-a row too long for the window wraps onto another row. A <b>right click</b> in the view opens the screen's own pop-up menu at the pointer.</li></ul>
+<li>Screens inteng built in code (Strategy, Path, Waypoint, Hierarchy, Texture Map, Track Editing) have a menu bar of their own, as inteng had; a row too long for the window wraps onto another row. A <b>right click</b> in the view opens the screen's own pop-up menu at the pointer, and on some screens that pop-up holds the rest of the rows: Waypoint's bar holds <b>Mode</b>, <b>Entry points</b>, <b>Help</b> and <b>Alien auto waypoint</b>, and its other rows are in the pop-up; Texture Map shows one bar (<b>Mode</b>, <b>Options</b>, <b>Misc</b>, <b>Anim</b>, <b>Copy Texturing</b>, <b>Selection</b>, <b>Import</b>, <b>AvPx Sky Map</b>).</li></ul>
 
 #### Dialogs and messages
 
@@ -335,30 +335,139 @@ has any).</p>
 
 ## Adjacent Modules
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
+> Written from a test run of this build (Windows, hidden, a copy of Stranded), with the camera in the start room so a module can be picked by a click on it. Every menu row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.
 
-<p>The AI's map of the level: for each module, the modules next to it and the <b>entry points</b> where you cross from one to the other.
-The game builds its AI module graph from these, so aliens and NPCs find their way room to room when you can't see them.</p>
+<p>Adjacent Modules: which modules each module touches, so the game knows where an alien or a marine can pass from one to the next. The bar across the top has <b>Mode</b>, <b>Link</b>, <b>Base</b>, <b>View Mode</b> and <b>Misc</b>. Colours in the view: the picked module is magenta, the neighbours of the current module are yellow, and <b>Show All</b> paints every module that has a list blue.</p>
 
-#### Working out the AI's entry points
+#### Making a module current, and seeing its neighbours
 
-<p>For: after building or changing rooms, so aliens and NPCs find their way.</p>
-<ol><li><b>Mode, Adjacent Modules</b> on the hub, <b>Misc, Recalculate Entry Points</b>, <b>Ok</b>: they are worked out, and the level is saved.</li></ol>
+<p>For: the module whose neighbours you want to see or change. Click it to pick it, then make it the current one.</p>
+<ol><li>Click the module (here the start room). The status line says which one: <b>Picked: module 59 (base1b), 2.9 m away</b>.</li><li>The bar's <b>Base</b> menu: <b>Set Current</b>.</li></ol>
 
-<img src="images/adjcalc.png" alt="Misc, Recalculate Entry Points" width="1008">
+<img src="images/am-setcurrent-menu.png" alt="The Base menu with Set Current lit" width="800">
 
-Entry points calculated.
-<ol><li value="1">Entry points calculated: Ok, and the level is saved.</li><li value="2">How many were worked out, and how many changed.</li></ol>
+The row, lit.
 
-<ul><li>Or leave Module Linking with <b>Exit + New Adjacencies</b>: the same, for the modules that changed.</li></ul>
+<ol start="3"><li>The picked module is now the current one, and its list is written. Its neighbours turn yellow.</li></ol>
 
-#### By hand
+<img src="images/am-setcurrent.png" alt="The start room's neighbours drawn in yellow, some lines in blue; the status line names the current module" width="1008">
 
-<ul><li><b>Base, Set Current</b> a module; <b>Link, Add / Delete</b> its neighbours.</li>
-<li><b>Recalculate Entry Points</b>: inteng's own computation (it matches the stock levels).</li>
-<li><b>Find Not Done</b>: the modules with no neighbours yet. <b>Show All</b>: which modules have a list.</li>
-<li>Leaving Module Linking with <b>Exit + New Adjacencies</b> / <b>Exit + All Adjacencies</b> works these out for you.</li></ul>
-<details><summary><span>Every menu item and its state</span> <span><b>11</b> work · 1 did nothing in inteng · of 12</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Add</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Link</td><td>Copy from VModules</td><td><span>Did nothing in inteng either</span></td></tr><tr><td>Base</td><td>Set Current</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Show All</td><td><span>Works</span></td></tr><tr><td>Base</td><td>Find Not Done</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Polyline</td><td><span>Works</span></td></tr><tr><td>View Mode</td><td>Filled Polyline</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Select by polygons</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Toggle View Distance</td><td><span>Works</span></td></tr><tr><td>Misc</td><td>Recalculate Entry Points</td><td><span>Works</span></td></tr></tbody></table></div></details>
+Set Current.
+<ol><li value="1">The status line: <b>Current module: base1b (4 adjacent modules)</b>.</li></ol>
+
+<img src="images/am-neighbours.png" alt="The same module and its neighbours seen from outside the room, yellow and blue" width="1008">
+
+The current module and its neighbours, seen from outside the room.
+
+#### Adding and taking away a neighbour
+
+<p>For: a module that should (or should not) count as next to the current one. Pick it, then use the <b>Link</b> menu. Each <b>Add</b> or <b>Delete</b> lets go of the pick, so pick again before the next one.</p>
+<ol><li>Pick a neighbour (here base1c, magenta). <b>Link &gt; Add</b> on a module already on the list says so.</li></ol>
+
+<img src="images/am-add-menu.png" alt="The Link menu with Add lit: Add, Delete, Copy from VModules" width="800">
+
+The row, lit.
+
+<img src="images/am-add-listed.png" alt="The picked module base1c in magenta, the status line saying it is on the list already" width="1008">
+
+<b>Add</b> on a listed module.
+<ol><li value="1">The status line: <b>Add: that module is on the list already</b>.</li></ol>
+
+<ol start="2"><li><b>Link &gt; Delete</b> takes it off the list.</li></ol>
+
+<img src="images/am-delete.png" alt="The same view after Delete: no yellow where base1c's lines were, apart from a thin sliver at the bottom right edge" width="1008">
+
+<b>Delete</b>.
+<ol><li value="1">The status line: <b>Delete: base1c is not adjacent any more (written into the level at Set Current, Find Not Done or Exit)</b>. The change is kept in the editor until then.</li><li value="2">With nothing picked, <b>Delete</b> says <b>Delete: pick a module that is on the list</b>.</li></ol>
+
+<img src="images/am-delete-none.png" alt="The status line: Delete: pick a module that is on the list" width="1008">
+
+<b>Delete</b> with nothing picked.
+
+<ol start="3"><li>Pick base1c again and <b>Link &gt; Add</b>: it is a neighbour again, and its lines turn yellow.</li></ol>
+
+<img src="images/am-add.png" alt="After Add: the neighbour's lines drawn in yellow again" width="1008">
+
+<b>Add</b>.
+<ol><li value="1">The status line: <b>Add: base1c is adjacent to base1b now (written into the level at Set Current, Find Not Done or Exit)</b>.</li></ol>
+
+<ol start="4"><li>Pick the start room and <b>Base &gt; Set Current</b> again: the list is written. Its status line also says the entry points of the module were worked out and the level was saved (in the test run this page was made from, a copy of it: a hidden test run never writes over the file it opened).</li></ol>
+
+#### Showing every module's state, and the ones with no neighbours
+
+<p>For: finding what is left to do.</p>
+<ol><li><b>Base &gt; Show All</b> paints every module that has a list blue and leaves the others white.</li></ol>
+
+<img src="images/am-showall-menu.png" alt="The Base menu with Show All lit" width="800">
+
+The row, lit.
+
+<img src="images/am-showall.png" alt="Everything drawn in blue" width="1008">
+
+Show All.
+<ol><li value="1">The status line: <b>Show All: 66 modules have adjacent modules (blue), 1 has none (white)</b>.</li></ol>
+
+<ol start="2"><li><b>Base &gt; Find Not Done</b> lists the modules that have no neighbours.</li></ol>
+
+<img src="images/am-findnotdone.png" alt="A list window titled Modules without adjacent modules, with one name" width="1008">
+
+Find Not Done.
+<ol><li value="1">The window: <b>Modules without adjacent modules</b>, here one name. <kbd>Esc</kbd> gives the list up and chooses nothing.</li></ol>
+
+#### Drawing
+
+<p>For: how the view is drawn and how far.</p>
+<ol><li><b>Misc &gt; Toggle View Distance</b> shows the view distance at the top left of the screen: <b>View Distance :173 (J and M change it)</b>.</li></ol>
+
+<img src="images/am-viewdistance.png" alt="The view with View Distance :173 at the top left" width="1008">
+
+<b>Toggle View Distance</b>.
+
+<ol start="2"><li><b>Misc &gt; Select by polygons</b>: <b>Select by polygons: off (a click takes the object whose centre is nearest the pointer)</b>.</li></ol>
+
+<img src="images/am-bypolygons.png" alt="The same view; the status line says Select by polygons: off" width="1008">
+
+<b>Select by polygons</b>.
+
+<ol start="3"><li><b>View Mode &gt; Polyline</b>: <b>Draw mode: polyline, every polygon a white line</b>. <b>View Mode &gt; Filled Polyline</b>: <b>Draw mode: filled polyline, the polygons with white lines</b>.</li></ol>
+
+<img src="images/am-polyline.png" alt="Polyline mode: every polygon a white line" width="1008">
+
+Polyline.
+
+<img src="images/am-filled.png" alt="Filled polyline mode: the same view, a few lines fewer" width="1008">
+
+Filled polyline. The two look alike on this level; the status words say which is on.
+
+#### Copy from VModules
+
+<p>For: <b>Link &gt; Copy from VModules</b> does nothing useful: the status line says <b>The old editor never finished this item: its own handler does nothing, or only part of its job</b>.</p>
+
+<img src="images/am-copyvm.png" alt="The status line: The old editor never finished this item" width="1008">
+
+<b>Copy from VModules</b>.
+
+#### Recalculate Entry Points, and leaving
+
+<p>For: the entry points the aliens use between modules, worked out again for the whole level.</p>
+<ol><li><b>Misc &gt; Recalculate Entry Points</b>.</li></ol>
+
+<img src="images/am-recalc-menu.png" alt="The Misc menu with Recalculate Entry Points lit" width="800">
+
+The row, lit.
+
+<ol start="2"><li>A window says the entry points are calculated.</li></ol>
+
+<img src="images/am-recalc.png" alt="The window: Entry points calculated, with Ok" width="1008">
+
+The window.
+<ol><li value="1">The status line: <b>Entry points calculated: 192 worked out, 27 changed</b>.</li></ol>
+
+<ol start="3"><li>Click <b>Ok</b>. The level is saved. In the test run this page was made from, the status line reads <b>Entry points calculated: 192 worked out, 27 changed; Saved a copy: Stranded-edited.rif</b>, because a hidden test run writes a copy in its own folder and never the file it opened; the editor you run writes over the level you opened and keeps the one before as <code>.bak</code> (see Start here, Saving).</li><li><b>Mode &gt; Exit</b> goes back to Construction.</li></ol>
+
+<img src="images/am-exit.png" alt="Construction, with the frame rate and polygon count at the top left" width="1008">
+
+Back in Construction.
 
 [Back to the contents](#contents)
 
@@ -492,30 +601,185 @@ The first screen. In Strategy, give the enemy or generator this path (<b>Select 
 
 ## Waypoint
 
-> This page is generated from the same source as the manual that ships with the editor (`manual\MANUAL.html` beside AVP_OpenInteng.exe). Behaviour is traced from inteng's own code.
+> Written from a test run of this build (Windows, hidden, a copy of Stranded). The camera stands outside the room for the pictures, 135 round and 45 up, so the room's walls are not between you and what is shown; the rows whose proof is the editor's words give the words. Every row is shown lit, then what it does. Everything here is what the editor shows; none of it was played in the game.
 
-<img src="images/waypoint.png" alt="Waypoint mode: the three views with boxes and links (an earlier build's picture)" width="1008">
+<p>Waypoint: the points the aliens move between. Each AI module (a group of the level's modules) has a list of alien waypoints, a list of ground waypoints and entry points. The bar across the top has <b>Mode</b>, <b>Entry points</b>, <b>Help</b> and <b>Alien auto waypoint</b>. The rest is in the pop-up of a right click, and it changes with the page you are on: the AI modules, the waypoints, the links.</p>
 
-Waypoint mode on Invasion: boxes, links, the current and base waypoints.
-<ol><li value="1">The second bar: this page's commands (Set Base, Add Link of each kind, Delete...). Long bars wrap onto another row.</li><li value="2">Top view: waypoint boxes green, links white and cyan.</li><li value="3">Side view.</li><li value="4">Front view. A box face can be dragged in any of the three views.</li><li value="5">The 3D view.</li><li value="6">The current waypoint (yellow) and the base waypoint (red).</li></ol>
+#### Picking a module, and making its AI module current
 
-<p><b>Walking inside a room.</b> Waypoints are boxes inside a module that NPCs move between to get round obstacles, and the links between
-them. (Path is the route between rooms; Adjacent Modules the map of the rooms.)</p>
+<p>For: everything starts with an AI module. Stand in a module of it (here, the start room) and click its floor.</p>
+<ol><li>Click the floor. The status line: <b>Picked: module 59 (base1b), 1.9 m away</b>.</li><li>Right-click: <b>Edit Module</b>. The AI module of the picked module becomes the current one.</li></ol>
 
-#### Making waypoints
+<img src="images/wp-editmodule-popup.png" alt="The pop-up of the AI modules page with Edit Module lit" width="800">
 
-<p>For: letting NPCs walk round obstacles inside a room.</p>
-<ol><li>Click a module, then <b>Edit Module</b>. <b>Show Alien / Ground</b> waypoints.</li>
-<li><b>Create Waypoint</b> (at the view), <b>Set Base</b>, click another waypoint, then <b>Add Link</b> of the kind you want (normal, one
-way, alien, deviation...). <kbd>,</kbd> and <kbd>.</kbd> step through the waypoints.</li>
-<li><b>Edit Extents</b>: type the box, or drag a face in any of the three views.</li></ol>
+The pop-up of the AI modules page: <b>Edit Module</b>, <b>Add Module</b>, <b>Remove Module</b>, <b>Delete Waypoints</b> and <b>Delete All Waypoints</b>.
+<ol><li value="1">The status line: <b>Edit Module: Waypoint mode: AI module 1 (14 modules)</b>.</li></ol>
 
-<img src="images/wpground.png" alt="Waypoint: a waypoint box in its module" width="1008">
+<ol start="3"><li>The module is painted (yellow lines). Seen from outside the room:</li></ol>
 
-A waypoint box in its module.
-<ol><li value="1">A waypoint box.</li><li value="2">The waypoint and the mode (Ground or Alien).</li></ol>
+<img src="images/wp-module-current.png" alt="The room seen from outside, with the current AI module drawn in yellow" width="1008">
 
-<details><summary><span>Every menu item and its state</span> <span><b>28</b> work · of 28</span></summary><div><table><thead><tr><th>Menu</th><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Mode</td><td>Show Alien Waypoints</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Show Ground Waypoints</td><td><span>Works</span></td></tr><tr><td>Mode</td><td>Exit</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Fly</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Delete</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Recalculate all</td><td><span>Works</span></td></tr><tr><td>Entry points</td><td>Help</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Module</td><td><span>Works</span></td></tr><tr><td></td><td>Add Module</td><td><span>Works</span></td></tr><tr><td></td><td>Remove Module</td><td><span>Works</span></td></tr><tr><td></td><td>Set Base</td><td><span>Works</span></td></tr><tr><td></td><td>Edit Extents</td><td><span>Works</span></td></tr><tr><td></td><td>Create Waypoint</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Waypoint</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Add Can Crawl</td><td><span>Works</span></td></tr><tr><td>Flags</td><td>Remove Can Crawl</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Alien</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Deviation allowed</td><td><span>Works</span></td></tr><tr><td></td><td>Add Link</td><td><span>Works</span></td></tr><tr><td></td><td>Delete Link</td><td><span>Works</span></td></tr><tr><td></td><td>Finish Linking</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Link - 1 way</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Alien Link</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Alien Link - 1 way</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Deviation Link</td><td><span>Works</span></td></tr><tr><td>Hightlight link flag</td><td>Add Deviation Link - 1 way</td><td><span>Works</span></td></tr><tr><td></td><td>Finish Extent Edit</td><td><span>Works</span></td></tr><tr><td></td><td>Reset Waypoint Centre</td><td><span>Works</span></td></tr></tbody></table></div></details>
+The current AI module.
+
+<ol start="4"><li><b>Add Module</b> and <b>Remove Module</b> need a pick first, and say so: <b>Add Module: pick the module to add in the view</b> and <b>Remove Module: pick a module of the current AI module</b>.</li></ol>
+
+<img src="images/wp-addmodule-popup.png" alt="The same pop-up with Add Module lit" width="800">
+
+<b>Add Module</b>, lit.
+
+<ol start="5"><li><b>Help</b> shows the keys of the page on a black screen; a click closes it.</li></ol>
+
+<img src="images/wp-keys-modules.png" alt="The keys of the AI modules page on a black screen" width="1008">
+
+The keys.
+
+#### Showing an AI module's waypoints
+
+<p>For: to see and edit the waypoints, open the current AI module's list.</p>
+<ol><li>Pick the room's floor again, then <b>Mode &gt; Show Alien Waypoints</b>.</li></ol>
+
+<img src="images/wp-show-menu.png" alt="The Mode menu with Show Alien Waypoints lit" width="800">
+
+The row, lit.
+
+<ol start="2"><li>The list opens. The status line: <b>Waypoints of AI module 1: alien list of 63</b>. The pop-up now holds the waypoints page: <b>Set Base</b>, <b>Help</b>, <b>Edit Extents</b>, <b>Create Waypoint</b>, <b>Delete Waypoint</b>, <b>Flags</b> and <b>Hightlight link flag</b> (the editor spells it as inteng did).</li></ol>
+
+<img src="images/wp-waypoints.png" alt="The AI module's waypoints seen from outside the room, with green lines" width="1008">
+
+The module's waypoints.
+
+<ol start="3"><li><b>Help</b> on this page lists the keys of the waypoints page (<kbd>C</kbd> create, <kbd>S</kbd> set base, <kbd>L</kbd> add link, <kbd>W</kbd> can crawl, <kbd>Y</kbd> the link highlight and more); a click closes it.</li></ol>
+
+<img src="images/wp-keys-waypoints.png" alt="The keys of the waypoints page on a black screen" width="1008">
+
+The keys.
+
+<ol start="4"><li><b>Mode &gt; Show Ground Waypoints</b> shows the ground list instead: <b>Waypoints of AI module 1: ground list of 0</b>. <b>Mode &gt; Exit</b> goes back to the AI modules page: <b>AI modules: Waypoint mode: pick a module, then Edit Module</b>.</li></ol>
+
+#### Making a waypoint
+
+<p>For: a new waypoint, sized in the views.</p>
+<ol><li>Right-click: <b>Create Waypoint</b>.</li></ol>
+
+<img src="images/wp-create-popup.png" alt="The waypoints page's pop-up with Create Waypoint lit" width="800">
+
+The row, lit.
+<ol><li value="1">The status line: <b>Waypoint 63 made at base's place: drag in two of the views to size it</b>. Until it is sized no pop-up row works.</li></ol>
+
+<ol start="2"><li>Drag in the top view (the left half of the window) for two axes of the box.</li></ol>
+
+<img src="images/wp-size-top.png" alt="The top view in the left half with the new box being sized" width="1008">
+
+The top view.
+<ol><li value="1">The status line: <b>Waypoint 63: size it in another view</b>.</li></ol>
+
+<ol start="3"><li>Drag in the strip above it for the third axis. The box is made.</li></ol>
+
+<img src="images/wp-size-strip.png" alt="The strip above the top view, the third axis dragged" width="1008">
+
+The strip.
+<ol><li value="1">The status line: <b>Waypoint 63 made</b>.</li></ol>
+
+<img src="images/wp-new-box.png" alt="The new waypoint's box, seen from outside the room" width="1008">
+
+The new box.
+
+<ol start="4"><li><b>Reset Waypoint Centre</b>: <b>Waypoint 63: the aim point is back in the middle of the box</b>. <b>Finish Extent Edit</b>: <b>Edit Extents finished: Waypoints of AI module 1: alien list of 64, current 63</b>.</li></ol>
+
+<img src="images/wp-finish-extent.png" alt="After Finish Extent Edit: the box in place" width="1008">
+
+Extents finished.
+
+<ol start="5"><li><b>Delete Waypoint</b> takes the new one out: <b>Waypoint 63 deleted</b>.</li></ol>
+
+#### Linking two waypoints
+
+<p>For: a link is made from the base waypoint to another.</p>
+<ol><li>Pick waypoint 1 (its box in the middle of the view): <b>Waypoint 0 is the current one</b> (the status counts from 0). Right-click, <b>Set Base</b>: <b>Base is waypoint 0: pick another, then an Add Link item</b>. The pop-up now holds the links page. (No picture: the base's box does not stand out from the room's many lines, so the status words are the proof.)</li></ol>
+
+<ol start="2"><li>Pick waypoint 2: <b>Waypoint 1 is the current one</b>. Right-click, <b>Add Link</b>. The links page also has <b>Add Link - 1 way</b>, <b>Add Alien Link</b>, <b>Add Alien Link - 1 way</b>, <b>Add Deviation Link</b>, <b>Add Deviation Link - 1 way</b> and <b>Delete Link</b>.</li></ol>
+
+<img src="images/wp-addlink-popup.png" alt="The links page's pop-up with Add Link lit" width="800">
+
+<b>Add Link</b>, lit.
+
+<ol start="3"><li>The status line: <b>Link between 0 and 1</b>. (No picture: a link is one green line among the room's many green lines, so the status words are the proof, here and for <b>Delete Link</b> below.)</li></ol>
+
+<ol start="4"><li><b>Delete Link</b> takes it away: <b>Link between 0 and 1 deleted</b>.</li></ol>
+
+#### Flags and the link highlights
+
+<p>For: the Can Crawl flag of a waypoint, and a view that paints the links of one kind (the pop-up's <b>Hightlight link flag</b>, spelled as inteng did).</p>
+<ol><li>Pick a waypoint. Right-click, <b>Flags</b>, <b>Add Can Crawl</b>. The editor says the flag never worked in the original tool, and offers the module's airduct flag instead.</li></ol>
+
+<img src="images/wp-cancrawl-box.png" alt="The Can Crawl box with Apply Module Flag and No" width="1008">
+
+The box. The text list at the top left of the screen now has a line <b>Can Crawl</b>: the waypoint has the flag.
+<ol><li value="1">The status line: <b>Can Crawl on for waypoint 0</b>.</li><li value="2">Answer <b>No</b>: <b>Can Crawl on for waypoint 0: the module left as it is (no Airduct)</b>.</li></ol>
+
+<ol start="2"><li><b>Flags</b>, <b>Remove Can Crawl</b> asks nothing; it takes the flag off the waypoint: <b>Can Crawl off for waypoint 0</b>.</li></ol>
+
+<img src="images/wp-cancrawl-off.png" alt="The same waypoint, the text list at the top left without the Can Crawl line" width="1008">
+
+Can Crawl off: the <b>Can Crawl</b> line is gone from the text list at the top left.
+
+<ol start="3"><li><b>Hightlight link flag</b> (the editor spells it as inteng did) paints the links of one kind yellow. <b>Alien</b>: <b>Waypoints of AI module 1: alien list of 63, current 0, Highlight Alien Link</b>.</li></ol>
+
+<img src="images/wp-highlight-alien.png" alt="The link of the waypoint painted yellow instead of green" width="1008">
+
+<b>Alien</b>: the link line of the current waypoint is yellow here, where it is green in the next picture.
+
+<ol start="4"><li><b>Deviation allowed</b>: <b>...current 0, Highlight Deviation Link</b>.</li></ol>
+
+<img src="images/wp-highlight-dev.png" alt="The same view with the links green" width="1008">
+
+<b>Deviation allowed</b>: no line in this view is yellow, so the waypoint has no deviation link here.
+
+#### The entry points menu
+
+<p>For: the places the aliens may come in from, between AI modules.</p>
+
+<img src="images/wp-entry-menu.png" alt="The Entry points menu: Fly, Delete, Recalculate all" width="800">
+
+The menu: <b>Fly</b>, <b>Delete</b> and <b>Recalculate all</b>.
+
+<ol><li><b>Delete</b> with fewer than two modules picked: <b>Entry points &gt; Delete: pick two modules (Shift+click): the AI modules of them lose the entry points between them</b>.</li><li><b>Fly</b>: <b>Fly: pick an entry point first (click one of the orange cubes)</b>.</li><li><b>Recalculate all</b>: <b>Recalculate all: Entry points calculated: 192 worked out, 27 changed</b>.</li></ol>
+
+#### Alien auto waypoint
+
+<p>For: the plotting of waypoints by the editor. The bar's <b>Environment</b> and <b>All stock maps</b> start a plot of every AI module, so this run only lit them. <b>Modules</b> opens a window to plot chosen ones.</p>
+
+<img src="images/wp-auto-modules.png" alt="The Alien auto waypoint window: names, counts and sizes, Ok and Cancel" width="1008">
+
+<b>Alien auto waypoint &gt; Modules</b>.
+<ol><li value="1">Typing one module's name and <b>Ok</b>: <b>Auto-plot: 0 AI modules written, 0 refused, 1 kept, already linked (tick Overwrite already linked modules to plot them)</b>.</li></ol>
+
+#### Taking waypoints away
+
+<p>For: the last rows of the pop-up, which empty the copy of the level the run works on.</p>
+<ol><li>The module with its 63 waypoints.</li></ol>
+
+<img src="images/wp-63.png" alt="The module's waypoints from outside the room: the same view as the list" width="1008">
+
+Before: the module's waypoints in green, the same view as the one that showed the list.
+
+<ol start="2"><li>Back on the AI modules page, <b>Delete Waypoints</b> asks first, with the count.</li></ol>
+
+<img src="images/wp-delete-ask.png" alt="The question: delete the 63 alien waypoints of AI module 1?" width="1008">
+
+The question.
+<ol><li value="1">After <b>Yes</b>: <b>Deleted 63 alien waypoints of 1 AI module; not saved yet (Mode &gt; Exit saves it)</b>. <b>Show Alien Waypoints</b> now says <b>Waypoints of AI module 1: alien list of 0</b>.</li></ol>
+
+<img src="images/wp-none.png" alt="The module with no waypoints, seen from outside the room" width="1008">
+
+After.
+
+<ol start="3"><li><b>Delete All Waypoints</b> asks with the count of every AI module.</li></ol>
+
+<img src="images/wp-deleteall-ask.png" alt="The question: delete the alien waypoints of every AI module?" width="1008">
+
+The question.
+<ol><li value="1">After <b>Yes</b>: <b>Deleted 183 alien waypoints of 7 AI modules; not saved yet (Mode &gt; Exit saves it)</b>.</li></ol>
 
 [Back to the contents](#contents)
 
