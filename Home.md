@@ -72,12 +72,6 @@ Sky Map is the exception: leaving it with changes not saved asks <b>Save changes
 Closing the window with changes not saved asks <b>Save changes?</b> first as well (seen on Sky Map's test level); it writes nothing until you answer.</li>
 <li>The hub's <b>File</b> menu holds <b>Save</b> (our addition: inteng's hub has none), with Quit, Export map..., Write C File and Write Asc File. A screen's own menus need not have a Save: Sky Map's and Waypoint's <b>Mode</b> menus hold only their own rows and <b>Exit</b>, and their changes are saved when you leave with <b>Mode, Exit</b> (Sky Map asks first).</li></ul>
 
-#### Safety
-
-<p>Every file the editor reads is treated as hostile: a level, a shape file, a link file (.mlf), inteng's own exe and its ini. Each is
-size-checked and parsed strictly, and refused with a reason if anything is wrong. A refused edit changes nothing. The editor never
-runs anything from a level, never uses a name from inside a level as a path, and never connects to the network.</p>
-
 [Back to the contents](#contents)
 
 ---
