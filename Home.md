@@ -54,11 +54,14 @@ by itself when you leave a screen after a change. Sky Map, and closing the windo
 
 <p>For a brand new map, built in Blender and opened here:</p>
 
-<ol><li><b>Module Linking is your first stop.</b> It works out which rooms can be seen from which, so the game knows what to draw and
-what to leave out: <b>AutoLink</b>, <b>Environment</b>, then wait (<a href="#module-linking">Module Linking</a>). It goes along with the
-screens that say where creatures can go: <a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a> and
-<a href="#path">Path</a>. Leave Module Linking with <b>Mode</b>, <b>Exit + New Adjacencies</b> and every room's neighbours are worked out
-from its links.</li>
+<ol><li><b>Module Linking is your first stop.</b> A <b>module</b> is a room, or one piece of a big room: the box of space you are
+standing in. The game never draws the whole level: it draws the module you stand in and the modules <b>linked</b> to it. So every
+module needs a link to each module that can be seen from inside it. A missing link is a room that pops in or vanishes as you walk;
+too many links and the game draws rooms nobody can see. <b>AutoLink</b>, <b>Environment</b> looks out of every doorway of every module
+and makes the links for the whole map; you wait until it ends (<a href="#module-linking">Module Linking</a>). Module Linking goes
+along with the screens that say where creatures can go, <a href="#adjacent-modules">Adjacent Modules</a>, <a href="#waypoint">Waypoint</a>
+and <a href="#path">Path</a>: leave it with <b>Mode</b>, <b>Exit + New Adjacencies</b> and each module's neighbours, the modules that
+touch it, are worked out from its links.</li>
 <li><b>Textures and lighting are your next stop: how the map looks.</b> <a href="#texture-map">Texture Map</a> puts pictures on the
 polygons, and <a href="#light-sourcing">Light Sourcing</a> places the lights and saves their light into the level. The sky: in the stock
 game a room shows the sky when it has the <b>Sky Visible</b> flag, set in <a href="#strategy">Strategy</a>; in AvPx the level has a sky of
